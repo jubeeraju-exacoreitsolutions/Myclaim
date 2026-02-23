@@ -404,53 +404,61 @@ void addNewFormItem(Category category) {
   }
 
   void save() async {
-    try {
-      isBusy(true);
-      if (_validateForm()) {
-        if (claimFrom.value == null) {
-          claimFrom(ClaimForm(
-              tripType: selectedTripType.value!,
-              branch: selectedBranch.value,
-              createdAt: DateTime.now(),
-              purpose: textEditingControllerPurpose.text,
-              categories: selectedCategories));
-        } else {
-          claimFrom.value!.tripType = selectedTripType.value!;
-          claimFrom.value!.branch = selectedBranch.value;
-          claimFrom.value!.purpose = textEditingControllerPurpose.text;
-          claimFrom.value!.categories = selectedCategories;
-          claimFrom(claimFrom.value);
-        }
-
-        var response =
-            await _repository.saveClaim(body: claimFrom.value!.toApiJson());
-        if (response.success) {
-          if(claim.value?.tripClaimId!=null){
-            await _repository.deleteDraft(body:{"trip_claim_id":claim.value?.tripClaimId});
-
-          }
-          // if (claimFrom.value!.storageId?.isNotEmpty??false) {
-          //   _localRepository.delete(claimFrom.value!.storageId);
-          // }
-
-          Get.until((route) => Get.currentRoute == LandingPage.routeName);
-          AppDialog.showToast("Claim submitted successfully.");
-        } else {
-          AppDialog.showToast(
-              response.message.isNotEmpty
-                  ? response.message
-                  : "Oops! failed to submit claim",
-              isError: true);
-        }
-      }
-    } catch (_) {
-      print('saving error: ${_.toString()}');
-      AppDialog.showToast(_.toString());
-    } finally {
-      isBusy(false);
-    }
+  
+  if (isBusy.value) {
+    return; 
   }
 
+  try {
+ 
+    isBusy(true);
+    
+
+    if (_validateForm()) {
+   
+      if (claimFrom.value == null) {
+        claimFrom(ClaimForm(
+          tripType: selectedTripType.value!,
+          branch: selectedBranch.value,
+          createdAt: DateTime.now(),
+          purpose: textEditingControllerPurpose.text,
+          categories: selectedCategories
+        ));
+      } else {
+        claimFrom.value!.tripType = selectedTripType.value!;
+        claimFrom.value!.branch = selectedBranch.value;
+        claimFrom.value!.purpose = textEditingControllerPurpose.text;
+        claimFrom.value!.categories = selectedCategories;
+        claimFrom(claimFrom.value);
+      }
+
+      // Save claim and handle response
+      var response = await _repository.saveClaim(body: claimFrom.value!.toApiJson());
+      if (response.success) {
+        if (claim.value?.tripClaimId != null) {
+          await _repository.deleteDraft(body: {"trip_claim_id": claim.value?.tripClaimId});
+        }
+
+        // Navigate to Landing Page after successful submission
+        Get.until((route) => Get.currentRoute == LandingPage.routeName);
+        AppDialog.showToast("Claim submitted successfully.");
+      } else {
+        AppDialog.showToast(
+          response.message.isNotEmpty
+              ? response.message
+              : "Oops! failed to submit claim",
+          isError: true
+        );
+      }
+    }
+  } catch (_) {
+    print('saving error: ${_.toString()}');
+    AppDialog.showToast(_.toString());
+  } finally {
+    // Set isBusy to false when done
+    isBusy(false);
+  }
+}
   void continueToPreview() async {
     try {
       isBusy(true);
