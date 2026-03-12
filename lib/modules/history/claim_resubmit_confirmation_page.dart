@@ -723,9 +723,7 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
 
                                             totalKms = end - start;
                                             final gradeAmount = _controller
-                                                    .claim
-                                                    .value!
-                                                    .categories?[index]
+                                                    .reSubmittedCategories?[index]
                                                     .items?[formIndex]
                                                     .selectedClass
                                                     ?.policy

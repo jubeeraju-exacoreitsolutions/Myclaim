@@ -486,9 +486,8 @@ class ClaimPage extends StatelessWidget {
                                                       hoverColor: Colors.black,
                                                       focusColor: Colors.black,
                                                       onChanged: (bool? value) {
-
-
-                                                        debugPrint("changed value$value");
+                                                        debugPrint(
+                                                            "changed value$value");
                                                         claimController
                                                             .addOrRemoveCategory(
                                                                 claimController
@@ -574,7 +573,8 @@ class ClaimPage extends StatelessWidget {
                                 controller: con,
                                 title: tss(
                                     claimController
-                                        .selectedCategories[index].name??"",
+                                            .selectedCategories[index].name ??
+                                        "",
                                     Colors.black,
                                     15.0),
                                 leading: Image.network(
@@ -628,6 +628,9 @@ class ClaimPage extends StatelessWidget {
                                                               items.length) {
                                                         items.removeAt(
                                                             formIndex);
+                                                        claimController
+                                                            .totalItems
+                                                            .value -= 1;
                                                       }
                                                       claimController
                                                           .emitFormChange();
@@ -647,33 +650,60 @@ class ClaimPage extends StatelessWidget {
                                               0);
                                     }),
                                     gapHC(20),
-                                    Bounce(
-                                      onTap: () {
-                                        claimController.addNewFormItem(
-                                            claimController
-                                                .selectedCategories[index]);
-                                      },
-                                      child: Container(
-                                        decoration: boxOutlineCustom(
-                                            Colors.white, 10.0, primaryColor),
-                                        height: 46,
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 9, horizontal: 20),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            tssb("Add more", Colors.black,
-                                                FontWeight.w500),
-                                            gapWC(2),
-                                            const Icon(
-                                              Icons.add,
-                                              color: Colors.black,
-                                            )
-                                          ],
+                                    Obx(() {
+                                      final isLimitReached =
+                                          claimController.totalItems.value >=
+                                              claimController.maxTotalItems;
+
+                                      return Bounce(
+                                        onTap: isLimitReached
+                                            ? () {
+                                                Get.snackbar(
+                                                  "Limit reached",
+                                                  "You cannot add more categories. Maximum ${claimController.maxTotalItems} items allowed in total.",
+                                                  snackPosition:
+                                                      SnackPosition.BOTTOM,
+                                                  backgroundColor:
+                                                      Colors.redAccent,
+                                                  colorText: Colors.white,
+                                                  duration: const Duration(
+                                                      seconds: 2),
+                                                );
+                                              }
+                                            : () {
+                                                claimController.addNewFormItem(
+                                                    claimController
+                                                            .selectedCategories[
+                                                        index]);
+                                              },
+                                        child: Container(
+                                          decoration: boxOutlineCustom(
+                                              isLimitReached
+                                                  ? Colors.grey
+                                                  : Colors.white,
+                                              10.0,
+                                              isLimitReached
+                                                  ? Colors.grey
+                                                  : primaryColor),
+                                          height: 46,
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 9, horizontal: 20),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              tssb("Add more", Colors.black,
+                                                  FontWeight.w500),
+                                              gapWC(2),
+                                              const Icon(
+                                                Icons.add,
+                                                color: Colors.black,
+                                              )
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ),
+                                      );
+                                    }),
                                     gapHC(10)
                                   ],
                                 ),
@@ -729,6 +759,9 @@ class ClaimPage extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(child: Obx(() {
+                           final isLimitReached =
+                                          claimController.totalItems.value >
+                                              claimController.maxTotalItems;
                           if (claimController.isDraftBusy.isTrue) {
                             return const SpinKitThreeBounce(
                               color: primaryColor,
@@ -736,7 +769,20 @@ class ClaimPage extends StatelessWidget {
                             );
                           }
                           return Custombutton(
-                              onTap: claimController.saveToDrafts,
+                              onTap:isLimitReached
+                                            ? () {
+                                                Get.snackbar(
+                                                  "Limit reached",
+                                                  "You cannot add more categories. Maximum ${claimController.maxTotalItems} items allowed in total.",
+                                                  snackPosition:
+                                                      SnackPosition.BOTTOM,
+                                                  backgroundColor:
+                                                      Colors.redAccent,
+                                                  colorText: Colors.white,
+                                                  duration: const Duration(
+                                                      seconds: 2),
+                                                );
+                                              }: claimController.saveToDrafts,
                               buttonName: "Save draft",
                               buttonColor: Colors.white,
                               buttonBorderColor: Colors.grey.shade400,

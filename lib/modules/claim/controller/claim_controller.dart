@@ -26,7 +26,9 @@ class ClaimController extends GetxController
   var isFormUpdateBusy = false.obs;
   var isCategoryBusy = false.obs;
  var selectedBranch = <Branch>[].obs;
+    int maxTotalItems = 25;
 
+ var totalItems = 0.obs;
   var selectedTripType = Rxn<TripType>();
   var claimFrom = Rxn<ClaimForm>();
   var claimFromDraft = Rxn<DraftListModel>();
@@ -65,11 +67,22 @@ class ClaimController extends GetxController
     }
   }
 }
+
     selectedCategories(claim.value!.categories);
+    getTotalFormItems();
     if (claim.value?.tripClaimId.isNotEmpty==true) {
       openedSections([]);
     }
   }
+   getTotalFormItems() {
+  int total = 0;
+
+  for (var category in selectedCategories) {
+    total += category.items?.length ?? 0;
+  }
+
+  totalItems.value= total;
+}
   getDetails({bool isSilent = false}) async {
     try {
       if(!isSilent) {
@@ -156,11 +169,13 @@ class ClaimController extends GetxController
   }
 
   void addOrRemoveCategory(Category category) {
-    debugPrint("category$category");
+//  debugPrint("after case adding${totalItems.value}");
     int index = selectedCategories.indexOf(category);
-     debugPrint("index$index");
-     debugPrint("index${selectedCategories.contains(category)}");
+    //  debugPrint("index$index");
+  
     if (selectedCategories.contains(category)) {
+        totalItems.value -= category.items?.length ?? 0;
+           debugPrint("totalItemsx${totalItems.value}");
       List<int> newItems = [];
       for (var element in openedSections) {
         if (element == index) {
@@ -173,12 +188,29 @@ class ClaimController extends GetxController
       openedSections(newItems);
       selectedCategories.remove(category);
     } else {
+        debugPrint("else case adding${totalItems.value}");
+          if (totalItems.value >= maxTotalItems) {
+      // show warning popup
+      Get.snackbar(
+        "Limit reached",
+        "You cannot add more categories. Maximum $maxTotalItems items allowed in total.",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.redAccent,
+        colorText: Colors.white,
+        duration: const Duration(seconds: 2),
+      );
+      return; // block adding
+    }
       if (category.items?.isEmpty==true) {
         category.items?.add(ClaimFormData());
+      
       }debugPrint("category$category");
+             
       
       selectedCategories.add(category);
-      debugPrint("ssssss$selectedCategories");
+        totalItems.value += 1;
+
+       debugPrint("after case adding${totalItems.value}");
       if (selectedCategories.length == 1) {
         openedSections([0]);
       }
@@ -186,6 +218,14 @@ class ClaimController extends GetxController
   }
 
 void addNewFormItem(Category category) {
+
+    if (totalItems.value >= maxTotalItems) {
+      AppDialog.showToast(
+        "You can only add maximum $maxTotalItems items in total",
+        isError: true,
+      );
+      return;
+    }
   isFormAddBusy(true);
 
   final claim = ClaimFormData();
@@ -198,7 +238,7 @@ void addNewFormItem(Category category) {
     );
 
     // print('✅ Selected class: ${validClass.s}');
-    print('✅ gradeAmount: ${validClass.policy?.gradeAmount}');
+    print('✅ gradeAmountsssss: ${validClass.policy?.gradeAmount}');
 
     claim.selectedClass = validClass;
     claim.classId = validClass.id;
@@ -209,6 +249,8 @@ void addNewFormItem(Category category) {
   }
 
   category.items?.add(claim);
+  totalItems.value += 1;
+  selectedCategories.refresh();
   isFormAddBusy(false);
 
   Future.delayed(const Duration(milliseconds: 500)).then((_) {
@@ -313,7 +355,13 @@ void addNewFormItem(Category category) {
         AppDialog.showToast("Please select at least one category",
             isError: true);
         return false;
-      } else if (isDateEmpty) {
+      } else if(totalItems.value>maxTotalItems){
+         AppDialog.showToast(  "You can only add maximum $maxTotalItems items in total",
+            isError: true);
+        return false;
+
+      }
+      else if (isDateEmpty) {
         AppDialog.showToast("Please fill all the mandatory fields",
             isError: true);
         return false;

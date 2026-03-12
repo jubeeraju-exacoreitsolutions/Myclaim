@@ -4,9 +4,9 @@ class AppConfig {
   static const String imageBaseUrl = 'https://claims.mygoal.biz/storage/app/';
   static const String imageLiveBaseUrl = 'https://claims.mygoal.biz/storage/';
 
-  // static const String baseUrl = 'http://43.205.38.30';                      //test url
-  // static const String imageBaseUrl = 'http://43.205.38.30/storage/app/';
-  //   static const String imageLiveBaseUrl = 'http://43.205.38.30/storage/';
+  // static const String baseUrl = 'https://43.205.38.30';                      //test url
+  // static const String imageBaseUrl = 'https://43.205.38.30/storage/app/';
+  //   static const String imageLiveBaseUrl = 'https://43.205.38.30/storage/';
   static const Map<String, String> headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',

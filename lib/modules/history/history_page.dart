@@ -211,7 +211,7 @@ class HistoryPage extends StatelessWidget {
 
       if (_controller.paidItems.isEmpty) {
         return Center(child: ts("No paid claims", Colors.black54));
-      }
+      }                                                                       
 
       return RefreshIndicator(
         onRefresh: () async {
