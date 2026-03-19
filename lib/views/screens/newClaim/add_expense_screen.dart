@@ -25,7 +25,6 @@ class AddExpenseScreen extends StatefulWidget {
 class _AddExpenseScreenState extends State<AddExpenseScreen> {
   final Addexpensecontroller addexpensecontroller =
       Get.put(Addexpensecontroller());
-
   File? filee;
   // final FocusNode remark_focusNode = FocusNode();
   // final FocusNode amount_focusNode = FocusNode();
@@ -39,14 +38,13 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     dprint(
         "############################   >${addexpensecontroller.lstrbranchName}");
     dprint(
-        "########wstrBranchList####################   >${addexpensecontroller.branchList.value}");
+        "########BranchList####################   >${addexpensecontroller.branchList.value}");
     addexpensecontroller.apiGetCategories();
     // addexpensecontroller.apiGetListofTypeTrip();
     addexpensecontroller.selectedCtegory.value = [];
     addexpensecontroller.amountfocusNode = FocusNode();
     addexpensecontroller.filteredEmployees.value =
         addexpensecontroller.chipsList;
-
     // Add listener to the FocusNode
     addexpensecontroller.amountfocusNode.addListener(() {
       if (!addexpensecontroller.amountfocusNode.hasFocus) {
@@ -56,7 +54,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         // You can replace this with any action you want to perform
       }
     });
-
     // TODO: implement initState
     super.initState();
   }
@@ -421,7 +418,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                                                 Bounce(
                                                   onTap: () {
                                                     dprint(
-                                                        "Adddmoooooooooooooer>>  ${addexpensecontroller.selectedCtegory[index]["addmore"]++}");
+                                                        "Admin>>  ${addexpensecontroller.selectedCtegory[index]["addmore"]++}");
                                                     addexpensecontroller
                                                         .addmoreList.value
                                                         .add(
@@ -518,7 +515,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 Expanded(
                     child: Custombutton(
                         onTap: () {
-                          dprint("save draftsssssss");
+                          dprint("save draft");
                         },
                         buttonName: "Save draft",
                         buttonColor: Colors.white,
@@ -729,7 +726,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   //
   //   List<Widget>rtnList=[];
   //   for(var e in itemList){
-  //     dprint("eeeeeeeeeeeeee>>>> ${e}");
   //     var catId=(e["CategoryID"]??"");
   //     var index = e;
   //     dynamic items=e;
@@ -1641,7 +1637,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                                           addexpensecontroller.chipsList.value;
                                       if (addexpensecontroller.selectedChips
                                           .contains(name)) {
-                                        dprint("containeeeeeeeeeeeeddd");
+                                        dprint("continued");
                                       } else {
                                         addexpensecontroller.selectedChips
                                             .add(name);
@@ -1702,7 +1698,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   addexpensecontroller.formatNumber();
                 },
                 onChanged: (va) {
-                  dprint("OncHNGEEEEEEEEEEEE");
+                  dprint("Onchange");
                 },
               ),
             ),

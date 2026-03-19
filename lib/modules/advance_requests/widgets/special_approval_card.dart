@@ -1,12 +1,12 @@
+import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/models/claim_history.dart';
+import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/modules/claim_approval/claim_detail_approval_page.dart';
 import 'package:travel_claim/modules/special_approval/special_detail_approval_page.dart';
-import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/screens/claimApprovel/claim_confirmation_screen.dart';
-import 'package:travel_claim/views/style/colors.dart';
 
 class SpecialApprovalCard extends StatelessWidget {
   final ClaimHistory claim;
@@ -16,13 +16,14 @@ class SpecialApprovalCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Bounce(
       duration: Duration(milliseconds: 110),
-      onTap: (){
-         Get.toNamed(SpecialDetailApprovalPage.routeName,arguments: claim);
+      onTap: () {
+        Get.toNamed(SpecialDetailApprovalPage.routeName, arguments: claim);
       },
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10,horizontal: 15),
-        margin: EdgeInsets.symmetric(vertical: 10,horizontal: 20),
-        decoration: boxOutlineShadowCustom(Colors.white, 10, Colors.grey.shade400),
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+        margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        decoration:
+            boxOutlineShadowCustom(Colors.white, 10, Colors.grey.shade400),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,14 +33,10 @@ class SpecialApprovalCard extends StatelessWidget {
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-
                   children: [
                     ts("Trip ID", Colors.black),
                     gapHC(2),
-                    tssb("#${claim.tmgId}", Colors.black,FontWeight.w500),
-
-
-
+                    tssb("#${claim.tmgId}", Colors.black, FontWeight.w500),
                   ],
                 ),
                 gapWC(5),
@@ -49,15 +46,12 @@ class SpecialApprovalCard extends StatelessWidget {
                   children: [
                     ts("Date", Colors.black),
                     gapHC(2),
-                    tssb(claim.date, Colors.black,FontWeight.w500),
-
-
+                    tssb(claim.date, Colors.black, FontWeight.w500),
                   ],
                 ),
               ],
             ),
             Divider(),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -83,9 +77,13 @@ class SpecialApprovalCard extends StatelessWidget {
                   ),
                 ),
                 gapWC(5),
-                tcustom("\u{20B9}${claim.categories!
-                    .expand((category) => category.items??[])
-                    .toList().map((v) => v).toList().map((e) => e.amount,).toList().fold(0.0, (sum, item) => sum + item!.toDouble()).toStringAsFixed(2)}", primaryColor, 18.0, FontWeight.w500),
+                tcustom(
+                    "\u{20B9}${claim.categories!.expand((category) => category.items ?? []).toList().map((v) => v).toList().map(
+                          (e) => e.amount,
+                        ).toList().fold(0.0, (sum, item) => sum + item!.toDouble()).toStringAsFixed(2)}",
+                    primaryColor,
+                    18.0,
+                    FontWeight.w500),
               ],
             ),
           ],

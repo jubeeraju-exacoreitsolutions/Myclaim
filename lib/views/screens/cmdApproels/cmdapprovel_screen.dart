@@ -31,9 +31,9 @@ class _CmdapprovelScreenState extends State<CmdapprovelScreen> {
                     },
                     child: Container(
                       padding:
-                          EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                          const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
                       margin:
-                          EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                          const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                       decoration: boxOutlineShadowCustom(
                           Colors.white, 10, Colors.grey.shade400),
                       child: Column(
@@ -69,7 +69,6 @@ class _CmdapprovelScreenState extends State<CmdapprovelScreen> {
                             children: [
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   ts("Employee ID", Colors.black),
                                   ts("Amount", Colors.black),
@@ -78,7 +77,6 @@ class _CmdapprovelScreenState extends State<CmdapprovelScreen> {
                               gapWC(20),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   tssb("Basil(MYGX-123)", Colors.black,
                                       FontWeight.w500),

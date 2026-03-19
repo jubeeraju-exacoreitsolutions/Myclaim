@@ -23,17 +23,19 @@ class _SpecialapprovelScreenState extends State<SpecialapprovelScreen> {
             padding: const EdgeInsets.only(top: 14),
             child: ListView.builder(
                 itemCount: 3,
-                itemBuilder: (context,index){
+                itemBuilder: (context, index) {
                   return Bounce(
                     duration: const Duration(milliseconds: 110),
-                    onTap: (){
-                    Get.to(()=>Specialapprovelinner());
-
+                    onTap: () {
+                      Get.to(() => Specialapprovelinner());
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 15),
-                      margin: const EdgeInsets.symmetric(vertical: 10,horizontal: 20),
-                      decoration: boxOutlineShadowCustom(Colors.white, 10, Colors.grey.shade400),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 15),
+                      margin: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 20),
+                      decoration: boxOutlineShadowCustom(
+                          Colors.white, 10, Colors.grey.shade400),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -46,10 +48,8 @@ class _SpecialapprovelScreenState extends State<SpecialapprovelScreen> {
                                 children: [
                                   ts("Trip ID", Colors.black),
                                   gapHC(2),
-                                  tssb("#TMG1234", Colors.black,FontWeight.w500),
-
-
-
+                                  tssb("#TMG1234", Colors.black,
+                                      FontWeight.w500),
                                 ],
                               ),
                               Column(
@@ -58,25 +58,23 @@ class _SpecialapprovelScreenState extends State<SpecialapprovelScreen> {
                                 children: [
                                   ts("Date", Colors.black),
                                   gapHC(2),
-                                  tssb("22/04/2024", Colors.black,FontWeight.w500),
-
-
+                                  tssb("22/04/2024", Colors.black,
+                                      FontWeight.w500),
                                 ],
                               ),
                             ],
                           ),
                           gapHC(5),
-                          tssb('Special approval for Lodging', Colors.black,FontWeight.w500)
+                          tssb('Special approval for Lodging', Colors.black,
+                              FontWeight.w500)
 
                           //    tcustom("\u{20B9}15,23.00", primaryColor, 18.0, FontWeight.w500),
-
                         ],
                       ),
                     ),
                   );
                 }),
-          )
-      ),
+          )),
     );
   }
 }
