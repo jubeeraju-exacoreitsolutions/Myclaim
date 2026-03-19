@@ -1,11 +1,11 @@
+import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
+import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/screens/advanceApprovel/advance%20approvel%20inner.dart';
-import 'package:travel_claim/views/style/colors.dart';
+
 
 class AdvanceApprovelScreen extends StatefulWidget {
   const AdvanceApprovelScreen({super.key});
