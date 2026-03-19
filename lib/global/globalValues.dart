@@ -1,7 +1,11 @@
+<<<<<<< HEAD
 
 
 import 'dart:convert';
 
+=======
+import 'dart:convert';
+>>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -9,12 +13,18 @@ import 'package:travel_claim/configs/app_config.dart';
 
 
 class Global {
+<<<<<<< HEAD
 
   static final Global _instance = Global._internal();
 
   // passes the instantiation to the _instance object
   factory Global() => _instance;
 
+=======
+  static final Global _instance = Global._internal();
+  // passes the instantiation to the _instance object
+  factory Global() => _instance;
+>>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
   //initialize variables in here
   Global._internal() {
     _wstrToken = '';
@@ -32,18 +42,24 @@ class Global {
   // var _wstrBranchList=[];
   var _wstrCylinderPara=[];
 
+<<<<<<< HEAD
 
 
 
 
+=======
+>>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
   // get wstrBranchName => _wstrBranchName;
   // set wstrBranchName(value) {
   //   _wstrBranchName = value;
   // }
 
+<<<<<<< HEAD
 
 
 
+=======
+>>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
   get wstrToken => _wstrToken;
   set wstrToken(value) {
     _wstrToken = value;
@@ -62,8 +78,11 @@ class Global {
     _wstrempName = value;
   }
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
   // get wstrBranchList => _wstrBranchList;
   // set wstrBranchList(value) {
   //   _wstrBranchList = value;

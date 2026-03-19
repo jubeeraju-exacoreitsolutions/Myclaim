@@ -6,9 +6,15 @@ const Color bgColor = Color(0xff00000);
 const Color subColor = Color(0xff004364);
 const Color greyLight = Color(0xFFF0F0F0);
 
+<<<<<<< HEAD
 const Color pinkreject= Color(0xFFFF2424);
 const Color yellowpending= Color(0xFFFF710A);
 const Color textColor= Color(0xFF333333);
 
 
 
+=======
+const Color pinkreject = Color(0xFFFF2424);
+const Color yellowpending = Color(0xFFFF710A);
+const Color textColor = Color(0xFF333333);
+>>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
