@@ -1,9 +1,5 @@
 buildscript {
-<<<<<<< HEAD
-    ext.kotlin_version = '1.9.22'
-=======
     ext.kotlin_version = '2.1.0'
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     repositories {
         google()
         mavenCentral()
@@ -28,13 +24,8 @@ subprojects {
     afterEvaluate { project ->
         if (project.hasProperty("android")) {
             android {
-<<<<<<< HEAD
-                compileSdkVersion 34 
-                buildToolsVersion "34.0.0" 
-=======
                 compileSdkVersion 36 
                 buildToolsVersion "36.0.0" 
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
             }
         }
     }

@@ -1,21 +1,3 @@
-<<<<<<< HEAD
-import 'package:appspector/appspector.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
-import 'package:flutter/services.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart';
-import 'package:loader_overlay/loader_overlay.dart';
-import 'package:travel_claim/firebase_options.dart';
-import 'package:travel_claim/modules/notification/controllers/firebase_notification_controller.dart';
-import 'package:travel_claim/modules/splash/splash_page.dart';
-import 'package:travel_claim/routes/routes.dart';
-import 'package:keyboard_dismisser/keyboard_dismisser.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'dart:io';
-=======
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +15,6 @@ import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:travel_claim/modules/notification/controllers/firebase_notification_controller.dart';
 
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -58,11 +39,7 @@ void main() async {
   );
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   await FirebaseNotificationController().initialize();
-<<<<<<< HEAD
-  runAppSpector();
-=======
   //runAppSpector();
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
   runApp(const MyApp());
 }
 
@@ -124,19 +101,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-<<<<<<< HEAD
-void runAppSpector() {
-  final config = Config()
-    ..iosApiKey = "Your iOS API_KEY"
-    ..androidApiKey =
-        "android_Y2M2YzVjMmUtYjUxOC00MzA4LWE5ZDEtNDk4MjZiYTcwMWQ2";
-
-  // If you don't want to start all monitors you can specify a list of necessary ones
-  config.monitors = [Monitors.http, Monitors.logs, Monitors.screenshot];
-
-  AppSpectorPlugin.run(config);
-}
-=======
 // void runAppSpector() {
 //   final config = Config()
 //     ..iosApiKey = "Your iOS API_KEY"
@@ -148,4 +112,3 @@ void runAppSpector() {
 
 //   AppSpectorPlugin.run(config);
 // }
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97

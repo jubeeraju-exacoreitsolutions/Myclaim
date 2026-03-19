@@ -34,26 +34,16 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.myg.travel_claim"
-<<<<<<< HEAD
-    compileSdk = 35
-    buildToolsVersion = "35.0.0"
-=======
     compileSdk = 36
     buildToolsVersion = "36.0.0"
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
 
     // ✅ Explicitly set your NDK version (for 16 KB page support)
     ndkVersion = "26.1.10909125"
 
     defaultConfig {
         applicationId = "com.myg.travel_claim"
-<<<<<<< HEAD
-        minSdk = 21
-        targetSdk = 35
-=======
         minSdkVersion = flutter.minSdkVersion
         targetSdk = 36
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
         versionCode = 49
         versionName = "1.0.2"
     }

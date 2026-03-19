@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-
-=======
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
@@ -24,45 +20,22 @@ class MygRepository {
   late final ApiBaseHelper _api = ApiBaseHelper();
   late final _preferences = SharedPreferencesDataProvider();
 
-<<<<<<< HEAD
-
-  Future<BranchResponse> getBranches() async {
-    final response = await _api.get(ApiConstants.branches,headers: {});
-=======
   Future<BranchResponse> getBranches() async {
     final response = await _api.get(ApiConstants.branches, headers: {});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return BranchResponse.fromJson(response);
   }
 
   Future<TripTypeResponse> getTripTypes() async {
-<<<<<<< HEAD
-    final response = await _api.get(ApiConstants.tripTypes,headers: {});
-=======
     final response = await _api.get(ApiConstants.tripTypes, headers: {});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return TripTypeResponse.fromJson(response);
   }
 
   Future<CategoryResponse> getCategories() async {
-<<<<<<< HEAD
-    final response = await _api.get(ApiConstants.categories,headers: {});
-=======
     final response = await _api.get(ApiConstants.categories, headers: {});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return CategoryResponse.fromJson(response);
   }
 
   Future<EmployeeResponse> getEmployees({required String query}) async {
-<<<<<<< HEAD
-    final response = await _api.post(ApiConstants.employees,headers: {},body: {"emp_id":query});
-    return EmployeeResponse.fromJson(response);
-  }
-    Future<List<LocationModel>> getfromTo({required String query,bool isTo=false,String? lat,String? long}) async {
-      List<LocationModel> dataList=[];
-    final response = await _api.post(isTo?"${ApiConstants.toApi}$query&lat=$lat&lon=$long":"${ApiConstants.fromApi}$query",headers: {},);
-    for(var data in (response["results"] as List)){
-=======
     final response = await _api
         .post(ApiConstants.employees, headers: {}, body: {"emp_id": query});
     return EmployeeResponse.fromJson(response);
@@ -81,67 +54,17 @@ class MygRepository {
       headers: {},
     );
     for (var data in (response["results"] as List)) {
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
       dataList.add(LocationModel.fromJson(data));
     }
     return dataList;
   }
 
-<<<<<<< HEAD
-
-  Future<EmployeeResponse> getApprovers() async {
-    final response = await _api.get(ApiConstants.approvers,headers: {});
-=======
   Future<EmployeeResponse> getApprovers() async {
     final response = await _api.get(ApiConstants.approvers, headers: {});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return EmployeeResponse.fromJson(response);
   }
 
   Future<FileUploadResponse> uploadFile(String file) async {
-<<<<<<< HEAD
-    final response = await _api.postMultipart(ApiConstants.fileUpload,body: {}, headers: {},file: file,key: 'file');
-    return FileUploadResponse.fromJson(response);
-  }
-
-  Future<PostResponse> saveClaim({required Map<String,dynamic> body}) async {
-     debugPrint("Save Draft");
-    Logger().i(body);
-    final response = await _api.post(ApiConstants.tripClaim,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-    Future<PostResponse> saveDraft({required Map<String,dynamic> body}) async {
-      debugPrint("Update Draft${body}");
-    Logger().i(body);
-    final response = await _api.post(ApiConstants.saveDraft,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-      Future<PostResponse> updateDraft({required Map<String,dynamic> body,required String id}) async {
-        debugPrint("Update Draft${body}");
-    Logger().i(body);
-    final response = await _api.post("${ApiConstants.updateDraft}/$id",headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-  Future<PostResponse> resubmitClaim({required Map<String,dynamic> body}) async {
-    Logger().i(body);
-    final response = await _api.post(ApiConstants.resubmitClaim,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-  Future<PostResponse> deleteDraft({required Map<String,dynamic> body}) async {
-    Logger().i(body);
-    final response = await _api.post(ApiConstants.deleteDraft,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-
-  Future<ClaimHistoryResponse> getClaimHistory() async {
-    final response = await _api.get(ApiConstants.history,headers: {},);
-    return ClaimHistoryResponse.fromJson(response);
-  }
-  Future<DraftListResponse> getClaimDraftHistory() async {
-    final response = await _api.post(ApiConstants.draftList,headers: {});
-=======
     final response = await _api.postMultipart(ApiConstants.fileUpload,
         body: {}, headers: {}, file: file, key: 'file');
     return FileUploadResponse.fromJson(response);
@@ -197,50 +120,10 @@ class MygRepository {
 
   Future<DraftListResponse> getClaimDraftHistory() async {
     final response = await _api.post(ApiConstants.draftList, headers: {});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return DraftListResponse.fromJson(response);
   }
 
   Future<ClaimHistoryResponse> getClaimsForApproval() async {
-<<<<<<< HEAD
-    final response = await _api.get(ApiConstants.claimsForApproval,headers: {});
-    return ClaimHistoryResponse.fromJson(response);
-  }
-
-  Future<PostResponse> rejectSingleClaimItem({required Map<String,dynamic> body}) async {
-    final response = await _api.post(ApiConstants.rejectSingle,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-  Future<PostResponse> removeSingleClaimItem({required Map<String,dynamic> body}) async {
-    final response = await _api.post(ApiConstants.removeSingle,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-  Future<PostResponse> sentForSpecialApproval({required Map<String,dynamic> body}) async {
-    final response = await _api.post(ApiConstants.sentForSpecialApproval,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-  Future<PostResponse> approveOrRejectAll({required Map<String,dynamic> body}) async {
-    final response = await _api.post(ApiConstants.approveOrRejectAll,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-  Future<PostResponse> specialApproveOrRejectAll({required Map<String,dynamic> body}) async {
-    final response = await _api.post(ApiConstants.specialApproveOrRejectAll,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-  Future<PostResponse> rejectSingleSpecialClaimItem({required Map<String,dynamic> body}) async {
-    final response = await _api.post(ApiConstants.specialApproverRejectSingle,headers: {},body: body);
-    return PostResponse.fromJson(response);
-  }
-
-
-  Future<NotificationResponse> getNotifications() async {
-    final response = await _api.get(ApiConstants.notifications,headers: {});
-=======
     final response =
         await _api.get(ApiConstants.claimsForApproval, headers: {});
     return ClaimHistoryResponse.fromJson(response);
@@ -290,43 +173,16 @@ class MygRepository {
 
   Future<NotificationResponse> getNotifications() async {
     final response = await _api.get(ApiConstants.notifications, headers: {});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return NotificationResponse.fromJson(response);
   }
 
   Future<NotificationCountResponse> getNotificationCount() async {
-<<<<<<< HEAD
-    final response = await _api.get(ApiConstants.notificationsCount,headers: {});
-=======
     final response =
         await _api.get(ApiConstants.notificationsCount, headers: {});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return NotificationCountResponse.fromJson(response);
   }
 
   Future<ClaimDetailResponse> getClaimDetail(String id) async {
-<<<<<<< HEAD
-    
-    final response = await _api.post(ApiConstants.viewClaim,headers: {},body: {"trip_claim_id":id},timeout: Duration(seconds: 50));
-    return ClaimDetailResponse.fromJson(response);
-  }
-  Future<ClaimDetailResponse> getDraftDetail(String id) async {
-    
-    final response = await _api.post(ApiConstants.draftViewCiam,headers: {},body: {"trip_claim_id":id},timeout: Duration(seconds: 50));
-    return ClaimDetailResponse.fromJson(response);
-  }
-
-  Future<List<DuplicateEmployee>> postCheckDuplicateClaim({required List<int> userId,required String fromDate,required String categoryId}) async {
-      List<DuplicateEmployee> dataLIst = [];
-    final response = await _api.post(ApiConstants.checkDuplicateClaims,headers: {},body: {"user_ids":userId,"from_date":fromDate,"category_id":categoryId});
-     for (var element in (response["data"] as List)) {
-        dataLIst.add(DuplicateEmployee.fromJson(element));
-      }
-    return dataLIst;
-  }
-  Future<ClaimDetailResponse> getClaimDetailForSpecialApproval(String id) async {
-    final response = await _api.post(ApiConstants.viewClaimSpecialApprover,headers: {},body: {"trip_claim_id":id});
-=======
     final response = await _api.post(ApiConstants.viewClaim,
         headers: {},
         body: {"trip_claim_id": id},
@@ -364,20 +220,10 @@ class MygRepository {
       String id) async {
     final response = await _api.post(ApiConstants.viewClaimSpecialApprover,
         headers: {}, body: {"trip_claim_id": id});
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return ClaimDetailResponse.fromJson(response);
   }
 
   Future<ClaimHistoryResponse> getClaimsForSpecialApproval() async {
-<<<<<<< HEAD
-    final response = await _api.get(ApiConstants.claimsForSpecialApproval,headers: {});
-    return ClaimHistoryResponse.fromJson(response);
-  }
-
-  Future<PostResponse> requestAdvance({required Map<String,dynamic> body}) async {
-    Logger().i(body);
-    final response = await _api.post(ApiConstants.advanceRequest,headers: {},body: body);
-=======
     final response =
         await _api.get(ApiConstants.claimsForSpecialApproval, headers: {});
     return ClaimHistoryResponse.fromJson(response);
@@ -388,22 +234,10 @@ class MygRepository {
     Logger().i(body);
     final response =
         await _api.post(ApiConstants.advanceRequest, headers: {}, body: body);
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
     return PostResponse.fromJson(response);
   }
 
   Future<AdvanceHistoryResponse> getAdvanceRequests() async {
-<<<<<<< HEAD
-    final response = await _api.get(ApiConstants.advanceList,headers: {});
-    return AdvanceHistoryResponse.fromJson(response);
-  }
-
-  Future<ClassCalculationResponse> getClassCalculation({required Map<String,dynamic> body}) async {
-    final response = await _api.post(ApiConstants.classCalculation,headers: {},body: body);
-    return ClassCalculationResponse.fromJson(response);
-  }
-
-=======
     final response = await _api.get(ApiConstants.advanceList, headers: {});
     return AdvanceHistoryResponse.fromJson(response);
   }
@@ -414,5 +248,4 @@ class MygRepository {
         await _api.post(ApiConstants.classCalculation, headers: {}, body: body);
     return ClassCalculationResponse.fromJson(response);
   }
->>>>>>> 3b369355c22ef10e1bca2822034495af001a6c97
 }
