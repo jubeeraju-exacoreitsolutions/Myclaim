@@ -1,17 +1,17 @@
+import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart';
+import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/views/components/bg.dart';
+import 'package:travel_claim/views/const/appassets.dart';
+import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/alertDialog.dart';
 import 'package:travel_claim/views/components/app_dialog.dart';
-import 'package:travel_claim/views/components/bg.dart';
-import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/customButton.dart';
 import 'package:travel_claim/views/components/textInputField.dart';
-import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/screens/claimApprovel/controller/claimapprovel_controller.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
 
 class ClaimConfirmationScreen extends StatefulWidget {
   const ClaimConfirmationScreen({super.key});
@@ -38,7 +38,6 @@ class _ClaimConfirmationScreenState extends State<ClaimConfirmationScreen> {
   void dispose() {
     // Clean up the focus node when the widget is disposed
     remark_focusNode.dispose();
-
     super.dispose();
   }
 
@@ -120,7 +119,7 @@ class _ClaimConfirmationScreenState extends State<ClaimConfirmationScreen> {
             gapHC(10),
             ListView.builder(
                 shrinkWrap: true,
-                physics: ScrollPhysics(),
+                physics: const ScrollPhysics(),
                 itemCount: claimapprovelController.claimList.value.length,
                 itemBuilder: (context, index) {
                   return Column(
@@ -211,13 +210,15 @@ class _ClaimConfirmationScreenState extends State<ClaimConfirmationScreen> {
                                                                 .value[index];
                                                         return Container(
                                                           height: 46,
-                                                          padding: const EdgeInsets
-                                                              .symmetric(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
                                                                   vertical: 5,
                                                                   horizontal:
                                                                       10),
                                                           margin:
-                                                              const EdgeInsets.only(
+                                                              const EdgeInsets
+                                                                  .only(
                                                                   bottom: 5),
                                                           decoration:
                                                               boxBaseDecoration(
@@ -280,8 +281,8 @@ class _ClaimConfirmationScreenState extends State<ClaimConfirmationScreen> {
                                   ),
                                   gapHC(10),
                                   Padding(
-                                    padding:
-                                        const EdgeInsets.symmetric(horizontal: 15),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 15),
                                     child: Row(
                                       children: [
                                         Expanded(
@@ -467,8 +468,8 @@ class _ClaimConfirmationScreenState extends State<ClaimConfirmationScreen> {
                       Container(
                         //  margin:   EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                         decoration: boxDecoration(primaryColor, 10),
-                        padding:
-                            const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 15),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -496,8 +497,8 @@ class _ClaimConfirmationScreenState extends State<ClaimConfirmationScreen> {
                       Container(
                         //  margin:   EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                         decoration: boxBaseDecoration(greyLight, 10),
-                        padding:
-                            const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 10, horizontal: 15),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [

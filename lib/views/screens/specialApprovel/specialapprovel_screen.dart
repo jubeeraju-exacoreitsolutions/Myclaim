@@ -1,6 +1,6 @@
+import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/screens/specialApprovel/specialApprovelinner.dart';
@@ -27,7 +27,7 @@ class _SpecialapprovelScreenState extends State<SpecialapprovelScreen> {
                   return Bounce(
                     duration: const Duration(milliseconds: 110),
                     onTap: () {
-                      Get.to(() => Specialapprovelinner());
+                      Get.to(() => const Specialapprovelinner());
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(

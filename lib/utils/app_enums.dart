@@ -10,11 +10,7 @@ enum ClaimStatus {
   none,
 }
 
-enum TransactionType {
-  debit,
-  credit
-}
-
+enum TransactionType { debit, credit }
 
 extension ClaimStatusExtension on ClaimStatus {
   String get title {
@@ -39,7 +35,7 @@ extension ClaimStatusColorExtension on ClaimStatus {
   Color get color {
     switch (this) {
       case ClaimStatus.pending:
-        return Color(0xffFFC10A);
+        return const Color(0xffFFC10A);
       case ClaimStatus.approved:
         return Colors.green;
       case ClaimStatus.rejected:
@@ -73,8 +69,6 @@ extension ClaimStatusToEnumExtension on String {
   }
 }
 
-
-
 enum Permission {
   newClaim,
   requestAdvance,
@@ -85,6 +79,7 @@ enum Permission {
   specialApprovals,
   cmdApprovals,
 }
+
 extension PermissionCheck on int {
   List<Permission> get permissions {
     switch (this) {
@@ -94,7 +89,7 @@ extension PermissionCheck on int {
           Permission.requestAdvance,
           Permission.drafts,
           Permission.history,
-           Permission.claimApprovals,
+          Permission.claimApprovals,
         ];
       case 4:
         return [
@@ -103,7 +98,7 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-            //next update
+          //next update
         ];
       case 3:
         return [
@@ -112,7 +107,7 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-         // Permission.advanceApprovals,
+          // Permission.advanceApprovals,
         ];
       case 2:
         return [
@@ -121,7 +116,7 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-         // Permission.advanceApprovals,
+          // Permission.advanceApprovals,
         ];
       case 1:
         return [
@@ -130,7 +125,7 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-         // Permission.advanceApprovals,
+          // Permission.advanceApprovals,
           Permission.specialApprovals,
         ];
       case 0:
@@ -138,7 +133,7 @@ extension PermissionCheck on int {
           Permission.claimApprovals,
           Permission.advanceApprovals,
           Permission.specialApprovals,
-         // Permission.cmdApprovals,
+          // Permission.cmdApprovals,
         ];
       default:
         return [];

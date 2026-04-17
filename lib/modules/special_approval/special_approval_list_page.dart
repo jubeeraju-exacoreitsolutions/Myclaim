@@ -12,7 +12,7 @@ import 'package:travel_claim/views/components/tabButton.dart';
 import 'package:travel_claim/views/style/colors.dart';
 
 class SpecialApprovalListPage extends StatelessWidget {
-  SpecialApprovalListPage({Key? key}) : super(key: key);
+  SpecialApprovalListPage({super.key});
 
   static const routeName = '/special_approval_list';
 

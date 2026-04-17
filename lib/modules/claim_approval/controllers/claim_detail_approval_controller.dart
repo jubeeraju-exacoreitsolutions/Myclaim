@@ -50,7 +50,7 @@ class ClaimDetailApprovalController extends GetxController
       var response = await _repository.getClaimDetail(claim.value!.tripClaimId);
       claim(response.claim);
     } catch (_) {
-      print('detail claims get error: ${_.toString()}');
+      debugPrint('detail claims get error: ${_.toString()}');
     } finally {
       if (!isSilent) {
         isBusy(false);
@@ -63,7 +63,7 @@ class ClaimDetailApprovalController extends GetxController
       var response = await _repository.getApprovers();
       approverList(response.employee);
     } catch (_) {
-      print('approvers get error: ${_.toString()}');
+      debugPrint('approvers get error: ${_.toString()}');
     } finally {}
   }
 
@@ -83,7 +83,9 @@ class ClaimDetailApprovalController extends GetxController
           .copyWith(isEnableSendApproval: val);
 
       // 2. Copy the items list and replace the updated item
-      final updatedItems = [...currentClaim.categories![catIndex].items ??<ClaimFormData> []];
+      final updatedItems = [
+        ...currentClaim.categories![catIndex].items ?? <ClaimFormData>[]
+      ];
 
       if (updatedItem != null) {
         updatedItems[itemIndex] = updatedItem;
@@ -130,7 +132,7 @@ class ClaimDetailApprovalController extends GetxController
             isError: true);
       }
     } catch (_) {
-      print('reject single error: ${_.toString()}');
+      debugPrint('reject single error: ${_.toString()}');
       AppDialog.showToast("Something went wrong, Try again.", isError: true);
     } finally {
       if (!isSilent) {
@@ -170,7 +172,7 @@ class ClaimDetailApprovalController extends GetxController
             isError: true);
       }
     } catch (_) {
-      print('sentForApproval error: ${_.toString()}');
+      debugPrint('sentForApproval error: ${_.toString()}');
       AppDialog.showToast("Something went wrong, Try again.", isError: true);
     } finally {
       if (!isSilent) {
@@ -211,7 +213,7 @@ class ClaimDetailApprovalController extends GetxController
             isError: true);
       }
     } catch (_) {
-      print('approveOrRejectAll error: ${_.toString()}');
+      debugPrint('approveOrRejectAll error: ${_.toString()}');
       AppDialog.showToast("Something went wrong, Try again.", isError: true);
     } finally {
       if (!isSilent) {

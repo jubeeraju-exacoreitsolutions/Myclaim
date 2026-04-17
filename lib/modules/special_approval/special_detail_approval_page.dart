@@ -144,7 +144,8 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                   List<Category> cats = _controller.claim.value!.categories!;
 
                   return ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
@@ -168,8 +169,8 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                                             borderRadius:
                                                 BorderRadius.circular(12),
                                             border: Border.all(
-                                                color: Color(0xffFF2424)),
-                                            color: Color(0xffFFEDED)),
+                                                color: const Color(0xffFF2424)),
+                                            color: const Color(0xffFFEDED)),
                                         child: ts(
                                             e.approverRemarks?.isNotEmpty ==
                                                     true
@@ -190,17 +191,17 @@ class SpecialDetailApprovalPage extends StatelessWidget {
               gapHC(10),
               ListView.separated(
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return Column(
                       children: [
                         Container(
-                          padding:
-                              const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 9),
                           margin: const EdgeInsets.symmetric(
                               horizontal: 15, vertical: 15),
                           decoration: BoxDecoration(
-                              color: Color(0xffE2E2E2),
+                              color: const Color(0xffE2E2E2),
                               borderRadius: BorderRadius.circular(8)),
                           child: Row(
                             children: [
@@ -883,7 +884,7 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                         height: 15,
                       ),
                   itemCount: _controller.claim.value!.categories!.length),
-              if (showBottomActions()) Divider(),
+              if (showBottomActions()) const Divider(),
               gapHC(5),
               if (showBottomActions())
                 Padding(

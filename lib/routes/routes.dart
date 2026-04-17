@@ -28,8 +28,6 @@ import 'package:travel_claim/modules/login/controllers/login_controller.dart';
 import 'package:travel_claim/modules/login/login_page.dart';
 import 'package:travel_claim/modules/notification/controllers/notification_controller.dart';
 import 'package:travel_claim/modules/notification/notification_screen.dart';
-import 'package:travel_claim/modules/notification/notification_screen.dart';
-import 'package:travel_claim/modules/profile/profile_page.dart';
 import 'package:travel_claim/modules/profile/profile_page.dart';
 import 'package:travel_claim/modules/special_approval/controllers/special_approval_list_controller.dart';
 import 'package:travel_claim/modules/special_approval/controllers/special_detail_approval_controller.dart';

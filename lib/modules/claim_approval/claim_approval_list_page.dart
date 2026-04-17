@@ -22,11 +22,10 @@ class ClaimApprovalListPage extends StatelessWidget {
         child: Scaffold(
             backgroundColor: Colors.white,
             appBar: customAppBar("Claim Approvals"),
-            body: Obx(
-          () {
-                return Column(
-                  children: [
-                        Padding(
+            body: Obx(() {
+              return Column(
+                children: [
+                  Padding(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
                     child: Container(
@@ -83,7 +82,7 @@ class ClaimApprovalListPage extends StatelessWidget {
                                 },
                                 icon: Icons.shopping_cart_outlined),
                           ),
-                                 Flexible(
+                          Flexible(
                             flex: 2,
                             child: TabButton(
                                 width: 0.2,
@@ -99,7 +98,6 @@ class ClaimApprovalListPage extends StatelessWidget {
                                 },
                                 icon: Icons.more_horiz),
                           ),
-                  
                           Flexible(
                             flex: 2,
                             child: TabButton(
@@ -120,7 +118,7 @@ class ClaimApprovalListPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                          Expanded(
+                  Expanded(
                     child: PageView(
                       onPageChanged: (int page) {
                         _controller.selectedPage.value = page;
@@ -131,22 +129,19 @@ class ClaimApprovalListPage extends StatelessWidget {
                         wPendingHistoryScreen(),
                         wApprovedHistoryScreen(),
                         wPaidHistoryScreen(),
-                       
                         wRejectedHistoryScreen()
                       ],
                     ),
                   ),
-                  ],
-                );
-              }
-            )
-        ));
+                ],
+              );
+            })));
   }
-  
+
   wPaidHistoryScreen() {
     return Obx(() {
       if (_controller.isBusy.isTrue) {
-        return  Center(
+        return const Center(
             child: SpinKitDoubleBounce(
           color: primaryColor,
         ));
@@ -170,6 +165,7 @@ class ClaimApprovalListPage extends StatelessWidget {
       );
     });
   }
+
   wPendingHistoryScreen() {
     return Obx(() {
       if (_controller.isBusy.isTrue) {
@@ -225,8 +221,6 @@ class ClaimApprovalListPage extends StatelessWidget {
       );
     });
   }
-
-
 
   wRejectedHistoryScreen() {
     return Obx(() {

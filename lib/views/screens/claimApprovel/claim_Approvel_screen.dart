@@ -28,7 +28,7 @@ class _ClaimApprovelScreenState extends State<ClaimApprovelScreen> {
                       return Bounce(
                         duration: const Duration(milliseconds: 110),
                         onTap: () {
-                          Get.to(() => ClaimConfirmationScreen());
+                          Get.to(() => const ClaimConfirmationScreen());
                         },
                         child: Container(
                           padding: const EdgeInsets.symmetric(

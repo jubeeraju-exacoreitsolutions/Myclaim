@@ -52,7 +52,7 @@ class _EmployeeSelectorState extends State<EmployeeSelector> {
             hintText: "Type Employee Code to search",
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 15, vertical: 0),
-            errorStyle: TextStyle(fontSize: 1, color: Colors.transparent),
+            errorStyle: const TextStyle(fontSize: 1, color: Colors.transparent),
             hintStyle: hintTextStyle()),
         textStyle: const TextStyle(
             fontFamily: 'Roboto',
@@ -86,7 +86,7 @@ class _EmployeeSelectorState extends State<EmployeeSelector> {
               selectedItems.indexWhere((element) => element.id == data.id);
           var selectedData = data;
           return ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: 300),
+            constraints: const BoxConstraints(maxHeight: 300),
             child: SingleChildScrollView(
               child: Material(
                   color: Colors.white,
@@ -247,8 +247,9 @@ class FromToSectorState extends State<FromToSector> {
                   : null,
 
               contentPadding:
-                  EdgeInsets.symmetric(horizontal: 15, vertical: 17),
-              errorStyle: TextStyle(fontSize: 1, color: Colors.transparent),
+                  const EdgeInsets.symmetric(horizontal: 15, vertical: 17),
+              errorStyle:
+                  const TextStyle(fontSize: 1, color: Colors.transparent),
               // hintStyle: hintTextStyle()
             ),
             textStyle: const TextStyle(
@@ -281,7 +282,7 @@ class FromToSectorState extends State<FromToSector> {
                   .indexWhere((element) => element.name == data.name);
               var selectedData = data;
               return ConstrainedBox(
-                constraints: BoxConstraints(maxHeight: 300),
+                constraints: const BoxConstraints(maxHeight: 300),
                 child: SingleChildScrollView(
                   child: Material(
                       color: Colors.white,
@@ -312,8 +313,8 @@ class FromToSectorState extends State<FromToSector> {
                         },
                         child: ListTile(
                           selected: existingIndex >= 0,
-                          titleTextStyle:
-                              TextStyle(fontSize: 14, color: Colors.black),
+                          titleTextStyle: const TextStyle(
+                              fontSize: 14, color: Colors.black),
                           trailing: existingIndex >= 0
                               ? const Icon(Icons.clear)
                               : null,
@@ -330,7 +331,7 @@ class FromToSectorState extends State<FromToSector> {
             },
             suggestionsBoxElevation: 0,
             findSuggestions: (String searchkey) async {
-              print("the query is here$searchkey");
+              debugPrint("the query is $searchkey");
               if (searchkey.isEmpty) {
                 return [];
               }
@@ -355,7 +356,7 @@ class FromToSectorState extends State<FromToSector> {
       {bool isTo = false, String? lat, String? long}) async {
     var response = await MygRepository()
         .getfromTo(query: searchkey, isTo: isTo, lat: lat, long: long);
-    print("response$response");
+    debugPrint("response$response");
     if (response.isNotEmpty) {
       return response;
     } else {

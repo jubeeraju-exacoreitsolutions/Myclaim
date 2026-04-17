@@ -238,7 +238,7 @@ BoxDecoration boxOutlineShadowCustom(color, double radius, borderColor) =>
           color: Colors.black.withOpacity(0.16),
           blurRadius: 1,
           spreadRadius: 1,
-          offset: Offset(2, 2),
+          offset: const Offset(2, 2),
         ),
       ],
       border: Border.all(
@@ -824,7 +824,7 @@ dynamic twodigit(number) {
 }
 
 InputDecoration dropdownDecoration = InputDecoration(
-  contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+  contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
   border: OutlineInputBorder(
       borderSide: BorderSide(color: Colors.grey.shade400, width: 1),
       borderRadius: BorderRadius.circular(10)),

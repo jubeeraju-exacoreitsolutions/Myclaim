@@ -25,15 +25,15 @@ class _CmdapprovelScreenState extends State<CmdapprovelScreen> {
                 itemCount: 3,
                 itemBuilder: (context, index) {
                   return Bounce(
-                    duration: Duration(milliseconds: 110),
+                    duration: const Duration(milliseconds: 110),
                     onTap: () {
-                      Get.to(() => Cmdapprovelinnner());
+                      Get.to(() => const Cmdapprovelinnner());
                     },
                     child: Container(
-                      padding:
-                          const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-                      margin:
-                          const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 15),
+                      margin: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 20),
                       decoration: boxOutlineShadowCustom(
                           Colors.white, 10, Colors.grey.shade400),
                       child: Column(
@@ -64,7 +64,7 @@ class _CmdapprovelScreenState extends State<CmdapprovelScreen> {
                               ),
                             ],
                           ),
-                          Divider(),
+                          const Divider(),
                           Row(
                             children: [
                               Column(

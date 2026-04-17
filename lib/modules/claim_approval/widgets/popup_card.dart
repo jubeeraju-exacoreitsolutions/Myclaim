@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:travel_claim/utils/app_formatter.dart';
 import 'package:travel_claim/views/components/common.dart';
-
 import 'package:travel_claim/views/style/colors.dart';
 
 expense_popup(Map<String, dynamic> data) {
@@ -12,7 +11,7 @@ expense_popup(Map<String, dynamic> data) {
     barrierDismissible: false,
     context: Get.context!,
     builder: (context) => AlertDialog(
-        contentPadding: EdgeInsets.only(top: 0),
+        contentPadding: const EdgeInsets.only(top: 0),
         content: Container(
           width: 300,
           height: 400,
@@ -21,14 +20,14 @@ expense_popup(Map<String, dynamic> data) {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                margin: EdgeInsets.symmetric(vertical: 5, horizontal: 16),
-                decoration: BoxDecoration(
+                margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                decoration: const BoxDecoration(
                     border: Border(bottom: BorderSide(color: Colors.grey))),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     tchcus("Claim Duplication", Colors.black, 18.0),
-                    Spacer(),
+                    const Spacer(),
                     IconButton(
                         onPressed: () {
                           Get.back();
@@ -58,7 +57,7 @@ expense_popup(Map<String, dynamic> data) {
                   //     padding: EdgeInsets.zero),
                 ],
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
             ],
           ),
         )),
@@ -76,7 +75,7 @@ class CommonCurvedContentContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       decoration: BoxDecoration(
           color: Colors.white, borderRadius: BorderRadius.circular(8)),
       child: Column(

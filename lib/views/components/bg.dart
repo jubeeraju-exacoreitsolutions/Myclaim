@@ -7,7 +7,6 @@ import 'package:travel_claim/modules/landing/controllers/landing_controller.dart
 import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
 import 'package:travel_claim/modules/notification/notification_screen.dart';
 import 'package:travel_claim/modules/profile/profile_page.dart';
-import 'package:travel_claim/views/components/alertDialog.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:badges/badges.dart' as badges;
 import '../const/appassets.dart';

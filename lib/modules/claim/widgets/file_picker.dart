@@ -42,7 +42,7 @@ class FilePicker extends StatefulWidget {
 class _FilePickerState extends State<FilePicker> {
   @override
   Widget build(BuildContext context) {
-    print(widget.errorMsg);
+    debugPrint(widget.errorMsg);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -90,7 +90,7 @@ class _FilePickerState extends State<FilePicker> {
                               file:
                                   "${AppConfig.imageLiveBaseUrl}${widget.selectedFiles[index]}"));
                         } else {
-                          print("object");
+                          debugPrint("object");
                           // showDialog(
                           //               context: context,
                           //               builder: (BuildContext context) {
@@ -167,8 +167,8 @@ class _FilePickerState extends State<FilePicker> {
                               //     height: 70,
                               //   )
                               CachedNetworkImage(
-                                  imageUrl:
-                                     getFullImageUrl( widget.selectedFiles[index]),
+                                  imageUrl: getFullImageUrl(
+                                      widget.selectedFiles[index]),
                                   height: 70,
                                   placeholder: (context, url) => const Center(
                                     child: CircularProgressIndicator(
@@ -181,7 +181,6 @@ class _FilePickerState extends State<FilePicker> {
                                   AppAssets.file,
                                   height: 70,
                                 ),
-                               
                           gapWC(10),
                           Expanded(
                               child: ts(
@@ -421,9 +420,9 @@ class _FilePickerState extends State<FilePicker> {
 
   Future<String> uploadFile(String file, BuildContext context) async {
     try {
-      print('file: $file');
+      debugPrint('file: $file');
       Get.context!.loaderOverlay.show();
-      print('shown overlay');
+      debugPrint('shown overlay');
       var response = await MygRepository().uploadFile(file);
       if (response.success) {
         widget.errorMsg = '';

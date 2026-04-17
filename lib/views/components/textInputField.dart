@@ -39,7 +39,7 @@ class TextinputfieldContainer extends StatefulWidget {
       this.suffixIcon,
       this.suffixIconOnclick,
       this.validate,
-      this.isReadOnly=false,
+      this.isReadOnly = false,
       required this.isObscure,
       this.maxline,
       this.verticalPadding,
@@ -89,7 +89,7 @@ class _TextinputfieldContainerState extends State<TextinputfieldContainer> {
                       color: Colors.grey.shade600,
                     ),
                   )
-                : SizedBox()),
+                : const SizedBox()),
         hintText: widget.hintText,
         hintStyle: hintTextStyle(),
         enabledBorder: OutlineInputBorder(
@@ -98,12 +98,12 @@ class _TextinputfieldContainerState extends State<TextinputfieldContainer> {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.boxRadius ?? 10.0),
-          borderSide: BorderSide(color: primaryColor),
+          borderSide: const BorderSide(color: primaryColor),
         ),
         focusColor: primaryColor,
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.boxRadius ?? 10.0),
-          borderSide: BorderSide(color: primaryColor),
+          borderSide: const BorderSide(color: primaryColor),
         ),
       ),
       keyboardType: widget.keybordType,

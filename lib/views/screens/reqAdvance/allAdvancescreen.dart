@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
@@ -27,7 +25,8 @@ class _AlladvancescreenState extends State<Alladvancescreen> {
                 margin: const EdgeInsets.only(bottom: 15),
                 decoration:
                     boxOutlineCustom(Colors.white, 10.0, Colors.grey.shade400),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -36,8 +35,8 @@ class _AlladvancescreenState extends State<Alladvancescreen> {
                       children: [
                         ts("Date", Colors.black),
                         Container(
-                          padding:
-                              const EdgeInsets.symmetric(vertical: 2, horizontal: 30),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 2, horizontal: 30),
                           decoration: boxDecoration(
                               index == 0 ? Colors.green : primaryColor, 20),
                           child: tssb(index == 0 ? "Paid" : "Settled",

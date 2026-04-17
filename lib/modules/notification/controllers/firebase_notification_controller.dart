@@ -71,57 +71,57 @@ class FirebaseNotificationController {
     //terminateNotification();
     var initializationSettingsAndroid =
         const AndroidInitializationSettings('@drawable/ic_notification');
-    var initializationSettingsIOS = const DarwinInitializationSettings(
-    );
+    var initializationSettingsIOS = const DarwinInitializationSettings();
     var initializationSettings = InitializationSettings(
         android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-    flutterLocalNotificationsPlugin.initialize(initializationSettings,
-        onDidReceiveNotificationResponse: (details) {
-          if (details.payload != null) {
-            try {
-              // todo actions on click on a notifications
-            } catch (_) {}
-          }
-        },
-        );
+    flutterLocalNotificationsPlugin.initialize(
+      initializationSettings,
+      onDidReceiveNotificationResponse: (details) {
+        if (details.payload != null) {
+          try {
+            // todo actions on click on a notifications
+          } catch (_) {}
+        }
+      },
+    );
   }
 
   Future<void> _requestPermissions() async {
     if (Platform.isIOS || Platform.isMacOS) {
       await flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>()
+              IOSFlutterLocalNotificationsPlugin>()
           ?.requestPermissions(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
+            alert: true,
+            badge: true,
+            sound: true,
+          );
       await flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-          MacOSFlutterLocalNotificationsPlugin>()
+              MacOSFlutterLocalNotificationsPlugin>()
           ?.requestPermissions(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
+            alert: true,
+            badge: true,
+            sound: true,
+          );
     } else if (Platform.isAndroid) {
       final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
-      flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+          flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
 
       final bool? grantedNotificationPermission =
-      await androidImplementation?.requestNotificationsPermission();
+          await androidImplementation?.requestNotificationsPermission();
     }
   }
 
   foregroundNotification() async {
-   try{
-     await FirebaseMessaging.instance.getToken();
-   }catch(_){}
+    try {
+      await FirebaseMessaging.instance.getToken();
+    } catch (_) {}
     FirebaseMessaging.onMessage.listen(
       (message) async {
-        print(message.data);
-        if(Get.isRegistered<LandingController>()) {
+        // debugPrint(${message.data);
+        if (Get.isRegistered<LandingController>()) {
           Get.find<LandingController>().getNotificationCount();
         }
         showNotification(message.notification!.hashCode,
@@ -131,14 +131,13 @@ class FirebaseNotificationController {
     );
   }
 
-backgroundNotification() {
+  backgroundNotification() {
     FirebaseMessaging.onMessageOpenedApp.listen(
       (message) async {
-        if(Get.isRegistered<LandingController>()) {
+        if (Get.isRegistered<LandingController>()) {
           Get.find<LandingController>().getNotificationCount();
         }
       },
     );
   }
-
 }

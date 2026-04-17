@@ -7,7 +7,7 @@ import 'package:travel_claim/utils/app_enums.dart';
 class ClaimApprovalListController extends GetxController
     with GetSingleTickerProviderStateMixin {
   var isBusy = false.obs;
-   late PageController pageController;
+  late PageController pageController;
 
   var allItems = <ClaimHistory>[].obs;
   var approvedItems = <ClaimHistory>[].obs;
@@ -36,8 +36,8 @@ class ClaimApprovalListController extends GetxController
       paidItems.clear();
 
       var response = await _repository.getClaimsForApproval();
-              allItems(response.claims);
-            for (var item in response.claims) {
+      allItems(response.claims);
+      for (var item in response.claims) {
         switch (item.approverStatus) {
           case ClaimStatus.pending:
             pendingItems.add(item);
@@ -53,21 +53,22 @@ class ClaimApprovalListController extends GetxController
           case ClaimStatus.resubmitted:
             break;
           case ClaimStatus.settled:
-          paidItems.add(item);
-          break;
-            // TODO: Handle this case.
-        } 
+            paidItems.add(item);
+            break;
+          // TODO: Handle this case.
+        }
       }
       // allItems(response.claims);
     } catch (_) {
-      print('approval claims get error: ${_.toString()}');
+      debugPrint('approval claims get error: ${_.toString()}');
     } finally {
       if (!isSilent) {
         isBusy(false);
       }
     }
   }
-    fnChangePage(int pageNum) {
+
+  fnChangePage(int pageNum) {
     selectedPage.value = pageNum;
     pageController.animateToPage(
       pageNum,

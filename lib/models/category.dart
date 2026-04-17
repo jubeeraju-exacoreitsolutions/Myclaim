@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:travel_claim/models/claim_form.dart';
 
@@ -63,10 +64,8 @@ class Category {
       this.items = const []});
 
   Category.fromJson(Map<String, dynamic> json) {
-
-
     id = json['category_id'];
-    categoryId=json['category_id'];
+    categoryId = json['category_id'];
     name = json['category_name'];
     hasTripFrom = json['trip_from_flag'];
     hasTripTo = json['trip_to_flag'];
@@ -89,7 +88,7 @@ class Category {
     if (json['items'] != null) {
       items = <ClaimFormData>[];
       json['items'].forEach((v) {
-        print("sssssssssssssssss");
+        debugPrint("submit");
         items?.add(ClaimFormData.fromJson(v));
       });
     }
@@ -97,7 +96,7 @@ class Category {
     if (json['claim_details'] != null) {
       items = <ClaimFormData>[];
       json['claim_details'].forEach((v) {
-        print("ddddddd");
+        debugPrint("ddddddd");
         items?.add(ClaimFormData.fromApiJson(v));
       });
     }
@@ -125,7 +124,7 @@ Category(
   }
 
   Map<String, dynamic> toJson() {
-    print("calling to json");
+    debugPrint("calling to json");
     final Map<String, dynamic> data = <String, dynamic>{};
     data['category_id'] = id;
     data['category_name'] = name;
@@ -253,12 +252,14 @@ class Policy {
   });
 
   Policy.fromJson(Map<String, dynamic> json) {
-    print("calling to json");
+    debugPrint("calling to json");
     id = json['policy_id'];
     gradeId = json['grade_id'];
     gradeType = json['grade_type'];
     gradeClass = json['grade_class'];
-gradeAmount = json['grade_amount']!=null ? double.tryParse(json['grade_amount'].toString()) : null;
+    gradeAmount = json['grade_amount'] != null
+        ? double.tryParse(json['grade_amount'].toString())
+        : null;
     approver = json['approver'];
     status = json['status'];
   }
@@ -275,4 +276,3 @@ gradeAmount = json['grade_amount']!=null ? double.tryParse(json['grade_amount'].
     };
   }
 }
-

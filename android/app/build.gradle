@@ -42,7 +42,6 @@ android {
 
     defaultConfig {
         applicationId = "com.ios.travelclaim"
-        applicationId = "com.myg.travel_claim"
         minSdkVersion = flutter.minSdkVersion
         targetSdk = 36
         ersionCode = 28

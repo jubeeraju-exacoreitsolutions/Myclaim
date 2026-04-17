@@ -9,7 +9,7 @@ import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/textInputField.dart';
 
 class LoginPage extends StatelessWidget {
-  LoginPage({Key? key}) : super(key: key);
+  LoginPage({super.key});
   static const routeName = '/login';
   final loginController = Get.find<LoginController>();
   @override
@@ -168,7 +168,8 @@ class LoginPage extends StatelessWidget {
       style: const TextStyle(color: Colors.black),
       maxLines: 1,
       decoration: InputDecoration(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0.0),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 0.0),
         suffixIcon: showIcon
             ? Bounce(
                 onTap: suffixIconOnclick,

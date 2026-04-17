@@ -11,7 +11,6 @@ import 'package:travel_claim/views/components/textInputField.dart';
 
 class AdvanceApprovelInner extends StatefulWidget {
   const AdvanceApprovelInner({super.key});
-
   @override
   State<AdvanceApprovelInner> createState() => _AdvanceApprovelInnerState();
 }
@@ -32,6 +31,7 @@ class _AdvanceApprovelInnerState extends State<AdvanceApprovelInner> {
     fToast = FToast();
     fToast.init(context);
   }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -49,8 +49,8 @@ class _AdvanceApprovelInnerState extends State<AdvanceApprovelInner> {
                   children: [
                     Container(
                       decoration: boxDecoration(primaryColor, 10),
-                      padding:
-                          const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 15),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -78,8 +78,8 @@ class _AdvanceApprovelInnerState extends State<AdvanceApprovelInner> {
                     Container(
                       // margin:  EdgeInsets.symmetric(horizontal: 15,vertical: 5),
                       decoration: boxBaseDecoration(greyLight, 10),
-                      padding:
-                          EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 15),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,

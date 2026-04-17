@@ -1,17 +1,14 @@
 import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/views/widgets.dart';
-import 'package:travel_claim/views/components/alertDialog.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
-import 'package:travel_claim/views/components/customButton.dart';
 import 'package:travel_claim/views/const/appassets.dart';
+import 'package:travel_claim/views/components/customButton.dart';
+import 'package:travel_claim/views/components/alertDialog.dart';
 import 'package:travel_claim/views/screens/newClaim/newclaim_controller/claimconfirmationController.dart';
 
 class Claimconfirmation extends StatefulWidget {
@@ -73,7 +70,7 @@ class _ClaimconfirmationState extends State<Claimconfirmation> {
                         ),
                         ListView.builder(
                             shrinkWrap: true,
-                            physics: ScrollPhysics(),
+                            physics: const ScrollPhysics(),
                             itemCount: claimconfirmationcontroller
                                 .expenseCategory.value.length,
                             itemBuilder: (context, index) {
@@ -176,7 +173,7 @@ class _ClaimconfirmationState extends State<Claimconfirmation> {
                                             ),
                                           ),
                                         )
-                                      : SizedBox(),
+                                      : const SizedBox(),
                                 ],
                               );
                             }),

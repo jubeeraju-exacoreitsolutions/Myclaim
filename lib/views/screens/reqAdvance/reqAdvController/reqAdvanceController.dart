@@ -47,7 +47,7 @@ class RequestAdvancecontroller extends GetxController {
     if (txtAmount.value.text.isNotEmpty) {
       txtAmount.value.text =
           _numberFormat.format(double.tryParse(txtAmount.value.text));
-      dprint("ADSADADAS  >>>  >>> ${txtAmount.value.text}");
+      dprint("Amount >>> ${txtAmount.value.text}");
     }
   }
 }

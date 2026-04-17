@@ -6,7 +6,6 @@ import 'package:travel_claim/views/style/colors.dart';
 
 class ErrorScreen extends StatefulWidget {
   const ErrorScreen({Key? key}) : super(key: key);
-
   @override
   State<ErrorScreen> createState() => _ErrorScreenState();
 }

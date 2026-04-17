@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:travel_claim/views/style/colors.dart';
 import 'common.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/views/style/colors.dart';
 
 class TabButton extends StatelessWidget {
   final String? text;

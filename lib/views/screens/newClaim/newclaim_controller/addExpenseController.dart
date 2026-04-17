@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:travel_claim/global/globalValues.dart';
 import 'package:travel_claim/views/components/common.dart';
 
@@ -136,14 +134,14 @@ class Addexpensecontroller extends GetxController {
   }
 
   fnOnChnageSuggestionValue(val) {
-    dprint("save>>>>>>>>>>>>>>>>>>>>>>> ${val}");
+    dprint("save > $val");
     // final filterlist = chipsList.contains(val.toString().toLowerCase());
     // dprint("FINA;;SDSA > > >> >${filterlist}");
     filteredEmployees.value = chipsList
         .where((e) =>
             e.toLowerCase().contains(txtSuggestionEmpCode.text.toLowerCase()))
         .toList();
-    dprint("Fweweweewew > >> >${filteredEmployees}");
+    dprint("Fweweweewew > >> >$filteredEmployees");
   }
 
   Future<void> wSelectFromDate(BuildContext context) async {
@@ -197,7 +195,7 @@ class Addexpensecontroller extends GetxController {
     amountfocusNode.addListener(() {
       if (!amountfocusNode.hasFocus) {
         // Perform action when keyboard is dismissed
-        print('Keyboard dismissed');
+        debugPrint('Keyboard dismissed');
         formatNumber();
         // You can replace this with any action you want to perform
       }
@@ -206,7 +204,7 @@ class Addexpensecontroller extends GetxController {
 
   void fnCheckCategory(oncheck, val) {
     expenseCategory.value[oncheck]["Oncheck"] = val;
-    dprint("ONCHECK >>>> ${oncheck}");
+    dprint("ONCHECK >> $oncheck");
     // oncheck.value = !val;
     update();
   }
@@ -219,19 +217,17 @@ class Addexpensecontroller extends GetxController {
 
   apiGetListofBranchesRes(value) {
     try {
-      dprint("Apiiiivaluee......................");
       dprint(value);
 
       if (g.fnValCheck(value)) {
         var sts = value["success"];
         var msg = value["message"] ?? "";
         if (sts == "success") {
-          dprint("4444444444444");
           var data = value["data"];
           branchList.value = data;
-          dprint("g.wstrBranchList ${branchList.value}");
+          dprint("Branchlist ${branchList.value}");
           lstrbranchName.value = branchList.value[0]["BranchName"].toString();
-          dprint("lstrBranchName.value .valueDATA >>> ${lstrbranchName.value}");
+          dprint("Branch name >>> ${lstrbranchName.value}");
         }
       }
     } catch (e) {
@@ -246,16 +242,15 @@ class Addexpensecontroller extends GetxController {
 
   apiGetListofTypeTripRes(value) {
     try {
-      //dprint("Apivaluee....");
       dprint(value);
       if (g.fnValCheck(value)) {
         var sts = value["success"];
-        var msg = value["message"] ?? "";
+        //var msg = value["message"] ?? "";
         if (sts == "success") {
           dprint("44444");
           var data = value["data"];
           typeOfTripList.value = data;
-          dprint("g.typeOfTripList ${typeOfTripList}");
+          dprint("g.typeOfTripList $typeOfTripList");
           lstrTypeofTrip.value =
               typeOfTripList.value[0]["TripTypeName"].toString();
         }
@@ -279,7 +274,7 @@ class Addexpensecontroller extends GetxController {
         if (sts == "success") {
           dprint("");
           var data = value["data"] ?? "";
-          dprint("Categorys> ${data}");
+          dprint("Categorys > $data");
           expenseCategory.value = data;
           update();
           dprint("");

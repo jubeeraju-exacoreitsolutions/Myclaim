@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:travel_claim/models/claim_history.dart';
 import 'package:travel_claim/models/notification.dart';
@@ -20,28 +21,33 @@ class NotificationController extends GetxController {
 
   getNotifications({bool isSilent = false}) async {
     try {
-      if(!isSilent) {
+      if (!isSilent) {
         isBusy(true);
       }
 
       var response = await _repository.getNotifications();
       notifications(response.notifications);
     } catch (_) {
-      print('notifications get error: ${_.toString()}');
+      debugPrint('notifications get error: ${_.toString()}');
     } finally {
-      if(!isSilent) {
+      if (!isSilent) {
         isBusy(false);
       }
     }
   }
 
-  void onTap(AppNotification notification){
-    if(notification.viewType.toLowerCase() == "User_View".toLowerCase()){
-      Get.toNamed(HistoryDetailPage.routeName,arguments: ClaimHistory(tripClaimId: notification.tripClaimId));
-    }else if(notification.viewType.toLowerCase() == "Approver_View".toLowerCase()){
-      Get.toNamed(ClaimDetailApprovalPage.routeName,arguments: ClaimHistory(tripClaimId: notification.tripClaimId));
-    }else if(notification.viewType.toLowerCase() == "SpecialApprover_View".toLowerCase()){
-      Get.toNamed(SpecialDetailApprovalPage.routeName,arguments: ClaimHistory(tripClaimId: notification.tripClaimId));
+  void onTap(AppNotification notification) {
+    if (notification.viewType.toLowerCase() == "User_View".toLowerCase()) {
+      Get.toNamed(HistoryDetailPage.routeName,
+          arguments: ClaimHistory(tripClaimId: notification.tripClaimId));
+    } else if (notification.viewType.toLowerCase() ==
+        "Approver_View".toLowerCase()) {
+      Get.toNamed(ClaimDetailApprovalPage.routeName,
+          arguments: ClaimHistory(tripClaimId: notification.tripClaimId));
+    } else if (notification.viewType.toLowerCase() ==
+        "SpecialApprover_View".toLowerCase()) {
+      Get.toNamed(SpecialDetailApprovalPage.routeName,
+          arguments: ClaimHistory(tripClaimId: notification.tripClaimId));
     }
 
     notification.status = 'read';

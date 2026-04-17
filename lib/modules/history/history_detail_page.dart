@@ -19,7 +19,7 @@ import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/views/widgets.dart';
 
 class HistoryDetailPage extends StatelessWidget {
-  HistoryDetailPage({Key? key}) : super(key: key);
+  HistoryDetailPage({super.key});
 
   static const routeName = '/history_detail';
 
@@ -191,7 +191,7 @@ class HistoryDetailPage extends StatelessWidget {
                                               : "${_controller.claim.value!.approverDetails?.name} (${_controller.claim.value!.approverDetails?.employeeId})"
                                           : "",
                                       textAlign: TextAlign.right,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           fontFamily: 'Roboto',
                                           fontSize: 14,
                                           color: Colors.black,
@@ -209,7 +209,7 @@ class HistoryDetailPage extends StatelessWidget {
                                     child: Text(
                                       "${_controller.claim.value!.financeApproverDetails?.name} (${_controller.claim.value!.financeApproverDetails?.employeeId})",
                                       textAlign: TextAlign.right,
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                           fontFamily: 'Roboto',
                                           fontSize: 14,
                                           color: Colors.black,
@@ -313,13 +313,14 @@ class HistoryDetailPage extends StatelessWidget {
                     },
                   ).toList();
                   if (_controller.claim.value!.status == ClaimStatus.pending) {
-                    return SizedBox.shrink();
+                    return const SizedBox.shrink();
                   }
 
                   return ListView.builder(
-                    padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -479,7 +480,8 @@ class HistoryDetailPage extends StatelessWidget {
                                                     children: [
                                                       ts(
                                                           "Checked In",
-                                                          Color(0xff333333)
+                                                          const Color(
+                                                                  0xff333333)
                                                               .withOpacity(
                                                                   0.8)),
                                                       Text(
@@ -768,7 +770,7 @@ class HistoryDetailPage extends StatelessWidget {
                                                 color: Colors.white,
                                                 borderRadius:
                                                     BorderRadius.circular(6)),
-                                            padding: EdgeInsets.all(5),
+                                            padding: const EdgeInsets.all(5),
                                             child: headTitle(
                                                 "Approver remark",
                                                 (_controller
@@ -804,7 +806,7 @@ class HistoryDetailPage extends StatelessWidget {
                                                 flex: 5,
                                                 child: ts(
                                                     "Attached files",
-                                                    Color(0xff333333)
+                                                    const Color(0xff333333)
                                                         .withOpacity(0.8))),
                                             Expanded(
                                               flex: 5,
@@ -1063,7 +1065,7 @@ class HistoryDetailPage extends StatelessWidget {
                   child: Text(
                     "You can edit and resubmit the claim only once. If you resubmit this claim, you cannot resubmit it again.",
                     style: TextStyle(
-                        color: Color(0xff333333).withOpacity(0.8),
+                        color: const Color(0xff333333).withOpacity(0.8),
                         fontSize: 14),
                   ),
                 ),
@@ -1101,8 +1103,8 @@ class HistoryDetailPage extends StatelessWidget {
         )
         .toList()
         .isNotEmpty;
-    print("ssssssssssssssssssssssssssssssssssssssssssdd$canResubmit");
-    print(
+    debugPrint("submit $canResubmit");
+    debugPrint(
         "${(_controller.claim.value!.tripHistoryStatus == ClaimStatus.rejected || _controller.claim.value!.status == ClaimStatus.rejected) && canResubmit}");
     return (_controller.claim.value!.tripHistoryStatus ==
                 ClaimStatus.rejected ||

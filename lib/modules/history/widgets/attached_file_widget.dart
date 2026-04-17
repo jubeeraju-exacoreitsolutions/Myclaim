@@ -17,12 +17,12 @@ class AttachedFileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(file);
+    debugPrint(file);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
         if (extension(file).toLowerCase().endsWith('pdf')) {
-          Get.to(() => PdfViewer(file: "$file"));
+          Get.to(() => PdfViewer(file: file));
         } else {
           Navigator.push(
             Get.context!,
@@ -54,7 +54,7 @@ class AttachedFileWidget extends StatelessWidget {
               ? CachedNetworkImage(
                   imageUrl: isAppendBAse
                       ? "${AppConfig.imageLiveBaseUrl}$file"
-                      : "${file}",
+                      : file,
                   height: 50,
                   key: ValueKey('thumb-$file'),
                   memCacheHeight: 50 * 2,

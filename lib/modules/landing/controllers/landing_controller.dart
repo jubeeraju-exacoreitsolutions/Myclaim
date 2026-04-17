@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:travel_claim/models/branch.dart';
 import 'package:travel_claim/models/trip_type.dart';
@@ -6,7 +7,7 @@ import 'package:travel_claim/resources/myg_repository.dart';
 
 class LandingController extends GetxController
     with GetSingleTickerProviderStateMixin {
- final updateController = Get.put(UpdateController());
+  final updateController = Get.put(UpdateController());
   var isBranchBusy = false.obs;
   var branches = <Branch>[].obs;
 
@@ -26,13 +27,12 @@ class LandingController extends GetxController
   }
 
   versionCheck() async {
-      await updateController.checkVersion();
+    await updateController.checkVersion();
   }
-
 
   getBranches({bool isSilent = false}) async {
     try {
-      if(!isSilent) {
+      if (!isSilent) {
         isBranchBusy(true);
       }
       var response = await _repository.getBranches();
@@ -40,18 +40,17 @@ class LandingController extends GetxController
         branches(response.branches);
       }
     } catch (_) {
-      print('branch error: ${_.toString()}');
+      debugPrint('branch error: ${_.toString()}');
     } finally {
-      if(!isSilent) {
+      if (!isSilent) {
         isBranchBusy(false);
       }
     }
   }
 
-
   geTripTypes({bool isSilent = false}) async {
     try {
-      if(!isSilent) {
+      if (!isSilent) {
         isTripTypeBusy(true);
       }
       var response = await _repository.getTripTypes();
@@ -59,9 +58,9 @@ class LandingController extends GetxController
         tripTypes(response.tripTypes);
       }
     } catch (_) {
-      print('trip error: ${_.toString()}');
+      debugPrint('trip error: ${_.toString()}');
     } finally {
-      if(!isSilent) {
+      if (!isSilent) {
         isTripTypeBusy(false);
       }
     }
@@ -74,10 +73,7 @@ class LandingController extends GetxController
         notifications(response.notifications);
       }
     } catch (_) {
-      print('notification count error: ${_.toString()}');
-    } finally {
-    }
+      debugPrint('notification count error: ${_.toString()}');
+    } finally {}
   }
-
-
 }

@@ -26,7 +26,7 @@ class ProfileController extends GetxController {
   TextEditingController textEditingControllerDob = TextEditingController();
   var selectedDob = Rxn<DateTime>();
 
-  var genders = ["Male","Female","Other"];
+  var genders = ["Male", "Female", "Other"];
   var selectedGender = Rxn<String>();
 
   var profilePic = Rxn<String>();
@@ -43,51 +43,56 @@ class ProfileController extends GetxController {
     super.onInit();
   }
 
-  void getUser()async{
-    try{
+  void getUser() async {
+    try {
       error("");
       isBusy(true);
       var response = await _userProfileRepository.getUser();
-      if(response.success) {
+      if (response.success) {
         user(response.user);
       }
-    }catch(_){
-    }finally{
+    } catch (_) {
+    } finally {
       isBusy(false);
     }
   }
 
-  void gotoLogout(){
-    AppDialog.showDialog(title: "Logout?",content: "Are you sure you want to logout?",negativeText: "Cancel",positiveText: "Logout",positiveOnPressed: (){
-      logout();
-    },negativeOnPressed: Get.back);
+  void gotoLogout() {
+    AppDialog.showDialog(
+        title: "Logout?",
+        content: "Are you sure you want to logout?",
+        negativeText: "Cancel",
+        positiveText: "Logout",
+        positiveOnPressed: () {
+          logout();
+        },
+        negativeOnPressed: Get.back);
   }
 
-  void logout()async{
+  void logout() async {
     try {
       await AuthRepository().logoutUser();
-    }catch(_){}
-    finally {
+    } catch (_) {
+    } finally {
       Get.offAllNamed(LoginPage.routeName);
       SharedPreferencesDataProvider().clear();
       //LocalStorageDataProvider().clear();
     }
   }
 
-  void saveFcm()async{
-    try{
+  void saveFcm() async {
+    try {
       var body = {
         "fcm_token": await FirebaseMessaging.instance.getToken(),
         "type": Platform.isAndroid ? "android" : "ios"
       };
-      print('fcm');
-      print(body);
+      debugPrint('fcm');
+      // debugPrint(body as String?);
       final response = await _userProfileRepository.saveFcmToken(body: body);
-    }catch(_){
-    }
+    } catch (_) {}
   }
 
-  void getPackageInfo()async{
+  void getPackageInfo() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
     String version = packageInfo.version;

@@ -14,7 +14,7 @@ Future<void> show(context, child, {contWidth, contHeight, autoDismiss}) async {
     builder: (BuildContext context) {
       Size size = MediaQuery.of(context).size;
       autoDismiss
-          ? Future.delayed(Duration(seconds: 2), () {
+          ? Future.delayed(const Duration(seconds: 2), () {
               Navigator.of(context).pop(); // Close the dialog
             })
           : false;
@@ -68,7 +68,7 @@ Future bottomsheet(context, status, type, {VoidCallback? ontap}) {
                     gapHC(20),
                     tcCustomhead(
                         "Are you sure you want to \n"
-                        "${txtst} the ${types}?",
+                        "$txtst the $types?",
                         Colors.black87,
                         size: 21.0,
                         align: TextAlign.center,
@@ -110,7 +110,7 @@ Future<void> endBottomSheetDialog(title, subtitle, btnYesName, btnNoName,
   return Get.bottomSheet(
       barrierColor: Colors.black.withOpacity(0.7),
       Container(
-        padding: EdgeInsets.fromLTRB(20, 66, 20, 30),
+        padding: const EdgeInsets.fromLTRB(20, 66, 20, 30),
         decoration: boxDecorationC(Colors.white, 35.0, 35.0, 0.0, 0.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -142,7 +142,7 @@ Future<void> endBottomSheetDialog(title, subtitle, btnYesName, btnNoName,
                   child: Custombutton(
                       buttonName: btnNoName,
                       buttonColor: Colors.white,
-                      buttonBorderColor: Color(0xffCCCCCC),
+                      buttonBorderColor: const Color(0xffCCCCCC),
                       buttonTextColor: textColor,
                       onTap: () {
                         Get.back();

@@ -1,11 +1,8 @@
+import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart';
-import 'package:travel_claim/main.dart';
-import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/views/components/common.dart';
 
 class AppDialog {
   static showDialog({
@@ -31,7 +28,7 @@ class AppDialog {
                 if (title != null)
                   Text(
                     title,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 18.0,
                       fontWeight: FontWeight.w600,
                       color: Color(0xff120D26),
@@ -46,7 +43,7 @@ class AppDialog {
                       ),
                       Text(
                         content,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 14.0,
                           color: Color(0xFF2D2D2D),
                         ),
@@ -124,7 +121,8 @@ class AppDialog {
       borderRadius: 0.0,
     );
   }
-   static showToast(String message, {bool isError = false}) {
+
+  static showToast(String message, {bool isError = false}) {
     if (Get.isSnackbarOpen) {
       Get.closeAllSnackbars();
     }

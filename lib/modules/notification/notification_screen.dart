@@ -4,7 +4,6 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
 import 'package:travel_claim/modules/notification/controllers/notification_controller.dart';
-
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
@@ -21,7 +20,7 @@ class NotificationScreen extends StatelessWidget {
     return PopScope(
       canPop: true,
       onPopInvoked: (didPop) {
-        if(Get.isRegistered<LandingController>()){
+        if (Get.isRegistered<LandingController>()) {
           Get.find<LandingController>().getNotificationCount();
         }
       },
@@ -48,8 +47,9 @@ class NotificationScreen extends StatelessWidget {
                       List<TextSpan> spans = parseText(text);
                       return GestureDetector(
                         behavior: HitTestBehavior.opaque,
-                        onTap: (){
-                          notificationController.onTap(notificationController.notifications[index]);
+                        onTap: () {
+                          notificationController.onTap(
+                              notificationController.notifications[index]);
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -66,11 +66,13 @@ class NotificationScreen extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 10, horizontal: 10),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.end,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.end,
                                           children: [
                                             Text(
                                               notificationController
@@ -81,7 +83,8 @@ class NotificationScreen extends StatelessWidget {
                                             ),
                                           ],
                                         ),
-                                        RichText(text: TextSpan(children: spans))
+                                        RichText(
+                                            text: TextSpan(children: spans))
                                       ],
                                     ),
                                   ),
@@ -90,7 +93,15 @@ class NotificationScreen extends StatelessWidget {
                                   height: 4,
                                   decoration: boxDecorationC(
                                       notificationController
-                                          .notifications[index].status == "unread" ? primaryColor : primaryColor.withOpacity(0.6), 0.0, 0.0, 52, 52),
+                                                  .notifications[index]
+                                                  .status ==
+                                              "unread"
+                                          ? primaryColor
+                                          : primaryColor.withOpacity(0.6),
+                                      0.0,
+                                      0.0,
+                                      52,
+                                      52),
                                 ),
                               ],
                             ),

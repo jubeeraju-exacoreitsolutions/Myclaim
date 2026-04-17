@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:get/state_manager.dart';
 
 class Historycontroller extends GetxController {
   RxInt selectedPage = 0.obs;

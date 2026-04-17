@@ -3,8 +3,6 @@ import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:travel_claim/global/globalValues.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/customButton.dart';
@@ -35,10 +33,8 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   final FocusNode odometer_reading_before = FocusNode();
   @override
   void initState() {
-    dprint(
-        "########################### >${addexpensecontroller.lstrbranchName}");
-    dprint(
-        "########BranchList####################   >${addexpensecontroller.branchList.value}");
+    dprint("List branch name>${addexpensecontroller.lstrbranchName}");
+    dprint("######## BranchList  >${addexpensecontroller.branchList.value}");
     addexpensecontroller.apiGetCategories();
     // addexpensecontroller.apiGetListofTypeTrip();
     addexpensecontroller.selectedCtegory.value = [];
@@ -49,7 +45,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     addexpensecontroller.amountfocusNode.addListener(() {
       if (!addexpensecontroller.amountfocusNode.hasFocus) {
         // Perform action when keyboard is dismissed
-        print('Keyboard dismissed');
+        debugPrint('Keyboard dismissed');
         addexpensecontroller.formatNumber();
         // You can replace this with any action you want to perform
       }
@@ -80,7 +76,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
           body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
-              //         mainAxisSize: MainAxisSize.min,
+              //mainAxisSize: MainAxisSize.min,
               children: [
                 Expanded(
                   child: SingleChildScrollView(
@@ -194,7 +190,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                                 icon: const Icon(
                                     Icons.arrow_forward_ios_rounded,
                                     size: 13),
-
                                 // Array list of items
                                 items: addexpensecontroller.branchList.value
                                     .map((items) {
@@ -281,7 +276,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                                                     element["Oncheck"] == true)
                                                 .toList();
                                             dprint(
-                                                "selectedList>> ${selectedList}");
+                                                "selectedList>> $selectedList");
                                             controller.selectedCtegory.value =
                                                 selectedList;
                                           }
@@ -404,7 +399,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                                                               .value[index]
                                                           ["CategoryName"]),
                                                 )
-                                              : SizedBox()),
+                                              : const SizedBox()),
                                       addexpensecontroller.selectedCtegory
                                               .value[index]["Expand"]
                                           ? Column(
@@ -536,7 +531,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   }
 
   Widget categoryChips(title, image, bool checkerValue) {
-    dprint("checkerValue?>>> ${title}>>>>>>>>>> ${checkerValue}");
+    dprint("title > $title - $checkerValue");
     return Container(
       height: 35,
       decoration: boxBaseDecoration(Colors.white, 6),
@@ -547,12 +542,12 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               activeColor: Colors.green,
               value: checkerValue,
               onChanged: (bool? value) {
-                print("onchangeeee  ${value}");
+                dprint("onchange  $value");
                 setState(() {
                   checkerValue = value!;
                 });
 
-                dprint("VAA   ${title}  AAAAL >>${checkerValue}");
+                dprint("Title $title  Value  >>$checkerValue");
               }),
           Image.asset(
             image,
@@ -580,7 +575,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       final file = File(result.files.single.path!);
       filee = file;
       setState(() {});
-      dprint("FIIII>>>> ${filee!.path.split("/").last}");
+      dprint("FIIE>>>> ${filee!.path.split("/").last}");
     } else {
       // User canceled the picker
       // You can show snackbar or fluttertoast
@@ -716,6 +711,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       ],
     );
   }
+
   List<Widget> innerWidegt = [];
   // List<Widget>insidWidget(itemList){
   //   Size size =MediaQuery.of(context).size;
@@ -1310,7 +1306,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         gapHC(20),
-        ts("1.${name} details", primaryColor, weight: FontWeight.w500),
+        ts("1.$name details", primaryColor, weight: FontWeight.w500),
         const Divider(),
         gapHC(10),
         name == "Lodging" ||
@@ -1735,7 +1731,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   }
 
   void _addNewWidget(name, index) {
-    dprint("NAME >${name}");
+    dprint("NAME >$name");
     // setState(() {
     //   if (name == name) innerWidegt.add(insideScreen(name,index));
     // });
@@ -1748,7 +1744,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
           isCheck = !isCheck;
         });
         //  addexpensecontroller.update();
-        dprint("check  >>>>   ${isCheck}");
+        dprint("check  >>>>   $isCheck");
       },
       child: Container(
         height: 44,

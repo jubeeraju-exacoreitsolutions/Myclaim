@@ -1128,7 +1128,8 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                                     false),
                                             child: Custombutton(
                                                 onTap: () {
-                                                  print("ontap is doing here");
+                                                  debugPrint(
+                                                      "ontap is doing here");
                                                   approvalRequest(
                                                       context,
                                                       _controller.claim.value!
@@ -1800,7 +1801,7 @@ class DuplicationText extends StatelessWidget {
               // ?.firstWhere((cat) => cat.id == categoryId, orElse: () => Category(id: 0, r: "Not found"))
               // .reason;
               // Simulated API call
-              await Future.delayed(Duration(seconds: 2));
+              await Future.delayed(const Duration(seconds: 2));
               final data = {
                 'submittedDate': datas?.date,
                 'branchName':

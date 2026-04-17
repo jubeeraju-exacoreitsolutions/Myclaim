@@ -6,8 +6,8 @@ import 'package:travel_claim/modules/claim/claim_page.dart';
 import 'package:travel_claim/resources/myg_repository.dart';
 import 'package:travel_claim/utils/app_enums.dart';
 
-
-class HistoryController extends GetxController with GetSingleTickerProviderStateMixin{
+class HistoryController extends GetxController
+    with GetSingleTickerProviderStateMixin {
   var isBusy = false.obs;
   var allItems = <ClaimHistory>[].obs;
   var pendingItems = <ClaimHistory>[].obs;
@@ -52,13 +52,13 @@ class HistoryController extends GetxController with GetSingleTickerProviderState
     }
   }
 
-  void gotoClaimForm(ClaimForm claim){
-    Get.toNamed(ClaimPage.routeName,arguments: claim);
+  void gotoClaimForm(ClaimForm claim) {
+    Get.toNamed(ClaimPage.routeName, arguments: claim);
   }
 
   getHistory({bool isSilent = false}) async {
     try {
-      if(!isSilent) {
+      if (!isSilent) {
         isBusy(true);
       }
       pendingItems.clear();
@@ -67,9 +67,8 @@ class HistoryController extends GetxController with GetSingleTickerProviderState
       paidItems.clear();
       rejectedItems.clear();
 
-
       var response = await _repository.getClaimHistory();
-        allItems(response.claims);
+      allItems(response.claims);
 
       for (var item in response.claims) {
         switch (item.status) {
@@ -88,13 +87,12 @@ class HistoryController extends GetxController with GetSingleTickerProviderState
             break;
           case ClaimStatus.resubmitted:
             break;
-        } 
+        }
       }
-
     } catch (_) {
-      print('history claims get error: ${_.toString()}');
+      debugPrint('history claims get error: ${_.toString()}');
     } finally {
-      if(!isSilent) {
+      if (!isSilent) {
         isBusy(false);
       }
     }

@@ -1,14 +1,13 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:travel_claim/views/components/alertDialog.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/views/const/appassets.dart';
+import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/customButton.dart';
 import 'package:travel_claim/views/components/textInputField.dart';
-import 'package:travel_claim/views/const/appassets.dart';
+import 'package:travel_claim/views/components/alertDialog.dart';
 import 'package:travel_claim/views/screens/reqAdvance/reqAdvController/reqAdvanceController.dart';
-import 'package:travel_claim/views/style/colors.dart';
 
 class ReqadvanceScreen extends StatefulWidget {
   const ReqadvanceScreen({super.key});
@@ -31,6 +30,7 @@ class _ReqadvanceScreenState extends State<ReqadvanceScreen> {
     requestAdvancecontroller.focusNode.dispose();
     super.dispose();
   }
+
   @override
   void initState() {
     super.initState();
@@ -40,12 +40,13 @@ class _ReqadvanceScreenState extends State<ReqadvanceScreen> {
     requestAdvancecontroller.focusNode.addListener(() {
       if (!requestAdvancecontroller.focusNode.hasFocus) {
         // Perform action when keyboard is dismissed
-        print('Keyboard dismissed');
+        debugPrint('Keyboard dismissed');
         requestAdvancecontroller.formatNumber();
         // You can replace this with any action you want to perform
       }
     });
   }
+
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
@@ -54,7 +55,7 @@ class _ReqadvanceScreenState extends State<ReqadvanceScreen> {
       backgroundColor: Colors.white,
       appBar: customAppBar("Request Advance"),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +63,8 @@ class _ReqadvanceScreenState extends State<ReqadvanceScreen> {
               Container(
                 width: double.infinity,
                 margin: const EdgeInsets.symmetric(vertical: 17),
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                 decoration: boxOutlineShadowCustom(
                     Colors.white, 10.0, Colors.grey.shade400),
                 child: Column(
@@ -316,8 +318,8 @@ class _ReqadvanceScreenState extends State<ReqadvanceScreen> {
                       margin: const EdgeInsets.only(top: 10),
                       decoration: boxOutlineCustom(
                           Colors.white, 10.0, Colors.grey.shade400),
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

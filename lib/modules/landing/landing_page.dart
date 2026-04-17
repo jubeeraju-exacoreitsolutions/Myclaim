@@ -298,7 +298,7 @@ class LandingPage extends StatelessWidget {
               child: Obx(
                 () => Text(
                   _profileController.appVersion.value,
-                  style: TextStyle(
+                  style: const TextStyle(
                       fontSize: 11,
                       color: Colors.black87,
                       fontWeight: FontWeight.w400),

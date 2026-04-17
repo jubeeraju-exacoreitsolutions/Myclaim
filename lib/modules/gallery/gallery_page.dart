@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -69,7 +68,19 @@ class _GalleryPhotoViewWrapperState extends State<GalleryPhotoViewWrapper> {
             ),
             Padding(
               padding: const EdgeInsets.only(right: 8.0),
-              child: SafeArea(child: Align(alignment: Alignment.topRight,child: IconButton(onPressed: Get.back, icon: Icon(Icons.close,color: Colors.white,),style: IconButton.styleFrom(backgroundColor: Colors.black),highlightColor: primaryColor,))),
+              child: SafeArea(
+                  child: Align(
+                      alignment: Alignment.topRight,
+                      child: IconButton(
+                        onPressed: Get.back,
+                        icon: Icon(
+                          Icons.close,
+                          color: Colors.white,
+                        ),
+                        style:
+                            IconButton.styleFrom(backgroundColor: Colors.black),
+                        highlightColor: primaryColor,
+                      ))),
             )
           ],
         ),
@@ -81,18 +92,18 @@ class _GalleryPhotoViewWrapperState extends State<GalleryPhotoViewWrapper> {
     final GalleryItem item = widget.galleryItems[index];
     return item.isFile
         ? PhotoViewGalleryPageOptions(
-      imageProvider: FileImage(File(item.resource)),
-      initialScale: PhotoViewComputedScale.contained,
-      minScale: PhotoViewComputedScale.contained * (0.5 + index / 10),
-      maxScale: PhotoViewComputedScale.covered * 4.1,
-      heroAttributes: PhotoViewHeroAttributes(tag: item.id),
-    )
+            imageProvider: FileImage(File(item.resource)),
+            initialScale: PhotoViewComputedScale.contained,
+            minScale: PhotoViewComputedScale.contained * (0.5 + index / 10),
+            maxScale: PhotoViewComputedScale.covered * 4.1,
+            heroAttributes: PhotoViewHeroAttributes(tag: item.id),
+          )
         : PhotoViewGalleryPageOptions(
-      imageProvider: CachedNetworkImageProvider(item.resource),
-      initialScale: PhotoViewComputedScale.contained,
-      minScale: PhotoViewComputedScale.contained * (0.5 + index / 10),
-      maxScale: PhotoViewComputedScale.covered * 4.1,
-      heroAttributes: PhotoViewHeroAttributes(tag: item.id),
-    );
+            imageProvider: CachedNetworkImageProvider(item.resource),
+            initialScale: PhotoViewComputedScale.contained,
+            minScale: PhotoViewComputedScale.contained * (0.5 + index / 10),
+            maxScale: PhotoViewComputedScale.covered * 4.1,
+            heroAttributes: PhotoViewHeroAttributes(tag: item.id),
+          );
   }
 }

@@ -15,7 +15,6 @@ import 'package:travel_claim/modules/history/claim_resubmit_page.dart';
 import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
 import 'package:travel_claim/modules/history/controllers/history_detail_controller.dart';
 
-
 class ClaimResubmitConfirmationPage extends StatelessWidget {
   ClaimResubmitConfirmationPage({Key? key}) : super(key: key);
   static const routeName = '/claim_resubmit_confirmation';
@@ -604,7 +603,8 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                                       headTitle(
                                           "Remark",
                                           (_controller
-                                                  .reSubmittedCategories?[index]
+                                                      .reSubmittedCategories?[
+                                                          index]
                                                       .items?[formIndex]
                                                       .remarks
                                                       ?.isEmpty ??
@@ -630,7 +630,8 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                                           Expanded(
                                             flex: 5,
                                             child: (_controller
-                                                            .reSubmittedCategories?[index]
+                                                        .reSubmittedCategories?[
+                                                            index]
                                                         .items?[formIndex]
                                                         .files
                                                         ?.isNotEmpty ??
@@ -679,14 +680,14 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                                                     .items?[formIndex]
                                                     .amount !=
                                                 null) {
-                                          double max = ( _controller
-                                                    .reSubmittedCategories[
-                                                        index]
+                                          double max = (_controller
+                                                      .reSubmittedCategories[
+                                                          index]
                                                       .items?[formIndex]
                                                       .eligibleAmount ??
                                                   _controller
-                                                    .reSubmittedCategories[
-                                                        index]
+                                                      .reSubmittedCategories[
+                                                          index]
                                                       .items?[formIndex]
                                                       .selectedClass
                                                       ?.policy
@@ -721,7 +722,8 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
 
                                             totalKms = end - start;
                                             final gradeAmount = _controller
-                                                    .reSubmittedCategories?[index]
+                                                    .reSubmittedCategories?[
+                                                        index]
                                                     .items?[formIndex]
                                                     .selectedClass
                                                     ?.policy
@@ -786,7 +788,7 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                   child: Text(
                     "You can edit and resubmit the claim only once. If you resubmit this claim, you cannot resubmit it again.",
                     style: TextStyle(
-                        color: Color(0xff333333).withOpacity(0.8),
+                        color: const Color(0xff333333).withOpacity(0.8),
                         fontSize: 14),
                   ),
                 ),

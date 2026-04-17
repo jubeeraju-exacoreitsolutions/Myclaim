@@ -177,7 +177,7 @@ class ClaimResubmitPage extends StatelessWidget {
                                             ? "${_controller.claim.value!.approverDetails?.name} (${_controller.claim.value!.approverDetails?.employeeId})"
                                             : "${_controller.claim.value!.financeApproverDetails?.name} (${_controller.claim.value?.financeApproverDetails?.employeeId})",
                                         textAlign: TextAlign.right,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                             fontFamily: 'Roboto',
                                             fontSize: 14,
                                             color: Colors.black,
@@ -304,38 +304,45 @@ class ClaimResubmitPage extends StatelessWidget {
                               // do nothing
                             }
                             return ListView.separated(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemBuilder: (context, formIndex) {
-                                  return FormItem(
-                                    isResubmit: false,
-                                    category: _controller
-                                        .reSubmittedCategories[index],
-                                    formData: _controller.reSubmittedCategories[index].items?[formIndex] ?? ClaimFormData(),
-                                    index: formIndex + 1,
-                                    onDelete: formIndex > 0
-                                        ? () {
-                                            if (_controller
-                                                    .reSubmittedCategories[
-                                                        index]
-                                                    .items !=
-                                                null) {
-                                              _controller
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemBuilder: (context, formIndex) {
+                                return FormItem(
+                                  isResubmit: false,
+                                  category:
+                                      _controller.reSubmittedCategories[index],
+                                  formData: _controller
+                                          .reSubmittedCategories[index]
+                                          .items?[formIndex] ??
+                                      ClaimFormData(),
+                                  index: formIndex + 1,
+                                  onDelete: formIndex > 0
+                                      ? () {
+                                          if (_controller
                                                   .reSubmittedCategories[index]
-                                                  .items!
-                                                  .removeAt(formIndex);
-                                            }
-                                            _controller.emitFormChange();
+                                                  .items !=
+                                              null) {
+                                            _controller
+                                                .reSubmittedCategories[index]
+                                                .items!
+                                                .removeAt(formIndex);
                                           }
-                                        : null,
-                                  );
-                                },
-                                separatorBuilder: (context, index) =>
-                                    const Divider(
-                                      color: greyLight,
-                                      height: 30,
-                                    ),
-                                itemCount:_controller.reSubmittedCategories[index].items?.length ?? 0,);
+                                          _controller.emitFormChange();
+                                        }
+                                      : null,
+                                );
+                              },
+                              separatorBuilder: (context, index) =>
+                                  const Divider(
+                                color: greyLight,
+                                height: 30,
+                              ),
+                              itemCount: _controller
+                                      .reSubmittedCategories[index]
+                                      .items
+                                      ?.length ??
+                                  0,
+                            );
                           }),
                           gapHC(10)
                         ],
@@ -357,7 +364,7 @@ class ClaimResubmitPage extends StatelessWidget {
                     child: Text(
                       "You can edit and resubmit the claim only once. If you resubmit this claim, you cannot resubmit it again.",
                       style: TextStyle(
-                          color: Color(0xff333333).withOpacity(0.8),
+                          color: const Color(0xff333333).withOpacity(0.8),
                           fontSize: 14),
                     ),
                   ),

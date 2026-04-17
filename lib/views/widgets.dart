@@ -9,7 +9,8 @@ Widget headTitle(head, value, {colors, txtalign, fonsize}) {
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Flexible(flex: 5, child: ts(head, const Color(0xff333333).withOpacity(0.8))),
+      Flexible(
+          flex: 5, child: ts(head, const Color(0xff333333).withOpacity(0.8))),
       Expanded(
         flex: 5,
         child: Text(value ?? '',
@@ -19,7 +20,7 @@ Widget headTitle(head, value, {colors, txtalign, fonsize}) {
                 fontFamily: 'Roboto',
                 fontSize: fonsize ?? 14,
                 fontWeight: FontWeight.w500,
-                color: colors ?? Color(0xff333333))),
+                color: colors ?? const Color(0xff333333))),
       ),
     ],
   );
