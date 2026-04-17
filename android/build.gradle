@@ -1,5 +1,5 @@
 buildscript {
-    ext.kotlin_version = '1.9.22'
+    ext.kotlin_version = '2.1.0'
     repositories {
         google()
         mavenCentral()
@@ -24,8 +24,8 @@ subprojects {
     afterEvaluate { project ->
         if (project.hasProperty("android")) {
             android {
-                compileSdkVersion 34 
-                buildToolsVersion "34.0.0" 
+                compileSdkVersion 36 
+                buildToolsVersion "36.0.0" 
             }
         }
     }

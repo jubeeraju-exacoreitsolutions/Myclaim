@@ -1,20 +1,12 @@
-
-
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:travel_claim/configs/app_config.dart';
 
 
 class Global {
-
   static final Global _instance = Global._internal();
-
   // passes the instantiation to the _instance object
   factory Global() => _instance;
-
   //initialize variables in here
   Global._internal() {
     _wstrToken = '';
@@ -32,17 +24,10 @@ class Global {
   // var _wstrBranchList=[];
   var _wstrCylinderPara=[];
 
-
-
-
-
   // get wstrBranchName => _wstrBranchName;
   // set wstrBranchName(value) {
   //   _wstrBranchName = value;
   // }
-
-
-
 
   get wstrToken => _wstrToken;
   set wstrToken(value) {
@@ -61,8 +46,6 @@ class Global {
   set wstrEmpName(value) {
     _wstrempName = value;
   }
-
-
 
   // get wstrBranchList => _wstrBranchList;
   // set wstrBranchList(value) {

@@ -7,7 +7,6 @@ import 'package:travel_claim/utils/app_enums.dart';
 
 class SpecialApprovalListController extends GetxController with GetSingleTickerProviderStateMixin{
   var isBusy = false.obs;
-
   var allItems = <ClaimHistory>[].obs;
   var pendingItems = <ClaimHistory>[].obs;
   var paidItems = <ClaimHistory>[].obs;
@@ -17,6 +16,7 @@ class SpecialApprovalListController extends GetxController with GetSingleTickerP
   RxInt selectedPage = 0.obs;
   RxString lstrSelectedPage = "Al".obs;
      late PageController pageController;
+     
   @override
   void onInit() {
     getApprovalList();

@@ -1,18 +1,18 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:collection/collection.dart';
+import 'package:travel_claim/views/const/appassets.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/resources/myg_repository.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:get/get.dart';
 import 'package:travel_claim/models/category.dart';
 import 'package:travel_claim/models/claim_form.dart';
 import 'package:travel_claim/models/claim_history.dart';
 import 'package:travel_claim/models/employee.dart';
-import 'package:travel_claim/modules/claim_approval/controllers/claim_detail_approval_controller.dart';
-import 'package:travel_claim/modules/claim_approval/widgets/popup_card.dart';
-import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
-import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
-import 'package:travel_claim/resources/myg_repository.dart';
 import 'package:travel_claim/utils/app_enums.dart';
 import 'package:travel_claim/utils/app_formatter.dart';
 import 'package:travel_claim/views/components/alertDialog.dart';
@@ -20,10 +20,10 @@ import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/customButton.dart';
 import 'package:travel_claim/views/components/textInputField.dart';
-import 'package:travel_claim/views/const/appassets.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
-import 'package:collection/collection.dart';
+import 'package:travel_claim/modules/claim_approval/widgets/popup_card.dart';
+import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
+import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
+import 'package:travel_claim/modules/claim_approval/controllers/claim_detail_approval_controller.dart';
 
 class ClaimDetailApprovalPage extends StatelessWidget {
   ClaimDetailApprovalPage({Key? key}) : super(key: key);
@@ -234,7 +234,7 @@ class ClaimDetailApprovalPage extends StatelessWidget {
               _controller.claim.value!.status != ClaimStatus.pending
                   ? Container(
                       width: double.infinity,
-                      margin: EdgeInsets.symmetric(
+                      margin: const EdgeInsets.symmetric(
                         horizontal: 15,
                       ),
                       padding: const EdgeInsets.symmetric(
@@ -243,8 +243,8 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Color(0xffFF2424)),
-                          color: Color(0xffFFEDED)),
+                          border: Border.all(color: const Color(0xffFF2424)),
+                          color: const Color(0xffFFEDED)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -305,8 +305,8 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                           borderRadius:
                                               BorderRadius.circular(12),
                                           border: Border.all(
-                                              color: Color(0xffFF2424)),
-                                          color: Color(0xffFFEDED)),
+                                              color: const Color(0xffFF2424)),
+                                          color: const Color(0xffFFEDED)),
                                       child: ts('${e.approverRemarks}',
                                           Colors.black.withOpacity(0.6)),
                                     )
@@ -558,7 +558,6 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                                 "Total odometer reading",
                                                 "${_controller.claim.value!.categories![index].items?[formIndex].odoMeterEnd} KM" ??
                                                     'NA'),
-
                                           // Row(
                                           //   mainAxisAlignment:
                                           //       MainAxisAlignment
@@ -1038,12 +1037,12 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                                       ),
                                                     );
                                                   }),
-                                                  SizedBox(
+                                                  const SizedBox(
                                                     width: 10,
                                                   ),
                                                   ts(
                                                       "Check to enable special approval",
-                                                      Color(0xff333333)
+                                                      const Color(0xff333333)
                                                           .withOpacity(0.8)),
                                                 ],
                                               )
@@ -1320,7 +1319,6 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                       if (category.hasStartMeter ?? false)
                         headTitle(
                             "Total odometer reading", form.odoMeterEnd ?? 'NA'),
-
                       // Row(
                       //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       //   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1415,9 +1413,9 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                   const Color(0xff333333).withOpacity(0.8))),
                           Expanded(
                             flex: 5,
-                            child: form.files?.isNotEmpty==true
+                            child: form.files?.isNotEmpty == true
                                 ? AttachedFileWidget(
-                                    file: form.files?.first??"",
+                                    file: form.files?.first ?? "",
                                   )
                                 : const Text("Nil",
                                     style: TextStyle(
@@ -1765,7 +1763,7 @@ class DuplicationText extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        const Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
@@ -1777,7 +1775,7 @@ class DuplicationText extends StatelessWidget {
             Expanded(
               child: Text(
                 "Claim Duplication .",
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Roboto',
                   fontSize: 13,
                   fontWeight: FontWeight.w400,
@@ -1787,11 +1785,11 @@ class DuplicationText extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 4),
+        const SizedBox(height: 4),
         GestureDetector(
           onTap: () async {
             Get.dialog(
-              Center(child: CircularProgressIndicator()),
+              const Center(child: CircularProgressIndicator()),
               barrierDismissible: false,
             );
             try {
@@ -1815,7 +1813,6 @@ class DuplicationText extends StatelessWidget {
                 // 'otherEmployees': 'Alex, Meera',
                 'remarks': datas?.finanaceRemarks ?? datas?.finanaceRemarks
               };
-
               Get.back(); // Close loading
               expense_popup(data); // Open dialog with data
             } catch (e) {
@@ -1823,7 +1820,7 @@ class DuplicationText extends StatelessWidget {
               Get.snackbar("Error", "Failed to fetch data");
             }
           },
-          child: Text(
+          child: const Text(
             'Details',
             style: TextStyle(
               color: Colors.black,

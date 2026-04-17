@@ -20,13 +20,13 @@ class CustomSslImageDispaly extends StatelessWidget {
       future: fetchImage(url),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Container(
+          return SizedBox(
             width: height ?? 24.0,
             height: height ?? 24.0,
-            child: SizedBox(),
+            child: const SizedBox(),
           );
         } else if (snapshot.hasError) {
-          return Icon(Icons.error);
+          return const Icon(Icons.error);
         } else {
           return Center(
             child: Image.memory(

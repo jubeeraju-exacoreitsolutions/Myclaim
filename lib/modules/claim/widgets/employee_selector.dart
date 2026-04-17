@@ -8,7 +8,6 @@ import 'package:travel_claim/resources/myg_repository.dart';
 import 'package:travel_claim/views/components/app_dialog.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
 
 class EmployeeSelector extends StatefulWidget {
   final int maxSelection;
@@ -111,7 +110,6 @@ class _EmployeeSelectorState extends State<EmployeeSelector> {
                         }
                         selectedItems.add(data);
                       }
-
                       state.selectAndClose(data);
                       setState(() {});
                       widget.onChanged.call(selectedItems);
@@ -197,7 +195,6 @@ class FromToSectorState extends State<FromToSector> {
 // clearList(){
 //  selectedItems.clear();
 //  setState(() {
-
 //  });
 // }
   @override

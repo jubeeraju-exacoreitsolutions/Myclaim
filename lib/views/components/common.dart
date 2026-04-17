@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-// import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../style/colors.dart';
 
 //===========================================================Text Styles
@@ -147,7 +147,7 @@ BoxDecoration boxDecoration(color, double radius) => BoxDecoration(
           color: Colors.blueAccent.withOpacity(0.1),
           blurRadius: 8,
           spreadRadius: 1,
-          offset: Offset(4, 4),
+          offset: const Offset(4, 4),
         ),
       ],
       borderRadius: BorderRadius.all(Radius.circular(radius)),
@@ -180,7 +180,7 @@ BoxDecoration boxDecorationC(
           color: Colors.black.withOpacity(0.16),
           blurRadius: 2,
           spreadRadius: 1,
-          offset: Offset(3, 3),
+          offset: const Offset(3, 3),
         ),
       ],
       borderRadius: BorderRadius.only(
@@ -306,12 +306,12 @@ AppBar navigationAppBar(context, fnPageBack) => AppBar(
       backgroundColor: Colors.white12,
       elevation: 0,
       leading: Container(
-        margin: EdgeInsets.only(left: 10),
+        margin: const EdgeInsets.only(left: 10),
         child: InkWell(
           onTap: () {
             fnPageBack();
           },
-          child: Icon(
+          child: const Icon(
             Icons.arrow_back,
             color: Colors.black,
             size: 25,
@@ -325,12 +325,12 @@ AppBar navigationTitleAppBar(context, title, fnPageBack) => AppBar(
       backgroundColor: Colors.white12,
       elevation: 0,
       leading: Container(
-        margin: EdgeInsets.only(left: 10),
+        margin: const EdgeInsets.only(left: 10),
         child: InkWell(
           onTap: () {
             fnPageBack();
           },
-          child: Icon(
+          child: const Icon(
             Icons.arrow_back,
             color: Colors.black,
             size: 25,
@@ -516,7 +516,7 @@ Widget closeButton() {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
+        const Icon(
           Icons.close,
           color: Colors.white,
           size: 15,
@@ -536,7 +536,7 @@ Widget saveButton() {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(
+        const Icon(
           Icons.save,
           color: Colors.white,
           size: 15,
@@ -777,9 +777,9 @@ extension StateExt on State {
 //================================================== OPEN URL
 Future<void> _launchUrl(url) async {
   final Uri _url = Uri.parse(url);
-  // if (!await launchUrl(_url)) {
-  //   throw 'Could not launch $_url';
-  // }
+  if (!await launchUrl(_url)) {
+    throw 'Could not launch $_url';
+  }
 }
 
 //================================================== OPEN URL

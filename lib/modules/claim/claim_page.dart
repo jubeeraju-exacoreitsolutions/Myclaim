@@ -1,36 +1,31 @@
 import 'package:bounce/bounce.dart';
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_awesome_select_nw/flutter_awesome_select_nw.dart';
-import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
-import 'package:select_searchable_list/select_searchable_list.dart';
 import 'package:travel_claim/models/branch.dart';
 import 'package:travel_claim/models/claim_form.dart';
 import 'package:travel_claim/models/trip_type.dart';
-import 'package:travel_claim/modules/claim/controller/claim_controller.dart';
-import 'package:travel_claim/modules/claim/widgets/form_item.dart';
-import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
-import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
 import 'package:travel_claim/utils/api_base_helper.dart';
 import 'package:travel_claim/views/components/bg.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:travel_claim/views/components/common.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:travel_claim/views/components/customButton.dart';
+import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
 import 'package:travel_claim/views/components/image_dispalya.ssl.dart';
 import 'package:travel_claim/views/components/textInputField.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
+import 'package:select_searchable_list/select_searchable_list.dart';
+import 'package:travel_claim/modules/claim/widgets/form_item.dart';
+import 'package:flutter_awesome_select_nw/flutter_awesome_select_nw.dart';
+import 'package:travel_claim/modules/claim/controller/claim_controller.dart';
+import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
+import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
 
 class ClaimPage extends StatelessWidget {
   ClaimPage({Key? key}) : super(key: key);
-
   static const routeName = '/claim';
-
   final profileController = Get.find<ProfileController>();
   final claimController = Get.find<ClaimController>();
   final landingController = Get.find<LandingController>();
@@ -201,7 +196,7 @@ class ClaimPage extends StatelessWidget {
                         ts("Branch name", Colors.black),
                         gapHC(3),
                         Obx(() {
-                          print(claimController.isBusy.value.toString());
+                          debugPrint(claimController.isBusy.value.toString());
                           Map<int, String> branchMap = {
                             for (var branch in landingController.branches)
                               branch.id: branch.name
@@ -250,7 +245,7 @@ class ClaimPage extends StatelessWidget {
                                     : null,
                             multiple: true,
                             onChanged: (selectedIds) {
-                              debugPrint("ssssssssssss$selectedIds");
+                              debugPrint("Selected id :$selectedIds");
                               if (selectedIds != null &&
                                   selectedIds.isNotEmpty) {
                                 final matchedBranches =
@@ -268,10 +263,8 @@ class ClaimPage extends StatelessWidget {
                                 // Clear the selection if selectedIds is null or empty
                                 claimController.selectedBranch.clear();
                               }
-
                               // if (selectedIds != null && selectedIds.isNotEmpty) {
                               //   claimController.selectedBranch(selectedIds);
-
                               //   // claimController.selectedBranch(
                               //   //     landingController.branches.firstWhereOrNull(
                               //   //   (element) => element.id == selectedIds!.first,
@@ -288,7 +281,6 @@ class ClaimPage extends StatelessWidget {
                               return null;
                             },
                           );
-
                           //debugPrint(_controller.selectedCategory.value?.name);
                           return SmartSelect<Branch>.multiple(
                             title: 'Select branch',
@@ -486,9 +478,8 @@ class ClaimPage extends StatelessWidget {
                                                       hoverColor: Colors.black,
                                                       focusColor: Colors.black,
                                                       onChanged: (bool? value) {
-
-
-                                                        debugPrint("changed value$value");
+                                                        debugPrint(
+                                                            "changed value$value");
                                                         claimController
                                                             .addOrRemoveCategory(
                                                                 claimController
@@ -532,7 +523,7 @@ class ClaimPage extends StatelessWidget {
                         ),
                         gapHC(10),
                         Obx(() {
-                          print(
+                          debugPrint(
                               'opened sections: ${claimController.openedSections.toString()}');
                           if (claimController.selectedCategories.isEmpty) {
                             return const SizedBox.shrink();
@@ -574,7 +565,8 @@ class ClaimPage extends StatelessWidget {
                                 controller: con,
                                 title: tss(
                                     claimController
-                                        .selectedCategories[index].name??"",
+                                            .selectedCategories[index].name ??
+                                        "",
                                     Colors.black,
                                     15.0),
                                 leading: Image.network(
@@ -586,7 +578,6 @@ class ClaimPage extends StatelessWidget {
                                 ),
                                 //  CustomSslImageDispaly(url: claimController
                                 //       .selectedCategories[index].imageUrl),
-
                                 trailing: Icon(
                                   Icons.keyboard_arrow_down,
                                   color: primaryColor.withOpacity(0.8),
@@ -628,6 +619,9 @@ class ClaimPage extends StatelessWidget {
                                                               items.length) {
                                                         items.removeAt(
                                                             formIndex);
+                                                        claimController
+                                                            .totalItems
+                                                            .value -= 1;
                                                       }
                                                       claimController
                                                           .emitFormChange();
@@ -647,38 +641,65 @@ class ClaimPage extends StatelessWidget {
                                               0);
                                     }),
                                     gapHC(20),
-                                    Bounce(
-                                      onTap: () {
-                                        claimController.addNewFormItem(
-                                            claimController
-                                                .selectedCategories[index]);
-                                      },
-                                      child: Container(
-                                        decoration: boxOutlineCustom(
-                                            Colors.white, 10.0, primaryColor),
-                                        height: 46,
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 9, horizontal: 20),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            tssb("Add more", Colors.black,
-                                                FontWeight.w500),
-                                            gapWC(2),
-                                            const Icon(
-                                              Icons.add,
-                                              color: Colors.black,
-                                            )
-                                          ],
+                                    Obx(() {
+                                      final isLimitReached =
+                                          claimController.totalItems.value >=
+                                              claimController.maxTotalItems;
+
+                                      return Bounce(
+                                        onTap: isLimitReached
+                                            ? () {
+                                                Get.snackbar(
+                                                  "Limit reached",
+                                                  "You cannot add more categories. Maximum ${claimController.maxTotalItems} items allowed in total.",
+                                                  snackPosition:
+                                                      SnackPosition.BOTTOM,
+                                                  backgroundColor:
+                                                      Colors.redAccent,
+                                                  colorText: Colors.white,
+                                                  duration: const Duration(
+                                                      seconds: 2),
+                                                );
+                                              }
+                                            : () {
+                                                claimController.addNewFormItem(
+                                                    claimController
+                                                            .selectedCategories[
+                                                        index]);
+                                              },
+                                        child: Container(
+                                          decoration: boxOutlineCustom(
+                                              isLimitReached
+                                                  ? Colors.grey
+                                                  : Colors.white,
+                                              10.0,
+                                              isLimitReached
+                                                  ? Colors.grey
+                                                  : primaryColor),
+                                          height: 46,
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 9, horizontal: 20),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              tssb("Add more", Colors.black,
+                                                  FontWeight.w500),
+                                              gapWC(2),
+                                              const Icon(
+                                                Icons.add,
+                                                color: Colors.black,
+                                              )
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                    ),
+                                      );
+                                    }),
                                     gapHC(10)
                                   ],
                                 ),
                                 onTap: () {
-                                  print("is open: ${con.isExpanded}");
+                                  debugPrint("is open: ${con.isExpanded}");
                                   if (con.isExpanded) {
                                     claimController.openedSections([index]);
                                     /*Future.delayed(Duration(milliseconds: 500)).then((value) {
@@ -690,7 +711,7 @@ class ClaimPage extends StatelessWidget {
                                   }
                                 },
                                 onLongTap: () {
-                                  debugPrint("looooooooooong tapped!!");
+                                  debugPrint("long tapped!!");
                                 },
                               );
                             },
@@ -729,6 +750,9 @@ class ClaimPage extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(child: Obx(() {
+                          final isLimitReached =
+                              claimController.totalItems.value >
+                                  claimController.maxTotalItems;
                           if (claimController.isDraftBusy.isTrue) {
                             return const SpinKitThreeBounce(
                               color: primaryColor,
@@ -736,7 +760,18 @@ class ClaimPage extends StatelessWidget {
                             );
                           }
                           return Custombutton(
-                              onTap: claimController.saveToDrafts,
+                              onTap: isLimitReached
+                                  ? () {
+                                      Get.snackbar(
+                                        "Limit reached",
+                                        "You cannot add more categories. Maximum ${claimController.maxTotalItems} items allowed in total.",
+                                        snackPosition: SnackPosition.BOTTOM,
+                                        backgroundColor: Colors.redAccent,
+                                        colorText: Colors.white,
+                                        duration: const Duration(seconds: 2),
+                                      );
+                                    }
+                                  : claimController.saveToDrafts,
                               buttonName: "Save draft",
                               buttonColor: Colors.white,
                               buttonBorderColor: Colors.grey.shade400,

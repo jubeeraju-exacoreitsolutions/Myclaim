@@ -1,25 +1,19 @@
-import 'package:bounce/bounce.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
-import 'package:travel_claim/modules/drafts/controllers/draft_controller.dart';
-import 'package:travel_claim/modules/history/controllers/history_controller.dart';
-import 'package:travel_claim/modules/history/history_detail_page.dart';
-import 'package:travel_claim/modules/history/widgets/claim_history_card.dart';
-import 'package:travel_claim/utils/app_enums.dart';
-import 'package:travel_claim/utils/app_formatter.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/tabButton.dart';
+import 'package:travel_claim/modules/history/history_detail_page.dart';
 import 'package:travel_claim/views/screens/history/viewd_Innerscreen.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/modules/drafts/controllers/draft_controller.dart';
+import 'package:travel_claim/modules/history/controllers/history_controller.dart';
+import 'package:travel_claim/modules/history/widgets/claim_history_card.dart';
 
 class HistoryPage extends StatelessWidget {
   HistoryPage({Key? key}) : super(key: key);
-
   static const routeName = '/history';
-
   final _controller = Get.find<HistoryController>();
 
   @override
@@ -211,7 +205,7 @@ class HistoryPage extends StatelessWidget {
 
       if (_controller.paidItems.isEmpty) {
         return Center(child: ts("No paid claims", Colors.black54));
-      }
+      }                                                                       
 
       return RefreshIndicator(
         onRefresh: () async {

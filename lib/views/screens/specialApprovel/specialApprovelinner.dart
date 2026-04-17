@@ -38,8 +38,7 @@ class _SpecialapprovelinnerState extends State<Specialapprovelinner> {
       backgroundColor: Colors.white,
       appBar: customAppBar("Special Approvals"),
       body: Padding(
-        padding:   EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-
+        padding:   const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         child: Column(
           children: [
             Expanded(
@@ -51,9 +50,7 @@ class _SpecialapprovelinnerState extends State<Specialapprovelinner> {
                     const Divider(),
                     gapHC(5),
                     Container(
-                     // margin:   const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                
-                
+                     // margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                       decoration: boxDecoration(primaryColor, 10),
                       padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 15),
                       child: Row(
@@ -113,16 +110,12 @@ class _SpecialapprovelinnerState extends State<Specialapprovelinner> {
                         ],
                       ),),
                     gapHC(5),
-                    Divider(),
-                
-                
+                    const Divider(),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         headTitle("Number of employee", "01"),
-                
-                
                         gapHC(7),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -130,15 +123,13 @@ class _SpecialapprovelinnerState extends State<Specialapprovelinner> {
                             Flexible(
                                 flex: 5,
                                 child: ts("Attached files", Colors.black)),
-                
-                
                             Expanded(
                               flex: 5,
                               child: Row(
                                 children: [
                                   Image.asset(AppAssets.file,height: 16,width: 14,fit: BoxFit.fill,),
                                   gapWC(7),
-                                  Text("tickets.pdf",textAlign: TextAlign.left,overflow: TextOverflow.fade,style: const TextStyle(
+                                  const Text("tickets.pdf",textAlign: TextAlign.left,overflow: TextOverflow.fade,style: TextStyle(
                                       fontFamily: 'Roboto',fontSize: 14,
                                       fontWeight: FontWeight.bold,color: Colors.black)),
                                 ],
@@ -152,9 +143,6 @@ class _SpecialapprovelinnerState extends State<Specialapprovelinner> {
                         headTitle("Amount", "231.00 INR",),
                         gapHC(7),
                         headTitle("Remark", "Lorem Ipsum is simply dummy text of the printing and typesetting industry."),
-                
-                
-                
                       ],
                     ),
                     gapHC(5),
@@ -238,11 +226,9 @@ class _SpecialapprovelinnerState extends State<Specialapprovelinner> {
     String txtst = status=="approve"?"approve":status=="reject"?"reject":"";
     String buttontxtst = status=="approve"?"Approve":status=="reject"?"Reject":"";
     return Get.bottomSheet(
-
       Container(
           height: MediaQuery.of(context).size.height/2,
           width: MediaQuery.of(context).size.width,
-
           decoration: boxBaseDecorationC(Colors.white, 20, 20, 0, 0),
           child:  Padding(
             padding: const EdgeInsets.symmetric(vertical: 50,horizontal: 20),
@@ -281,16 +267,11 @@ class _SpecialapprovelinnerState extends State<Specialapprovelinner> {
                     ),
                   ],
                 ),
-
               ],
             ),
           )
       ),
-
-
       isDismissible: false,
-
-
       enableDrag: false,
 
     );

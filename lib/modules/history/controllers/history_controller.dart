@@ -9,13 +9,11 @@ import 'package:travel_claim/utils/app_enums.dart';
 
 class HistoryController extends GetxController with GetSingleTickerProviderStateMixin{
   var isBusy = false.obs;
-
   var allItems = <ClaimHistory>[].obs;
   var pendingItems = <ClaimHistory>[].obs;
   var approvedItems = <ClaimHistory>[].obs;
   var paidItems = <ClaimHistory>[].obs;
   var rejectedItems = <ClaimHistory>[].obs;
-
   RxInt selectedPage = 0.obs;
   late PageController pageController;
   RxString lstrSelectedPage = "Al".obs;

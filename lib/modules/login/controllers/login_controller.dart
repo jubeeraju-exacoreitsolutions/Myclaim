@@ -14,15 +14,12 @@ class LoginController extends GetxController {
   late var busy = false.obs;
   late var showPassword = false.obs;
 
-
   late final textControllerUsername = TextEditingController();
   late final textControllerPassword = TextEditingController();
 
   late final _authRepository = AuthRepository();
   late final _userProfileRepository = UserProfileRepository();
-
   late final _authController = Get.find<AuthController>();
-
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -70,7 +67,7 @@ class LoginController extends GetxController {
     if(textControllerPassword.text.isEmpty || textControllerPassword.text.length <3){
       AppDialog.showToast('Password must have at least 3 characters.',isError: true);
       return false;
-    }
+    } 
     return true;
   }
 

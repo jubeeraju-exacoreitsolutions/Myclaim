@@ -1,24 +1,21 @@
-import 'package:bounce/bounce.dart';
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:bounce/bounce.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/views/widgets.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:travel_claim/utils/app_formatter.dart';
+import 'package:travel_claim/views/components/bg.dart';
+import 'package:travel_claim/views/const/appassets.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/views/components/common.dart';
+import 'package:travel_claim/views/components/customButton.dart';
+import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:travel_claim/views/components/alertDialog.dart';
 import 'package:travel_claim/modules/claim/controller/claim_controller.dart';
 import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
 import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
 import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
-import 'package:travel_claim/utils/app_formatter.dart';
-import 'package:travel_claim/views/components/alertDialog.dart';
-import 'package:travel_claim/views/components/bg.dart';
-import 'package:travel_claim/views/components/common.dart';
-import 'package:travel_claim/views/components/customButton.dart';
-import 'package:travel_claim/views/const/appassets.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
-import 'package:path/path.dart';
-import 'package:collection/collection.dart';
 
 class ClaimConfirmationPage extends StatelessWidget {
   ClaimConfirmationPage({super.key});
@@ -214,7 +211,7 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                             children: [
                                                               ts(
                                                                   "Checked In",
-                                                                  Color(0xff333333)
+                                                                  const Color(0xff333333)
                                                                       .withOpacity(
                                                                           0.8)),
                                                               Text(
@@ -248,7 +245,7 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                           children: [
                                                             ts(
                                                                 "Checked Out",
-                                                                Color(0xff333333)
+                                                                const Color(0xff333333)
                                                                     .withOpacity(
                                                                         0.8)),
                                                             Text(
@@ -476,12 +473,12 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                                   .map(
                                                                 (e) {
                                                                   return Container(
-                                                                    padding: EdgeInsets.symmetric(
+                                                                    padding: const EdgeInsets.symmetric(
                                                                         vertical:
                                                                             5,
                                                                         horizontal:
                                                                             6),
-                                                                    margin: EdgeInsets.only(
+                                                                    margin: const EdgeInsets.only(
                                                                         bottom:
                                                                             2),
                                                                     decoration: BoxDecoration(
@@ -566,7 +563,7 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                         flex: 5,
                                                         child: ts(
                                                             "Attached files",
-                                                            Color(0xff333333)
+                                                            const Color(0xff333333)
                                                                 .withOpacity(
                                                                     0.8))),
                                                     Expanded(
@@ -775,22 +772,19 @@ class ClaimConfirmationPage extends StatelessWidget {
                     ),
                   )),
             ),
-
             /*const Padding(
               padding: EdgeInsets.symmetric(horizontal: 20),
-
               child: Divider(),
             ),*/
-
             Container(
               decoration: BoxDecoration(color: Colors.white, boxShadow: [
                 BoxShadow(
                   color: Colors.grey.shade200,
                   blurRadius: 5.0,
                   spreadRadius: 1,
-                  offset: Offset(0, -3),
+                  offset: const Offset(0, -3),
                 ),
-                BoxShadow(
+                const BoxShadow(
                   color: Colors.white,
                   blurRadius: 0.0,
                   spreadRadius: 0,
@@ -927,7 +921,7 @@ class ClaimConfirmationPage extends StatelessWidget {
       return 0;
     }
     int days = toDate.difference(fromDate).inDays;
-    print("the total days befor addition$days");
+    debugPrint("the total days befor addition$days");
     return days == 0 ? 1 : days;
   }
 }

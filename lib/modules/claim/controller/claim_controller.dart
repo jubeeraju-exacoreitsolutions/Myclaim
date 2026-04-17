@@ -1,22 +1,19 @@
-import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:travel_claim/global/globalValues.dart';
+import 'package:flutter/material.dart';
 import 'package:travel_claim/models/branch.dart';
 import 'package:travel_claim/models/category.dart';
+import 'package:travel_claim/models/trip_type.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/global/globalValues.dart';
 import 'package:travel_claim/models/claim_form.dart';
 import 'package:travel_claim/models/claim_history.dart';
 import 'package:travel_claim/models/draft_list_model.dart';
-import 'package:travel_claim/models/trip_type.dart';
-import 'package:travel_claim/modules/claim/claim_confirmation_page.dart';
-import 'package:travel_claim/modules/drafts/controllers/draft_controller.dart';
 import 'package:travel_claim/modules/landing/landing_page.dart';
 import 'package:travel_claim/resources/myg_repository.dart';
-import 'package:travel_claim/utils/local_storage_data_provider.dart';
 import 'package:travel_claim/views/components/app_dialog.dart';
 import 'package:travel_claim/views/components/customButton.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/utils/local_storage_data_provider.dart';
+import 'package:travel_claim/modules/claim/claim_confirmation_page.dart';
 
 class ClaimController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -25,8 +22,9 @@ class ClaimController extends GetxController
   var isFormAddBusy = false.obs;
   var isFormUpdateBusy = false.obs;
   var isCategoryBusy = false.obs;
- var selectedBranch = <Branch>[].obs;
-
+  var selectedBranch = <Branch>[].obs;
+  int maxTotalItems = 25;
+  var totalItems = 0.obs;
   var selectedTripType = Rxn<TripType>();
   var claimFrom = Rxn<ClaimForm>();
   var claimFromDraft = Rxn<DraftListModel>();
@@ -38,7 +36,7 @@ class ClaimController extends GetxController
   final formKey = GlobalKey<FormState>();
   var openedSections = [0].obs;
   var claim = Rxn<ClaimHistory>();
-  final _controller = Get.find<DraftController>();
+
   @override
   void onInit() {
     claimFromDraft(Get.arguments);
@@ -49,90 +47,94 @@ class ClaimController extends GetxController
     super.onInit();
   }
 
-  void initializeForEdit() async{
+  void initializeForEdit() async {
     await getDetails();
     selectedTripType(claim.value!.tripTypeDetails);
     selectedBranch(claim.value!.visitBranchDetail);
     textEditingControllerPurpose.text = claim.value!.tripPurpose;
     if (claim.value?.categories != null) {
-  for (var category in claim.value!.categories!) {
-    if (category.items != null) {
-      category.items = category.items!.map((item) {
-        return item.copyWith(
-          files: normalizeFiles(item.files),
-        );
-      }).toList();
+      for (var category in claim.value!.categories!) {
+        if (category.items != null) {
+          category.items = category.items!.map((item) {
+            return item.copyWith(
+              files: normalizeFiles(item.files),
+            );
+          }).toList();
+        }
+      }
     }
-  }
-}
+
     selectedCategories(claim.value!.categories);
-    if (claim.value?.tripClaimId.isNotEmpty==true) {
+    getTotalFormItems();
+    if (claim.value?.tripClaimId.isNotEmpty == true) {
       openedSections([]);
     }
   }
+
+  getTotalFormItems() {
+    int total = 0;
+    for (var category in selectedCategories) {
+      total += category.items?.length ?? 0;
+    }
+    totalItems.value = total;
+  }
+
   getDetails({bool isSilent = false}) async {
     try {
-      if(!isSilent) {
+      if (!isSilent) {
         isBusy(true);
       }
-      var response = await _repository.getDraftDetail(claimFromDraft.value?.tripClaimId??"");
-      
-        claim(response.claim);
-        // debugPrint(claim.value)
+      var response = await _repository
+          .getDraftDetail(claimFromDraft.value?.tripClaimId ?? "");
+      claim(response.claim);
     } catch (_) {
-      print('detail claims get error: ${_.toString()}');
+      debugPrint('detail claims get error: ${_.toString()}');
     } finally {
-      if(!isSilent) {
+      if (!isSilent) {
         isBusy(false);
       }
     }
   }
+
   Future<bool> showGetXBackConfirmation() async {
-  bool? result = await Get.dialog<bool>(
-    AlertDialog(
-      title: const Text("Confirm Exit"),
-      content: const Text("Are you sure you want to leave this page? Unsaved changes may be lost."),
-      actions: [
-        Row(
-          children: [
-            Expanded(
-              child:  Custombutton(
-                              onTap:  () => Get.back(result: true),
-                              buttonName: "Discard",
-                              buttonColor: Colors.white,
-                              buttonBorderColor: Colors.grey.shade400,
-                              buttonTextColor: primaryColor),
-              // TextButton(
-              //   onPressed: () => Get.back(result: true),
-              //   child: const Text("Discard"),
-              // ),
-            ),
-            SizedBox(width: 10,),
+    bool? result = await Get.dialog<bool>(
+      AlertDialog(
+        title: const Text("Confirm Exit"),
+        content: const Text(
+            "Are you sure you want to leave this page? Unsaved changes may be lost."),
+        actions: [
+          Row(
+            children: [
+              Expanded(
+                child: Custombutton(
+                    onTap: () => Get.back(result: true),
+                    buttonName: "Discard",
+                    buttonColor: Colors.white,
+                    buttonBorderColor: Colors.grey.shade400,
+                    buttonTextColor: primaryColor),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+              Expanded(
+                child: Custombutton(
+                    onTap: () {
+                      saveToDrafts();
+                    },
+                    buttonName: "Save",
+                    buttonColor: primaryColor,
+                    buttonTextColor: Colors.white),
+              )
+            ],
+          ),
+        ],
+      ),
+      barrierDismissible: false,
+    );
 
-               Expanded(
-                 child: Custombutton(
-                           
-                                onTap: () {
-                                  saveToDrafts();
-                                },
-                                buttonName: "Save",
-                                buttonColor: primaryColor,
-                                buttonTextColor: Colors.white),
-               )
-          ],
-        ),
-     
-        // AppButton(
-        //   onPressed:,
-        //   child: const Text("Save"),
-        // ),
-      ],
-    ),
-    barrierDismissible: false,
-  );
+    return result ?? false;
+  }
 
-  return result ?? false;
-}
   getCategories({bool isSilent = false}) async {
     try {
       if (!isSilent) {
@@ -143,7 +145,7 @@ class ClaimController extends GetxController
         categories(response.categories);
       }
     } catch (_) {
-      print('category error: ${_.toString()}');
+      debugPrint('category error: ${_.toString()}');
     } finally {
       if (!isSilent) {
         isCategoryBusy(false);
@@ -156,11 +158,10 @@ class ClaimController extends GetxController
   }
 
   void addOrRemoveCategory(Category category) {
-    debugPrint("category$category");
     int index = selectedCategories.indexOf(category);
-     debugPrint("index$index");
-     debugPrint("index${selectedCategories.contains(category)}");
     if (selectedCategories.contains(category)) {
+      totalItems.value -= category.items?.length ?? 0;
+      debugPrint("totalItemsx${totalItems.value}");
       List<int> newItems = [];
       for (var element in openedSections) {
         if (element == index) {
@@ -173,49 +174,69 @@ class ClaimController extends GetxController
       openedSections(newItems);
       selectedCategories.remove(category);
     } else {
-      if (category.items?.isEmpty==true) {
+      debugPrint("else case adding${totalItems.value}");
+      if (totalItems.value >= maxTotalItems) {
+        // show warning popup
+        Get.snackbar(
+          "Limit reached",
+          "You cannot add more categories. Maximum $maxTotalItems items allowed in total.",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+          duration: const Duration(seconds: 2),
+        );
+        return; // block adding
+      }
+      if (category.items?.isEmpty == true) {
         category.items?.add(ClaimFormData());
-      }debugPrint("category$category");
-      
+      }
+      debugPrint("category$category");
+
       selectedCategories.add(category);
-      debugPrint("ssssss$selectedCategories");
+      totalItems.value += 1;
+
+      debugPrint("after case adding${totalItems.value}");
       if (selectedCategories.length == 1) {
         openedSections([0]);
       }
     }
   }
 
-void addNewFormItem(Category category) {
-  isFormAddBusy(true);
+  void addNewFormItem(Category category) {
+    if (totalItems.value >= maxTotalItems) {
+      AppDialog.showToast(
+        "You can only add maximum $maxTotalItems items in total",
+        isError: true,
+      );
+      return;
+    }
+    isFormAddBusy(true);
 
-  final claim = ClaimFormData();
+    final claim = ClaimFormData();
 
-  if (category.classes != null && category.classes!.isNotEmpty) {
-    // pick the first class with a non-null gradeAmount
-    final validClass = category.classes!.firstWhere(
-      (cls) => (cls.policy?.gradeAmount ?? 0) > 0,
-      orElse: () => category.classes!.first,
-    );
+    if (category.classes != null && category.classes!.isNotEmpty) {
+      // pick the first class with a non-null gradeAmount
+      final validClass = category.classes!.firstWhere(
+        (cls) => (cls.policy?.gradeAmount ?? 0) > 0,
+        orElse: () => category.classes!.first,
+      );
+      debugPrint('grade Amount: ${validClass.policy?.gradeAmount}');
 
-    // print('✅ Selected class: ${validClass.s}');
-    print('✅ gradeAmount: ${validClass.policy?.gradeAmount}');
+      claim.selectedClass = validClass;
+      claim.classId = validClass.id;
+      claim.policyId = validClass.policy?.id;
+      claim.eligibleAmount = validClass.policy?.gradeAmount ?? 0;
+    } else {}
 
-    claim.selectedClass = validClass;
-    claim.classId = validClass.id;
-    claim.policyId = validClass.policy?.id;
-    claim.eligibleAmount = validClass.policy?.gradeAmount ?? 0;
-  } else {
-   
+    category.items?.add(claim);
+    totalItems.value += 1;
+    selectedCategories.refresh();
+    isFormAddBusy(false);
+
+    Future.delayed(const Duration(milliseconds: 500)).then((_) {
+      scrollToWidget(claim);
+    });
   }
-
-  category.items?.add(claim);
-  isFormAddBusy(false);
-
-  Future.delayed(const Duration(milliseconds: 500)).then((_) {
-    scrollToWidget(claim);
-  });
-}
-
 
   void emitFormUpdate() {
     isFormUpdateBusy(true);
@@ -231,8 +252,7 @@ void addNewFormItem(Category category) {
     try {
       isDraftBusy(true);
       if (_validateBaseForm()) {
-        print("is valid${claim.value }");
-
+        debugPrint("is valid${claim.value}");
         if (claim.value == null) {
           claimFrom(ClaimForm(
               tripType: selectedTripType.value ?? TripType(),
@@ -241,7 +261,7 @@ void addNewFormItem(Category category) {
               purpose: textEditingControllerPurpose.text,
               categories: selectedCategories));
         } else {
-             if (claimFrom.value == null) {
+          if (claimFrom.value == null) {
             claimFrom(ClaimForm()); // <- default empty form to avoid null
           }
 
@@ -251,25 +271,26 @@ void addNewFormItem(Category category) {
           form.purpose = textEditingControllerPurpose.text;
           form.categories = selectedCategories.value;
           claimFrom(form);
-           print("is claim  ${claim.value }");
+          debugPrint("value claim  ${claim.value}");
           // claimFrom.value?.tripType = selectedTripType.value ?? TripType();
-          
           // claimFrom.value?.branch = selectedBranch.value ?? [];
-          
           // claimFrom.value?.purpose = textEditingControllerPurpose.text;
           // claimFrom.value?.categories = selectedCategories.value;
           //     print("is claim  ${claim.value }");
           // // claimFrom(claimFrom.value);
           //  print("is claupdated    im  ${claim.value }");
-        
         }
-      print("is daaaaa${claim.value?.tripClaimId}");
-      if (claimFrom.value == null) {
-  throw Exception("Claim form data is missing. Cannot save draft.");
-}
+        debugPrint("is ${claim.value?.tripClaimId}");
+        if (claimFrom.value == null) {
+          throw Exception("Claim form data is missing. Cannot save draft.");
+        }
 
-       var response = claim.value?.tripClaimId!=null? await _repository.updateDraft(body: claimFrom.value!.toApiJson(),id:claim.value?.tripClaimId??"" ): await _repository.saveDraft(body: claimFrom.value!.toApiJson());
-        print("is response${response}");
+        var response = claim.value?.tripClaimId != null
+            ? await _repository.updateDraft(
+                body: claimFrom.value!.toApiJson(),
+                id: claim.value?.tripClaimId ?? "")
+            : await _repository.saveDraft(body: claimFrom.value!.toApiJson());
+        debugPrint("Response$response");
         if (response.success) {
           Get.until((route) => Get.currentRoute == LandingPage.routeName);
           AppDialog.showToast("Saved to drafts");
@@ -278,8 +299,8 @@ void addNewFormItem(Category category) {
         }
       }
     } catch (_) {
-       AppDialog.showToast(_.toString(), isError: true);
-      print('draft saving error: ${_.toString()}');
+      AppDialog.showToast(_.toString(), isError: true);
+      debugPrint('draft saving error: ${_.toString()}');
     } finally {
       isDraftBusy(false);
     }
@@ -307,10 +328,14 @@ void addNewFormItem(Category category) {
     bool areFilesValid = _validateFiles();
     bool isDateEmpty = _validateDates();
 
-
     if (isFormValid && areFilesValid) {
       if (selectedCategories.isEmpty) {
         AppDialog.showToast("Please select at least one category",
+            isError: true);
+        return false;
+      } else if (totalItems.value > maxTotalItems) {
+        AppDialog.showToast(
+            "You can only add maximum $maxTotalItems items in total",
             isError: true);
         return false;
       } else if (isDateEmpty) {
@@ -332,13 +357,13 @@ void addNewFormItem(Category category) {
       (element) {
         element.items?.forEach(
           (form) {
-            if (form.files?.isEmpty==true &&
+            if (form.files?.isEmpty == true &&
                 element.name?.toLowerCase() != 'food' &&
                 element.name?.toLowerCase() != 'cab' &&
                 element.name?.toLowerCase() != 'two-wheeler' &&
                 element.name?.toLowerCase() != 'four-wheeler') {
               form.fileError = "This is a mandatory field";
-              print('here');
+              debugPrint('here');
               emitFormUpdate();
               emitFormChange();
               valid = false;
@@ -355,11 +380,11 @@ void addNewFormItem(Category category) {
     bool valid = true;
     selectedCategories.forEach(
       (element) {
-        print('here 1');
+        debugPrint('here 1');
         element.items?.forEach(
           (form) {
-            print('here 2');
-            if (element?.hasFromDate==true) {
+            debugPrint('here 2');
+            if (element?.hasFromDate == true) {
               if (form.fromDate == null) {
                 form.isFrmdateEmpty = true;
                 emitFormUpdate();
@@ -404,8 +429,13 @@ void addNewFormItem(Category category) {
   }
 
   void save() async {
+    if (isBusy.value) {
+      return;
+    }
+
     try {
       isBusy(true);
+
       if (_validateForm()) {
         if (claimFrom.value == null) {
           claimFrom(ClaimForm(
@@ -422,17 +452,16 @@ void addNewFormItem(Category category) {
           claimFrom(claimFrom.value);
         }
 
+        // Save claim and handle response
         var response =
             await _repository.saveClaim(body: claimFrom.value!.toApiJson());
         if (response.success) {
-          if(claim.value?.tripClaimId!=null){
-            await _repository.deleteDraft(body:{"trip_claim_id":claim.value?.tripClaimId});
-
+          if (claim.value?.tripClaimId != null) {
+            await _repository
+                .deleteDraft(body: {"trip_claim_id": claim.value?.tripClaimId});
           }
-          // if (claimFrom.value!.storageId?.isNotEmpty??false) {
-          //   _localRepository.delete(claimFrom.value!.storageId);
-          // }
 
+          // Navigate to Landing Page after successful submission
           Get.until((route) => Get.currentRoute == LandingPage.routeName);
           AppDialog.showToast("Claim submitted successfully.");
         } else {
@@ -444,9 +473,10 @@ void addNewFormItem(Category category) {
         }
       }
     } catch (_) {
-      print('saving error: ${_.toString()}');
+      debugPrint('saving error: ${_.toString()}');
       AppDialog.showToast(_.toString());
     } finally {
+      // Set isBusy to false when done
       isBusy(false);
     }
   }
@@ -456,10 +486,10 @@ void addNewFormItem(Category category) {
       isBusy(true);
       if (_validateForm()) {
         Get.toNamed(ClaimConfirmationPage.routeName);
-        print('saving nave:');
+        debugPrint('saving nave:');
       }
     } catch (_) {
-      print('saving error: ${_.toString()}');
+      debugPrint('saving error: ${_.toString()}');
     } finally {
       isBusy(false);
     }
@@ -468,12 +498,12 @@ void addNewFormItem(Category category) {
   void scrollToWidget(ClaimFormData claim) {
     final context = claim.formKey
         .currentContext; //selectedCategories.first.items.first.formKey.currentContext;
-    print('scrolling check');
+    debugPrint('scrolling check');
     if (context != null) {
-      print('scrolling');
+      debugPrint('scrolling');
       Scrollable.ensureVisible(
         context,
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
         curve: Curves.easeInOut,
         alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
         alignment: 0.0,

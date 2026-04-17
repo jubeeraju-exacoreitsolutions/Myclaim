@@ -13,7 +13,8 @@ class NodatainprofileScreen extends StatefulWidget {
 class _NodatainprofileScreenState extends State<NodatainprofileScreen> {
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child: Scaffold(
+    return SafeArea(
+        child: Scaffold(
       backgroundColor: Colors.white,
       appBar: customAppBar("Profile"),
       body: Center(
@@ -21,14 +22,15 @@ class _NodatainprofileScreenState extends State<NodatainprofileScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(AppAssets.warning,),
+            Image.asset(
+              AppAssets.warning,
+            ),
             gapHC(20),
-            tss("Your data is being fetched;please be patient", Colors.black, 15.0)
-
+            tss("Your data is being fetched;please be patient", Colors.black,
+                15.0)
           ],
         ),
       ),
-
     ));
   }
 }

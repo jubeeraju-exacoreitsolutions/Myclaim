@@ -1,14 +1,15 @@
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
+//import 'package:appspector/appspector.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:appspector/appspector.dart';
 import 'package:travel_claim/routes/routes.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:travel_claim/views/style/colors.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:travel_claim/firebase_options.dart';
+import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/modules/splash/splash_page.dart';
 import 'package:keyboard_dismisser/keyboard_dismisser.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -37,7 +38,7 @@ void main() async {
   );
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   await FirebaseNotificationController().initialize();
-  runAppSpector();
+  //runAppSpector();
   runApp(const MyApp());
 }
 
@@ -99,14 +100,14 @@ class MyApp extends StatelessWidget {
   }
 }
 
-void runAppSpector() {
-  final config = Config()
-    ..iosApiKey = "Your iOS API_KEY"
-    ..androidApiKey =
-        "android_Y2M2YzVjMmUtYjUxOC00MzA4LWE5ZDEtNDk4MjZiYTcwMWQ2";
+// void runAppSpector() {
+//   final config = Config()
+//     ..iosApiKey = "Your iOS API_KEY"
+//     ..androidApiKey =
+//         "android_Y2M2YzVjMmUtYjUxOC00MzA4LWE5ZDEtNDk4MjZiYTcwMWQ2";
 
-  // If you don't want to start all monitors you can specify a list of necessary ones
-  config.monitors = [Monitors.http, Monitors.logs, Monitors.screenshot];
+//   // If you don't want to start all monitors you can specify a list of necessary ones
+//   config.monitors = [Monitors.http, Monitors.logs, Monitors.screenshot];
 
-  AppSpectorPlugin.run(config);
-}
+//   AppSpectorPlugin.run(config);
+// }

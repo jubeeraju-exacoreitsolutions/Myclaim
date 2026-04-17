@@ -1,33 +1,28 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/views/widgets.dart';
 import 'package:travel_claim/models/category.dart';
 import 'package:travel_claim/models/claim_form.dart';
-import 'package:travel_claim/models/employee.dart';
-import 'package:travel_claim/modules/claim_approval/claim_detail_approval_page.dart';
-import 'package:travel_claim/modules/claim_approval/controllers/claim_detail_approval_controller.dart';
-import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
-import 'package:travel_claim/modules/special_approval/controllers/special_detail_approval_controller.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:travel_claim/utils/app_enums.dart';
 import 'package:travel_claim/utils/app_formatter.dart';
-import 'package:travel_claim/views/components/alertDialog.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
-import 'package:travel_claim/views/components/customButton.dart';
-import 'package:travel_claim/views/components/textInputField.dart';
 import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:travel_claim/views/components/customButton.dart';
+import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
+import 'package:travel_claim/views/components/textInputField.dart';
+import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
+import 'package:travel_claim/modules/claim_approval/claim_detail_approval_page.dart';
+import 'package:travel_claim/modules/claim_approval/controllers/claim_detail_approval_controller.dart';
+import 'package:travel_claim/modules/special_approval/controllers/special_detail_approval_controller.dart';
 
 class SpecialDetailApprovalPage extends StatelessWidget {
   SpecialDetailApprovalPage({Key? key}) : super(key: key);
-
   static const routeName = '/special_detail_approval';
-
   final _controller = Get.find<SpecialDetailApprovalController>();
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -149,9 +144,9 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                   List<Category> cats = _controller.claim.value!.categories!;
 
                   return ListView.builder(
-                    padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,7 +171,8 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                                                 color: Color(0xffFF2424)),
                                             color: Color(0xffFFEDED)),
                                         child: ts(
-                                            e.approverRemarks?.isNotEmpty==true
+                                            e.approverRemarks?.isNotEmpty ==
+                                                    true
                                                 ? e.approverRemarks
                                                 : 'NA',
                                             Colors.black.withOpacity(0.6)))
@@ -200,8 +196,8 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                       children: [
                         Container(
                           padding:
-                              EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                          margin: EdgeInsets.symmetric(
+                              const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                          margin: const EdgeInsets.symmetric(
                               horizontal: 15, vertical: 15),
                           decoration: BoxDecoration(
                               color: Color(0xffE2E2E2),
@@ -215,7 +211,7 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                                 height: 25,
                                 width: 25,
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 width: 15,
                               ),
                               tss(
@@ -883,7 +879,7 @@ class SpecialDetailApprovalPage extends StatelessWidget {
                       ],
                     );
                   },
-                  separatorBuilder: (context, index) => SizedBox(
+                  separatorBuilder: (context, index) => const SizedBox(
                         height: 15,
                       ),
                   itemCount: _controller.claim.value!.categories!.length),

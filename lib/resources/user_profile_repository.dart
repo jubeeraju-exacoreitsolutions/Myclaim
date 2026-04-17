@@ -1,5 +1,3 @@
-
-
 import 'package:travel_claim/configs/api_constants.dart';
 import 'package:travel_claim/models/success.dart';
 import 'package:travel_claim/models/user.dart';
@@ -17,11 +15,12 @@ class UserProfileRepository {
     String image = await _preferences.getUserImage();
     String email = await _preferences.getUserMail();
     return User(
-        id: id,
-        profilePhoto: image,
-        name: name,
-        phoneNumber: mobile,
-        email: email,);
+      id: id,
+      profilePhoto: image,
+      name: name,
+      phoneNumber: mobile,
+      email: email,
+    );
   }
 
   Future<void> saveUser(User user) async {
@@ -38,12 +37,15 @@ class UserProfileRepository {
   }
 
   Future<PostResponse> deleteAccount() async {
-    final response = await _api.delete(ApiConstants.profile,header: {},);
+    final response = await _api.delete(
+      ApiConstants.profile,
+      header: {},
+    );
     return PostResponse.fromJson(response);
   }
 
   Future<PostResponse> saveFcmToken(
-      {required Map<String,dynamic> body}) async {
+      {required Map<String, dynamic> body}) async {
     final response = await _api.post(ApiConstants.devices, body: body);
     return PostResponse.fromJson(response);
   }

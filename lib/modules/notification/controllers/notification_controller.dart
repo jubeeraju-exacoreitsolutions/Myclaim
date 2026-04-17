@@ -9,10 +9,9 @@ import 'package:travel_claim/resources/myg_repository.dart';
 
 class NotificationController extends GetxController {
   var isBusy = false.obs;
-
   var notifications = <AppNotification>[].obs;
-
   final _repository = MygRepository();
+
   @override
   void onInit() {
     getNotifications();

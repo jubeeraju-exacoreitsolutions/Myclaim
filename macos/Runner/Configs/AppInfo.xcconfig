@@ -8,7 +8,7 @@
 PRODUCT_NAME = travel_claim
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.ios.travelclaim
+PRODUCT_BUNDLE_IDENTIFIER = com.ios.travelClaim
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2024 com.exacore. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.ios. All rights reserved.

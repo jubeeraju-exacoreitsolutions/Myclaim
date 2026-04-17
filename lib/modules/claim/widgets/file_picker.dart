@@ -1,12 +1,8 @@
 import 'dart:typed_data';
-
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:file_picker/file_picker.dart' as picker;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:travel_claim/configs/app_config.dart';
 import 'package:travel_claim/global/globalValues.dart';
 import 'package:travel_claim/modules/gallery/gallery_page.dart';
@@ -21,6 +17,8 @@ import 'package:travel_claim/views/components/image_dispalya.ssl.dart';
 import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/style/colors.dart';
 import 'package:path/path.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:file_picker/file_picker.dart' as picker;
 
 var selectedImageFile;
 
