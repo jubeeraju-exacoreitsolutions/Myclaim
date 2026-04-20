@@ -1,6 +1,7 @@
 class AppConfig {
   // static const String baseUrl = 'https://13.232.65.165'; //live url
-  static const String baseUrl = 'https://claims.mygoal.biz'; //live url
+  //static const String baseUrl = 'https://claims.mygoal.biz'; //live url
+  static const String baseUrl = 'https://claimstest.mygoal.biz';
   static const String imageBaseUrl = 'https://claims.mygoal.biz/storage/app/';
   static const String imageLiveBaseUrl = 'https://claims.mygoal.biz/storage/';
 
@@ -10,9 +11,9 @@ class AppConfig {
   static const Map<String, String> headers = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-  };static const Map<String, String> headersMultipart = {
+  };
+  static const Map<String, String> headersMultipart = {
     'Content-Type': 'application/x-www-form-urlencoded',
     'Accept': 'application/json',
   };
 }
-

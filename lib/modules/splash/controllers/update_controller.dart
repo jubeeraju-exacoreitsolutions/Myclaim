@@ -93,7 +93,7 @@ class UpdateController extends GetxController {
 // class UpdateController extends GetxController {
 //   Future<void> checkVersion() async {
 //     final newVersion = NewVersionPlus(
-//       androidId: 'com.ios.travel_claim',
+//       androidId: 'com.myg.travel_claim',
 //       iOSId: '1562152755', // <-- your real iOS App Store ID
 //     );
 

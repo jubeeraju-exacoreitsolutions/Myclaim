@@ -33,7 +33,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.ios.travelclaim"
+    namespace = "com.myg.travelclaim"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
 
@@ -41,11 +41,11 @@ android {
     ndkVersion = "26.1.10909125"
 
     defaultConfig {
-        applicationId = "com.ios.travelclaim"
+        applicationId = "com.myg.travelclaim"
         minSdkVersion = flutter.minSdkVersion
         targetSdk = 36
-        ersionCode = 28
-        versionName = "1.1.13"
+        VersionCode = 49
+        versionName = "1.0.2"
     }
 
     signingConfigs {
