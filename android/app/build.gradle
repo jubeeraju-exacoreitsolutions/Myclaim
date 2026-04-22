@@ -33,18 +33,17 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.myg.travelclaim"
+    namespace = "com.myg.travel_claim"
     compileSdk = 36
     buildToolsVersion = "36.0.0"
-
-    // ✅ Explicitly set your NDK version (for 16 KB page support)
-    ndkVersion = "26.1.10909125"
+    ndkVersion = "28.2.13676358"
+    //"26.1.10909125"
 
     defaultConfig {
-        applicationId = "com.myg.travelclaim"
+        applicationId = "com.myg.travel_claim"
         minSdkVersion = flutter.minSdkVersion
         targetSdk = 36
-        VersionCode = 49
+        versionCode = 49
         versionName = "1.0.2"
     }
 
@@ -85,7 +84,7 @@ dependencies {
     implementation "com.google.android.material:material:1.9.0"
 
     // ✅ Required for Java 8+ APIs (desugaring support)
-    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4"
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.4"
 
     // (Flutter dependencies will be auto-injected by the Flutter Gradle plugin)
 }

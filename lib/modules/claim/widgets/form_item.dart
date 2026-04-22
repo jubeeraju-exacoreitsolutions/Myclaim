@@ -61,7 +61,7 @@ class _FormItemState extends State<FormItem> {
 
   @override
   void initState() {
-    debugPrint("formadata${widget.category.id.runtimeType}");
+    debugPrint("form data : ${widget.category.id.runtimeType}");
 
     //Logger().i(widget.formData.toJson());
     textEditingControllerFrom.text = widget.formData.tripFrom ?? '';
@@ -89,7 +89,7 @@ class _FormItemState extends State<FormItem> {
       widget.formData.policyId = widget.category.classes!.first.policy?.id;
     }
     debugPrint(
-        'grade amount is here: ${widget.category.classes!.first.policy?.gradeAmount}');
+        'Grade amount : ${widget.category.classes!.first.policy?.gradeAmount}');
     if (widget.formData.selectedClass != null) {
       eligibleAmount(widget.category.classes!.first.policy?.gradeAmount);
       widget.formData.eligibleAmount = eligibleAmount.value;
@@ -106,13 +106,13 @@ class _FormItemState extends State<FormItem> {
     isUpdated.listen(
       (p0) {
         debugPrint(
-            'grade amount is here: ${widget.category.classes!.first.policy?.gradeAmount}');
+            'Grade amount : ${widget.category.classes!.first.policy?.gradeAmount}');
         debugPrint(
-            'amount: ${widget.formData.selectedClass?.policy?.gradeAmount}');
+            'Amount : ${widget.formData.selectedClass?.policy?.gradeAmount}');
         if (widget.formData.selectedClass != null &&
             widget.formData.selectedClass?.policy?.gradeAmount != null &&
             widget.formData.amount != null) {
-          debugPrint('amount: ${eligibleAmount.value}');
+          debugPrint('Amount : ${eligibleAmount.value}');
           max.value = eligibleAmount.value;
           totalKms.value = 0;
           if (widget.category.hasStartMeter ?? false) {

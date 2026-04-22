@@ -1,12 +1,11 @@
-import 'dart:convert';
 import 'dart:io';
-
+import 'dart:convert';
+import 'package:get/get.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:travel_claim/views/style/colors.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get/get.dart';
 import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
-import 'package:travel_claim/views/style/colors.dart';
 
 Future<void> onBackgroundMessage(RemoteMessage message) async {
   await Firebase.initializeApp();
@@ -20,10 +19,10 @@ Future<void> onBackgroundMessage(RemoteMessage message) async {
 void showNotification(int hashCode, String title, String body,
     {Map<String, dynamic>? payload}) {
   flutterLocalNotificationsPlugin.show(
-      hashCode,
-      title,
-      body,
-      NotificationDetails(
+      id: hashCode,
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(channel.id, channel.name,
             color: primaryColor,
             enableLights: channel.enableLights,
@@ -75,7 +74,7 @@ class FirebaseNotificationController {
     var initializationSettings = InitializationSettings(
         android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
     flutterLocalNotificationsPlugin.initialize(
-      initializationSettings,
+      settings: initializationSettings,
       onDidReceiveNotificationResponse: (details) {
         if (details.payload != null) {
           try {

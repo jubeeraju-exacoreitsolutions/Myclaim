@@ -96,7 +96,7 @@ class Category {
     if (json['claim_details'] != null) {
       items = <ClaimFormData>[];
       json['claim_details'].forEach((v) {
-        debugPrint("ddddddd");
+        debugPrint("calling claim details");
         items?.add(ClaimFormData.fromApiJson(v));
       });
     }
@@ -124,7 +124,7 @@ Category(
   }
 
   Map<String, dynamic> toJson() {
-    debugPrint("calling to json");
+    //debugPrint("calling category to json");
     final Map<String, dynamic> data = <String, dynamic>{};
     data['category_id'] = id;
     data['category_name'] = name;
@@ -252,7 +252,7 @@ class Policy {
   });
 
   Policy.fromJson(Map<String, dynamic> json) {
-    debugPrint("calling to json");
+    //debugPrint("calling policy from json");
     id = json['policy_id'];
     gradeId = json['grade_id'];
     gradeType = json['grade_type'];

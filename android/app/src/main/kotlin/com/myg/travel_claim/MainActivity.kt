@@ -1,4 +1,4 @@
-package com.myg.myg_travel_claim
+package com.myg.travel_claim
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -8,22 +8,22 @@ import 'package:travel_claim/utils/app_enums.dart';
 import 'package:travel_claim/utils/app_formatter.dart';
 
 class ClaimForm {
-   int? id;
-   String? storageId;
-   TripType? tripType;
- List< Branch>? branch;
-   DateTime? createdAt;
-   String? purpose;
-   List<Category>? categories;
+  int? id;
+  String? storageId;
+  TripType? tripType;
+  List<Branch>? branch;
+  DateTime? createdAt;
+  String? purpose;
+  List<Category>? categories;
 
   ClaimForm({
     this.id = 0,
     this.storageId = '',
-     this.tripType,
+    this.tripType,
     this.branch,
-     this.createdAt,
-     this.purpose,
-     this.categories,
+    this.createdAt,
+    this.purpose,
+    this.categories,
   });
 
   ClaimForm.fromJson(Map<String, dynamic> json) {
@@ -52,7 +52,7 @@ class ClaimForm {
     data['id'] = id;
     data['storage_id'] = storageId;
     data['trip_type'] = tripType?.toJson();
-    data['branch'] =branch?.map((e) => e.toJson()).toList();
+    data['branch'] = branch?.map((e) => e.toJson()).toList();
     data['created_at'] = createdAt.toString();
     data['purpose'] = purpose;
     data['categories'] = categories?.map((v) => v.toJson()).toList();
@@ -65,18 +65,18 @@ class ClaimForm {
     data['triptype_id'] = tripType?.id;
     data['visit_branch_id'] = branch?.map((e) => e.id).toList();
     data['trip_purpose'] = purpose;
-   data['claim_details'] = categories?.expand((category) {
-  final categoryId = category.id;
-  return category.items?.map((item) {
-    item.categorId = categoryId; // ✅ inject category_id
-    return item.toApiJson();
-  }) ?? [];
-}).toList() ?? [];
+    data['claim_details'] = categories?.expand((category) {
+          final categoryId = category.id;
+          return category.items?.map((item) {
+                item.categorId = categoryId; // ✅ inject category_id
+                return item.toApiJson();
+              }) ??
+              [];
+        }).toList() ??
+        [];
 
-      
-  return data;
+    return data;
   }
-  
 }
 
 class ClaimFormData {
@@ -96,19 +96,19 @@ class ClaimFormData {
   bool? isToDateIsEmpty;
   late int noOfEmployees;
   late List<Employee> employees;
-   String? remarks;
-   String? approverRemarks;
+  String? remarks;
+  String? approverRemarks;
   double? amount;
   double? totalAmount;
   double? deductedAmount;
   double? eligibleAmount;
-   List<String>? files;
+  List<String>? files;
   late String fileError;
   CategoryClass? selectedClass;
   late ClaimStatus status;
   String? approverId;
   late bool sentForApproval;
-   bool? isEnableSendApproval;
+  bool? isEnableSendApproval;
   late int rejectionCount;
   late GlobalKey<FormState> formKey;
 
@@ -132,7 +132,7 @@ class ClaimFormData {
     this.fileError = '',
     this.approverRemarks = '',
     this.amount = 0,
-    this.totalAmount=0,
+    this.totalAmount = 0,
     this.eligibleAmount = 0,
     this.deductedAmount = 0,
     this.files = const [],
@@ -145,12 +145,12 @@ class ClaimFormData {
   }) : formKey = GlobalKey<FormState>();
 
   ClaimFormData.fromJson(Map<String, dynamic> json) {
-    debugPrint("the deduct amount${json["deduct_amount"]}");
-    debugPrint("the json lat${json['lat']},${json['lon']}");
+    debugPrint("The deduction amount : ${json["deduct_amount"]}");
+    debugPrint("the lat : ${json['lat']},${json['lon']}");
     id = json['id'];
     categorId = json['category_id'];
-  fromLat = json['lat']?.toString();
-fromLong = json['lon']?.toString();
+    fromLat = json['lat']?.toString();
+    fromLong = json['lon']?.toString();
 
     classId = json['class_id'];
     policyId = json['policy_id'];
@@ -171,7 +171,7 @@ fromLong = json['lon']?.toString();
     }
     remarks = json['remarks'] ?? '';
     approverRemarks = json['approver_remarks'] ?? '';
-    amount = json['amount'] ?? json['unit_amount']??json['amount'];
+    amount = json['amount'] ?? json['unit_amount'] ?? json['amount'];
     deductedAmount = json["deduct_amount"] ?? 0;
     debugPrint("the deduct amount${json["deduct_amount"]}");
     eligibleAmount = null;
@@ -190,13 +190,13 @@ fromLong = json['lon']?.toString();
   }
 
   ClaimFormData.fromApiJson(Map<String, dynamic> json) {
-     debugPrint("the lat long${json['lat']?.toString()}");
-    
+    debugPrint("Latitude : ${json['lat']?.toString()}, Longitude : ${json['lon']?.toString()}");
+
     id = json['trip_claim_details_id'];
-    categorId=json['category_id'];
-   fromLat = json['lat']?.toString();
-fromLong = json['lon']?.toString();
-    debugPrint("the json lat$fromLat,$fromLong");
+    categorId = json['category_id'];
+    fromLat = json['lat']?.toString();
+    fromLong = json['lon']?.toString();
+    debugPrint("Latitude : $fromLat, Longitude : $fromLong");
     status = json['status'].toString().toClaimStatus;
     approverId = json["approver_id"].toString();
     classId = json['class_id'];
@@ -260,8 +260,8 @@ fromLong = json['lon']?.toString();
     data['to_date'] = toDate.toString();
     data['trip_from'] = tripFrom;
     data['trip_to'] = tripTo;
-    data['lat']=fromLat;
-    data['lon']=fromLong;
+    data['lat'] = fromLat;
+    data['lon'] = fromLong;
     data['odo_meter_start'] = odoMeterStart;
     data['odo_meter_end'] = odoMeterEnd;
     data['no_of_employees'] = noOfEmployees;
@@ -275,16 +275,15 @@ fromLong = json['lon']?.toString();
   }
 
   Map<String, dynamic> toApiJson() {
-    debugPrint("dddddddddddddd");
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = id;
     data['trip_claim_details_id'] = id;
-    data["category_id"]=categorId;
-    
+    data["category_id"] = categorId;
+
     data['class_id'] = classId;
     data['policy_id'] = policyId;
-     data['lat']=fromLat;
-    data['lon']=fromLong;
+    data['lat'] = fromLat;
+    data['lon'] = fromLong;
     data['from_date'] =
         fromDate != null ? AppFormatter.formatYYYYMMDD(fromDate!) : null;
     data['to_date'] =
@@ -300,72 +299,70 @@ fromLong = json['lon']?.toString();
     data['person_details'] = employees.map((v) => v.toJson()).toList();
     data['remarks'] = remarks;
     data['unit_amount'] = amount;
-    data['file_url'] = files?.isNotEmpty==true ? files?.first : null;
+    data['file_url'] = files?.isNotEmpty == true ? files?.first : null;
     data['policy_details'] = selectedClass?.toJson();
     return data;
   }
+
   ClaimFormData copyWith({
-  String? id,
-  int? classId,
-  int? policyId,
-  DateTime? fromDate,
-  DateTime? toDate,
-  String? tripFrom,
-  String? tripTo,
-  String? odoMeterStart,
-  String? odoMeterEnd,
-  bool? isFrmdateEmpty,
-  bool? isToDateIsEmpty,
-  int? noOfEmployees,
-  List<Employee>? employees,
-  String? remarks,
-  String? approverRemarks,
-  double? amount,
-  double? deductedAmount,
-  double? eligibleAmount,
-  List<String>? files,
-  String? fileError,
-  CategoryClass? selectedClass,
-  ClaimStatus? status,
-  String? approverId,
-  bool? sentForApproval,
-  bool? isEnableSendApproval,
-  int? rejectionCount,
-  GlobalKey<FormState>? formKey,
-}) {
-  return ClaimFormData(
-    id: id ?? this.id,
-    classId: classId ?? this.classId,
-    policyId: policyId ?? this.policyId,
-    fromDate: fromDate ?? this.fromDate,
-    toDate: toDate ?? this.toDate,
-    tripFrom: tripFrom ?? this.tripFrom,
-    tripTo: tripTo ?? this.tripTo,
-    odoMeterStart: odoMeterStart ?? this.odoMeterStart,
-    odoMeterEnd: odoMeterEnd ?? this.odoMeterEnd,
-    isFrmdateEmpty: isFrmdateEmpty ?? this.isFrmdateEmpty,
-    isToDateIsEmpty: isToDateIsEmpty ?? this.isToDateIsEmpty,
-    noOfEmployees: noOfEmployees ?? this.noOfEmployees,
-    employees: employees ?? this.employees,
-    remarks: remarks ?? this.remarks,
-    approverRemarks: approverRemarks ?? this.approverRemarks,
-    amount: amount ?? this.amount,
-    deductedAmount: deductedAmount ?? this.deductedAmount,
-    eligibleAmount: eligibleAmount ?? this.eligibleAmount,
-    files: files ?? this.files,
-    fileError: fileError ?? this.fileError,
-    selectedClass: selectedClass ?? this.selectedClass,
-    status: status ?? this.status,
-    approverId: approverId ?? this.approverId,
-    sentForApproval: sentForApproval ?? this.sentForApproval,
-    rejectionCount: rejectionCount ?? this.rejectionCount,
-    isEnableSendApproval:isEnableSendApproval??this.isEnableSendApproval 
-  )..formKey = formKey ?? this.formKey;
+    String? id,
+    int? classId,
+    int? policyId,
+    DateTime? fromDate,
+    DateTime? toDate,
+    String? tripFrom,
+    String? tripTo,
+    String? odoMeterStart,
+    String? odoMeterEnd,
+    bool? isFrmdateEmpty,
+    bool? isToDateIsEmpty,
+    int? noOfEmployees,
+    List<Employee>? employees,
+    String? remarks,
+    String? approverRemarks,
+    double? amount,
+    double? deductedAmount,
+    double? eligibleAmount,
+    List<String>? files,
+    String? fileError,
+    CategoryClass? selectedClass,
+    ClaimStatus? status,
+    String? approverId,
+    bool? sentForApproval,
+    bool? isEnableSendApproval,
+    int? rejectionCount,
+    GlobalKey<FormState>? formKey,
+  }) {
+    return ClaimFormData(
+        id: id ?? this.id,
+        classId: classId ?? this.classId,
+        policyId: policyId ?? this.policyId,
+        fromDate: fromDate ?? this.fromDate,
+        toDate: toDate ?? this.toDate,
+        tripFrom: tripFrom ?? this.tripFrom,
+        tripTo: tripTo ?? this.tripTo,
+        odoMeterStart: odoMeterStart ?? this.odoMeterStart,
+        odoMeterEnd: odoMeterEnd ?? this.odoMeterEnd,
+        isFrmdateEmpty: isFrmdateEmpty ?? this.isFrmdateEmpty,
+        isToDateIsEmpty: isToDateIsEmpty ?? this.isToDateIsEmpty,
+        noOfEmployees: noOfEmployees ?? this.noOfEmployees,
+        employees: employees ?? this.employees,
+        remarks: remarks ?? this.remarks,
+        approverRemarks: approverRemarks ?? this.approverRemarks,
+        amount: amount ?? this.amount,
+        deductedAmount: deductedAmount ?? this.deductedAmount,
+        eligibleAmount: eligibleAmount ?? this.eligibleAmount,
+        files: files ?? this.files,
+        fileError: fileError ?? this.fileError,
+        selectedClass: selectedClass ?? this.selectedClass,
+        status: status ?? this.status,
+        approverId: approverId ?? this.approverId,
+        sentForApproval: sentForApproval ?? this.sentForApproval,
+        rejectionCount: rejectionCount ?? this.rejectionCount,
+        isEnableSendApproval: isEnableSendApproval ?? this.isEnableSendApproval)
+      ..formKey = formKey ?? this.formKey;
+  }
 }
-
-}
-
-
 
 class ClaimResponse {
   final String? message;

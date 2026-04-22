@@ -1,13 +1,12 @@
 import 'dart:io';
-
-import 'package:easy_pdf_viewer/easy_pdf_viewer.dart';
-import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:travel_claim/views/components/bg.dart';
-import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
+import 'package:flutter/material.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+import 'package:travel_claim/views/components/bg.dart';
+
 class PdfViewer extends StatefulWidget {
   final String file;
+
   const PdfViewer({Key? key, required this.file}) : super(key: key);
 
   @override
@@ -16,35 +15,167 @@ class PdfViewer extends StatefulWidget {
 
 class _PdfViewerState extends State<PdfViewer> {
   bool _isLoading = true;
-   PDFDocument? document;
-  DownloadProgress? downloadProgress;
+  bool _hasError = false;
 
   @override
-  void initState() {
-    loadDocument();
-    super.initState();
-  }
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: customAppBar(basename(widget.file)),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            // 📄 PDF Viewer
+            widget.file.startsWith("http")
+                ? SfPdfViewer.network(
+                    widget.file,
+                    onDocumentLoaded: (details) {
+                      setState(() => _isLoading = false);
+                    },
+                    onDocumentLoadFailed: (details) {
+                      setState(() {
+                        _isLoading = false;
+                        _hasError = true;
+                      });
+                      print("Error: ${details.description}");
+                    },
+                  )
+                : SfPdfViewer.file(
+                    File(widget.file),
+                    onDocumentLoaded: (details) {
+                      setState(() => _isLoading = false);
+                    },
+                    onDocumentLoadFailed: (details) {
+                      setState(() {
+                        _isLoading = false;
+                        _hasError = true;
+                      });
+                      print("Error: ${details.description}");
+                    },
+                  ),
 
-  @override
-  void setState(VoidCallback fn) {
-    if (mounted) {
-      super.setState(fn);
-    }
-  }
+            // ⏳ Loader
+            if (_isLoading)
+              const Center(
+                child: CircularProgressIndicator(),
+              ),
 
-  void loadDocument() async {
-
-    PDFDocument.fromURLWithDownloadProgress(
-      widget.file,
-      downloadProgress: (downloadProgress) => setState(() {
-        this.downloadProgress = downloadProgress;
-      }),
-      onDownloadComplete: (document) => setState(() {
-        this.document = document;
-        _isLoading = false;
-      }),
+            // ❌ Error UI
+            if (_hasError)
+              const Center(
+                child: Text(
+                  "Failed to load PDF",
+                  style: TextStyle(color: Colors.red),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import 'dart:io';
+// import 'package:path/path.dart';
+// import 'package:flutter/material.dart';
+// import 'package:http/http.dart' as http;
+// import 'package:path_provider/path_provider.dart';
+// import 'package:travel_claim/views/components/bg.dart';
+// // import 'package:easy_pdf_viewer/easy_pdf_viewer.dart';
+// import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+
+// class PdfViewer extends StatefulWidget {
+//   final String file;
+//   const PdfViewer({Key? key, required this.file}) : super(key: key);
+
+//   @override
+//   State<PdfViewer> createState() => _PdfViewerState();
+// }
+
+// class _PdfViewerState extends State<PdfViewer> {
+//   bool _isLoading = true;
+//   PDFDocument? document;
+//   DownloadProgress? downloadProgress;
+
+//   @override
+//   void initState() {
+//     loadDocument();
+//     super.initState();
+//   }
+
+//   @override
+//   void setState(VoidCallback fn) {
+//     if (mounted) {
+//       super.setState(fn);
+//     }
+//   }
+
+//   void loadDocument() async {
+//     PDFDocument.fromURLWithDownloadProgress(
+//       widget.file,
+//       downloadProgress: (downloadProgress) => setState(() {
+//         this.downloadProgress = downloadProgress;
+//       }),
+//       onDownloadComplete: (document) => setState(() {
+//         this.document = document;
+//         _isLoading = false;
+//       }),
+//     );
+//   }
+
+//   Widget buildProgress() {
+//     if (downloadProgress == null) return const SizedBox();
+//     String parseBytesToKBs(int? bytes) {
+//       if (bytes == null) return '0 KBs';
+//       return '${(bytes / 1000).toStringAsFixed(2)} KBs';
+//     }
+//     String progressString = parseBytesToKBs(downloadProgress!.downloaded);
+//     if (downloadProgress!.totalSize != null) {
+//       progressString += '/ ${parseBytesToKBs(downloadProgress!.totalSize)}';
+//     }
+//     return Column(
+//       children: [
+//         const SizedBox(height: 20),
+//         Text(progressString),
+//       ],
+//     );
+//   }
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: customAppBar(basename(widget.file)),
+//       body: SafeArea(
+//         child: _isLoading || document == null
+//             ? const Center(
+//                 child: CircularProgressIndicator(),
+//               )
+//             : PDFViewer(
+//                 document: document!,
+//               ),
+//       ),
+//     );
+//   }
+// }
+
 
 
 //     Future<void> loadDocument() async {
@@ -54,7 +185,7 @@ class _PdfViewerState extends State<PdfViewer> {
 //     String filePath = "${dir.path}/sample.pdf";
 
 //     var response = await http.get(Uri.parse(widget.file));
-    
+
 //     if (response.statusCode != 200) {
 //       throw Exception('Failed to load PDF: ${response.statusCode}');
 //     }
@@ -75,44 +206,3 @@ class _PdfViewerState extends State<PdfViewer> {
 //     });
 //   }
 // }
-
-
-  Widget buildProgress() {
-    if (downloadProgress == null) return const SizedBox();
-
-    String parseBytesToKBs(int? bytes) {
-      if (bytes == null) return '0 KBs';
-
-      return '${(bytes / 1000).toStringAsFixed(2)} KBs';
-    }
-
-    String progressString = parseBytesToKBs(downloadProgress!.downloaded);
-    if (downloadProgress!.totalSize != null) {
-      progressString += '/ ${parseBytesToKBs(downloadProgress!.totalSize)}';
-    }
-
-    return Column(
-      children: [
-        const SizedBox(height: 20),
-        Text(progressString),
-      ],
-    );
-  }
-
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: customAppBar(basename(widget.file)),
-      body: SafeArea(
-        child: _isLoading ||document==null
-            ? const Center(
-          child: CircularProgressIndicator(),
-        )
-            : PDFViewer(
-          document: document!,
-        ),
-      ),
-    );
-  }
-}
