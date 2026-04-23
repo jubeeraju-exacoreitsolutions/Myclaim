@@ -24,7 +24,7 @@ import 'package:travel_claim/modules/landing/controllers/landing_controller.dart
 import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
 
 class ClaimPage extends StatelessWidget {
-  ClaimPage({Key? key}) : super(key: key);
+  ClaimPage({super.key});
   static const routeName = '/claim';
   final profileController = Get.find<ProfileController>();
   final claimController = Get.find<ClaimController>();
@@ -575,6 +575,11 @@ class ClaimPage extends StatelessWidget {
                                       "",
                                   height: 25,
                                   width: 25,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    debugPrint("IMAGE LOAD ERROR: $error");
+                                    return Icon(Icons.broken_image, size: 25);
+                                  },
                                 ),
                                 //  CustomSslImageDispaly(url: claimController
                                 //       .selectedCategories[index].imageUrl),

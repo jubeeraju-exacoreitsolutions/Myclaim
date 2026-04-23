@@ -1,19 +1,18 @@
 import 'dart:io';
-
 import 'package:flutter/widgets.dart';
 
 void main() async {
   // Get the project name from pubspec.yaml
   final pubspec = File('pubspec.yaml');
   if (!pubspec.existsSync()) {
-    debugPrint('pubspec.yaml not found');
+   // debugPrint('pubspec.yaml not found');
     return;
   }
   final lines = pubspec.readAsLinesSync();
   final projectNameLine =
       lines.firstWhere((line) => line.startsWith('name:'), orElse: () => '');
   if (projectNameLine == '') {
-    debugPrint('Project name not found in pubspec.yaml');
+   // debugPrint('Project name not found in pubspec.yaml');
     return;
   }
   final projectName = projectNameLine.split(':')[1].trim();

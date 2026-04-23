@@ -114,7 +114,7 @@ validCheck(String s) {
   }
 }
 String getFullImageUrl(String imagePath) {
-  debugPrint("the image url is here $imagePath");
+  debugPrint("Image path : $imagePath");
   // If it's already a full URL, return as is
   if (imagePath.startsWith('http') || imagePath.startsWith('https')) {
     return imagePath;
