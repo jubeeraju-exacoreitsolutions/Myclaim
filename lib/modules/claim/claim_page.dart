@@ -1,7 +1,7 @@
+import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:travel_claim/models/branch.dart';
 import 'package:travel_claim/models/claim_form.dart';
 import 'package:travel_claim/models/trip_type.dart';
@@ -29,7 +29,6 @@ class ClaimPage extends StatelessWidget {
   final profileController = Get.find<ProfileController>();
   final claimController = Get.find<ClaimController>();
   final landingController = Get.find<LandingController>();
-
   @override
   Widget build(BuildContext context) {
     return RawGestureDetector(

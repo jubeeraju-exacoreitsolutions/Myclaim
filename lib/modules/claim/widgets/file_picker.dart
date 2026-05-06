@@ -1,6 +1,7 @@
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:path/path.dart';
+import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:travel_claim/configs/app_config.dart';
@@ -13,15 +14,14 @@ import 'package:travel_claim/utils/api_base_helper.dart';
 import 'package:travel_claim/views/components/app_dialog.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/customButton.dart';
-import 'package:travel_claim/views/components/image_dispalya.ssl.dart';
 import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/style/colors.dart';
-import 'package:path/path.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart' as picker;
+import 'package:travel_claim/views/components/image_dispalya.ssl.dart';
+
 
 var selectedImageFile;
-
 class FilePicker extends StatefulWidget {
   List<String> selectedFiles;
   final ValueChanged<List<String>> onChanged;

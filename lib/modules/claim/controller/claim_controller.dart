@@ -17,25 +17,27 @@ import 'package:travel_claim/modules/claim/claim_confirmation_page.dart';
 
 class ClaimController extends GetxController
     with GetSingleTickerProviderStateMixin {
+  int maxTotalItems = 25;
+  var totalItems = 0.obs;
+  var openedSections = [0].obs;
+
   var isBusy = false.obs;
   var isDraftBusy = false.obs;
   var isFormAddBusy = false.obs;
   var isFormUpdateBusy = false.obs;
   var isCategoryBusy = false.obs;
+
   var selectedBranch = <Branch>[].obs;
-  int maxTotalItems = 25;
-  var totalItems = 0.obs;
   var selectedTripType = Rxn<TripType>();
+  var selectedCategories = <Category>[].obs;
   var claimFrom = Rxn<ClaimForm>();
   var claimFromDraft = Rxn<DraftListModel>();
+  var categories = <Category>[].obs;
+  final formKey = GlobalKey<FormState>();
+  var claim = Rxn<ClaimHistory>();
   final _repository = MygRepository();
   final _localRepository = LocalStorageDataProvider();
   TextEditingController textEditingControllerPurpose = TextEditingController();
-  var categories = <Category>[].obs;
-  var selectedCategories = <Category>[].obs;
-  final formKey = GlobalKey<FormState>();
-  var openedSections = [0].obs;
-  var claim = Rxn<ClaimHistory>();
 
   @override
   void onInit() {
@@ -107,7 +109,12 @@ class ClaimController extends GetxController
             children: [
               Expanded(
                 child: Custombutton(
-                    onTap: () => Get.back(result: true),
+                    onTap: () {
+                      if (isDraftBusy.value) return;
+
+                      Get.back(result: true);
+                    },
+                    // onTap: () => Get.back(result: true),
                     buttonName: "Discard",
                     buttonColor: Colors.white,
                     buttonBorderColor: Colors.grey.shade400,
@@ -119,8 +126,14 @@ class ClaimController extends GetxController
               Expanded(
                 child: Custombutton(
                     onTap: () {
+                      if (isDraftBusy.value) return;
+
+                      Get.back(); // close dialog first
                       saveToDrafts();
                     },
+                    // onTap: () {
+                    //   saveToDrafts();
+                    // },
                     buttonName: "Save",
                     buttonColor: primaryColor,
                     buttonTextColor: Colors.white),
@@ -191,7 +204,6 @@ class ClaimController extends GetxController
         category.items?.add(ClaimFormData());
       }
       debugPrint("category$category");
-
       selectedCategories.add(category);
       totalItems.value += 1;
 

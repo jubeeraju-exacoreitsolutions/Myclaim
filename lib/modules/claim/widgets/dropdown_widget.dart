@@ -1,9 +1,10 @@
 import 'package:bounce/bounce.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:travel_claim/models/category.dart';
-import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:travel_claim/views/components/common.dart';
+
 
 class DropDownWidget extends StatefulWidget {
   DropDownWidget({super.key, required this.onChanged, required this.selectedClass, required this.items, this.hint = 'Class'});
