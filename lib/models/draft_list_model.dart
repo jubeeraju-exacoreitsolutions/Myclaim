@@ -1,4 +1,3 @@
-
 class DraftListResponse {
   late bool success;
   late String message;
@@ -24,8 +23,6 @@ class DraftListResponse {
     };
   }
 }
-
-
 
 class DraftListModel {
   String? tripClaimId;
@@ -118,11 +115,13 @@ class DraftListModel {
       'finance_status': financeStatus,
       'finance_status_change_date': financeStatusChangeDate,
       'trip_type_details': tripTypeDetails?.toJson(),
-      'visit_branch_detail': visitBranchDetail?.map((e) => e?.toJson()).toList(),
+      'visit_branch_detail':
+          visitBranchDetail?.map((e) => e?.toJson()).toList(),
       'last_date': lastDate,
     };
   }
 }
+
 class TripTypeDetails {
   int? triptypeId;
   String? triptypeName;
@@ -143,6 +142,7 @@ class TripTypeDetails {
     };
   }
 }
+
 class VisitBranchDetail {
   int? branchId;
   String? branchName;

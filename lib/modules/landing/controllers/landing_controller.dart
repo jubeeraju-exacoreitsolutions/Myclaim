@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:travel_claim/models/branch.dart';
 import 'package:travel_claim/models/trip_type.dart';
-import 'package:travel_claim/modules/splash/controllers/update_controller.dart';
 import 'package:travel_claim/resources/myg_repository.dart';
+import 'package:travel_claim/modules/splash/controllers/update_controller.dart';
 
 class LandingController extends GetxController
     with GetSingleTickerProviderStateMixin {

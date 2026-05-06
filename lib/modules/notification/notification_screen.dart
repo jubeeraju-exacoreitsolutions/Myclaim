@@ -1,12 +1,12 @@
+import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:get/get.dart';
-import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
-import 'package:travel_claim/modules/notification/controllers/notification_controller.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
+import 'package:travel_claim/modules/notification/controllers/notification_controller.dart';
 
 class NotificationScreen extends StatelessWidget {
   NotificationScreen({Key? key}) : super(key: key);

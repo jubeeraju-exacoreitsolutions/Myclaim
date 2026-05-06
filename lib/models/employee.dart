@@ -3,7 +3,8 @@ class EmployeeResponse {
   late String message;
   late List<Employee> employee;
 
-  EmployeeResponse({this.success = false, this.message = '', this.employee = const []});
+  EmployeeResponse(
+      {this.success = false, this.message = '', this.employee = const []});
 
   EmployeeResponse.fromJson(Map<String, dynamic> json) {
     message = json['message'];

@@ -3,7 +3,8 @@ class BranchResponse {
   late String message;
   late List<Branch> branches;
 
-  BranchResponse({this.success = false, this.message = '', this.branches = const []});
+  BranchResponse(
+      {this.success = false, this.message = '', this.branches = const []});
 
   BranchResponse.fromJson(Map<String, dynamic> json) {
     message = json['message'];
@@ -29,7 +30,7 @@ class Branch {
   late String name;
   late String code;
 
-  Branch({this.id = 0,this.name = '',this.code = ''});
+  Branch({this.id = 0, this.name = '', this.code = ''});
 
   Branch.fromJson(Map<String, dynamic> json) {
     id = json['branch_id'];
@@ -45,16 +46,13 @@ class Branch {
     return data;
   }
 
-
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is Branch &&
-        other.id == id;
+    return other is Branch && other.id == id;
   }
 
   @override
   int get hashCode => id.hashCode;
-
 }

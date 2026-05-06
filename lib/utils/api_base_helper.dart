@@ -1,24 +1,24 @@
+import 'dart:io';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:path/path.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
+import 'package:http/io_client.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:get/get.dart' hide FormData, MultipartFile, Response;
-import 'package:http/io_client.dart';
-import 'package:http_interceptor/http/intercepted_client.dart';
-import 'package:http_interceptor/http_interceptor.dart' as customHttp;
-import 'package:path/path.dart';
 import 'package:http/http.dart' as flutter_http;
 import 'package:travel_claim/configs/api_constants.dart';
 import 'package:travel_claim/configs/app_config.dart';
-import 'package:travel_claim/modules/login/controllers/auth_controller.dart';
 import 'package:travel_claim/utils/app_exception.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:http_interceptor/http/intercepted_client.dart';
+import 'package:get/get.dart' hide FormData, MultipartFile, Response;
+import 'package:http_interceptor/http_interceptor.dart' as customHttp;
 import 'package:travel_claim/utils/shared_preferences_data_provider.dart';
+import 'package:travel_claim/modules/login/controllers/auth_controller.dart';
 
 class CustomImageProvider extends CachedNetworkImageProvider {
   final Dio dio = Dio();

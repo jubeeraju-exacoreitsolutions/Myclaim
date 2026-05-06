@@ -9,7 +9,8 @@ class ClaimHistoryResponse {
   late String message;
   late List<ClaimHistory> claims;
 
-  ClaimHistoryResponse({this.success = false, this.message = '', this.claims = const []});
+  ClaimHistoryResponse(
+      {this.success = false, this.message = '', this.claims = const []});
 
   ClaimHistoryResponse.fromJson(Map<String, dynamic> json) {
     message = json['message'];
@@ -52,7 +53,9 @@ class ClaimDetailResponse {
     data['data'] = claim?.toJson();
     return data;
   }
-}extension ClaimHistoryCopyWith on ClaimHistory {
+}
+
+extension ClaimHistoryCopyWith on ClaimHistory {
   ClaimHistory copyWith({
     String? tripClaimId,
     TripType? tripTypeDetails,
@@ -60,7 +63,7 @@ class ClaimDetailResponse {
     Employee? userDetails,
     Employee? financeApproverDetails,
     String? tripPurpose,
-   List< Branch>? visitBranchDetail,
+    List<Branch>? visitBranchDetail,
     List<Category>? categories,
     ClaimStatus? status,
     ClaimStatus? tripHistoryStatus,
@@ -81,7 +84,8 @@ class ClaimDetailResponse {
       tripTypeDetails: tripTypeDetails ?? this.tripTypeDetails,
       approverDetails: approverDetails ?? this.approverDetails,
       userDetails: userDetails ?? this.userDetails,
-      financeApproverDetails: financeApproverDetails ?? this.financeApproverDetails,
+      financeApproverDetails:
+          financeApproverDetails ?? this.financeApproverDetails,
       tripPurpose: tripPurpose ?? this.tripPurpose,
       visitBranchDetail: visitBranchDetail ?? this.visitBranchDetail,
       categories: categories ?? this.categories,
@@ -102,7 +106,6 @@ class ClaimDetailResponse {
   }
 }
 
-
 class ClaimHistory {
   late String tripClaimId;
   TripType? tripTypeDetails;
@@ -120,41 +123,39 @@ class ClaimHistory {
   late ClaimStatus financeStatus;
   late String tmgId;
   late String date;
-   String? finanaceRemarks;
-   String? tripApprovedDate;
-   String? tripRejectedDate;
-   String? financeApprovedDate;
+  String? finanaceRemarks;
+  String? tripApprovedDate;
+  String? tripRejectedDate;
+  String? financeApprovedDate;
   late double totalAmount;
 
   ClaimHistory(
       {this.tripClaimId = '',
-        this.tripTypeDetails,
-        this.approverDetails,
-        this.userDetails,
-        this.finanaceRemarks="",
-
-        this.financeApproverDetails,
-        this.tripPurpose = '',
-        this.pendingFrom = '',
-        this.tripApproverRemarks = '',
-        this.visitBranchDetail,
-        this.categories,
-        this.status = ClaimStatus.none,
-        this.tripHistoryStatus = ClaimStatus.none,
-        this.approverStatus = ClaimStatus.none,
-        this.financeStatus = ClaimStatus.none,
-        this.tmgId = '',
-        this.date = '',
-        this.tripApprovedDate = '',
-        this.tripRejectedDate = '',
-        this.financeApprovedDate = '',
-        this.totalAmount = 0
-      });
+      this.tripTypeDetails,
+      this.approverDetails,
+      this.userDetails,
+      this.finanaceRemarks = "",
+      this.financeApproverDetails,
+      this.tripPurpose = '',
+      this.pendingFrom = '',
+      this.tripApproverRemarks = '',
+      this.visitBranchDetail,
+      this.categories,
+      this.status = ClaimStatus.none,
+      this.tripHistoryStatus = ClaimStatus.none,
+      this.approverStatus = ClaimStatus.none,
+      this.financeStatus = ClaimStatus.none,
+      this.tmgId = '',
+      this.date = '',
+      this.tripApprovedDate = '',
+      this.tripRejectedDate = '',
+      this.financeApprovedDate = '',
+      this.totalAmount = 0});
 
   ClaimHistory.fromJson(Map<String, dynamic> json) {
     tripClaimId = json['trip_claim_id'] ?? '';
     status = json['trip_status'].toString().toClaimStatus;
-    finanaceRemarks=json["finance_remarks"] ??"";
+    finanaceRemarks = json["finance_remarks"] ?? "";
     tripHistoryStatus = json['trip_history_status'].toString().toClaimStatus;
     approverStatus = json['approver_status'].toString().toClaimStatus;
     financeStatus = json['finance_status'].toString().toClaimStatus;
@@ -179,10 +180,10 @@ class ClaimHistory {
         ? new Employee.fromJson(json['finance_approver_details'])
         : null;
     tripPurpose = json['trip_purpose']?.toString() ?? '';
-    visitBranchDetail =json['visit_branch_detail'] != null
-          ? List<Branch>.from(
-              json['visit_branch_detail'].map((x) => Branch.fromJson(x)))
-          : null;
+    visitBranchDetail = json['visit_branch_detail'] != null
+        ? List<Branch>.from(
+            json['visit_branch_detail'].map((x) => Branch.fromJson(x)))
+        : null;
     categories = <Category>[];
     if (json['categories'] != null) {
       categories = <Category>[];
@@ -191,9 +192,9 @@ class ClaimHistory {
       });
     }
   }
-@override
-String toString() {
-  return '''
+  @override
+  String toString() {
+    return '''
 ClaimHistory {
   tripClaimId: $tripClaimId,
   tripPurpose: $tripPurpose,
@@ -218,7 +219,7 @@ ClaimHistory {
   categories: ${categories?.map((c) => c.toJson()).toList()}
 }
 ''';
-}
+  }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
@@ -231,7 +232,8 @@ ClaimHistory {
     }
     data['trip_purpose'] = this.tripPurpose;
     if (this.visitBranchDetail != null) {
-      data['visit_branch_detail'] = this.visitBranchDetail!.map((x) => x.toJson()).toList();
+      data['visit_branch_detail'] =
+          this.visitBranchDetail!.map((x) => x.toJson()).toList();
     }
     if (this.categories != null) {
       data['categories'] = this.categories!.map((v) => v.toJson()).toList();
@@ -239,7 +241,6 @@ ClaimHistory {
     return data;
   }
 }
-
 
 class DuplicateEmployee {
   final int? userId;
@@ -252,29 +253,27 @@ class DuplicateEmployee {
   final String? documentDate;
   final int? categoryId;
 
-  DuplicateEmployee({
-    this.userId,
-    this.empId,
-    this.empName,
-    this.tripClaimId,
-    this.tripClaimDetailId,
-    this.isDuplication,
-    this.category,
-    this.documentDate,
-    this.categoryId
-  });
+  DuplicateEmployee(
+      {this.userId,
+      this.empId,
+      this.empName,
+      this.tripClaimId,
+      this.tripClaimDetailId,
+      this.isDuplication,
+      this.category,
+      this.documentDate,
+      this.categoryId});
 
   factory DuplicateEmployee.fromJson(Map<String, dynamic> json) {
     return DuplicateEmployee(
-      userId: json['user_id'],
-      empId: json['emp_id'],
-      empName: json['emp_name'],
-      tripClaimId: json['trip_claim_id'],
-      tripClaimDetailId: json['trip_claim_detail_id'],
-      category: json['category'],
-      isDuplication: json['is_duplication'],
-      documentDate: json['document_date'],
-      categoryId: json['category_id']
-    );
+        userId: json['user_id'],
+        empId: json['emp_id'],
+        empName: json['emp_name'],
+        tripClaimId: json['trip_claim_id'],
+        tripClaimDetailId: json['trip_claim_detail_id'],
+        category: json['category'],
+        isDuplication: json['is_duplication'],
+        documentDate: json['document_date'],
+        categoryId: json['category_id']);
   }
 }

@@ -1,12 +1,12 @@
-import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:travel_claim/utils/app_exception.dart';
+import 'package:travel_claim/views/components/app_dialog.dart';
 import 'package:travel_claim/modules/landing/landing_page.dart';
-import 'package:travel_claim/modules/login/controllers/auth_controller.dart';
 import 'package:travel_claim/modules/login/login_page.dart';
 import 'package:travel_claim/resources/auth_repository.dart';
 import 'package:travel_claim/resources/user_profile_repository.dart';
-import 'package:travel_claim/utils/app_exception.dart';
-import 'package:travel_claim/views/components/app_dialog.dart';
+import 'package:travel_claim/modules/login/controllers/auth_controller.dart';
 
 class LoginController extends GetxController {
   late var busy = false.obs;

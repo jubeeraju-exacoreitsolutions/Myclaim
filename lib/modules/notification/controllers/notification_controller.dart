@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/resources/myg_repository.dart';
 import 'package:travel_claim/models/claim_history.dart';
 import 'package:travel_claim/models/notification.dart';
-import 'package:travel_claim/modules/claim_approval/claim_detail_approval_page.dart';
 import 'package:travel_claim/modules/history/history_detail_page.dart';
 import 'package:travel_claim/modules/landing/controllers/landing_controller.dart';
+import 'package:travel_claim/modules/claim_approval/claim_detail_approval_page.dart';
 import 'package:travel_claim/modules/special_approval/special_detail_approval_page.dart';
-import 'package:travel_claim/resources/myg_repository.dart';
+
 
 class NotificationController extends GetxController {
   var isBusy = false.obs;

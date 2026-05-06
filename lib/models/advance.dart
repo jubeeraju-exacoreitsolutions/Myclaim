@@ -8,7 +8,8 @@ class AdvanceHistoryResponse {
   late String message;
   late List<AdvanceHistory> advances;
 
-  AdvanceHistoryResponse({this.success = false, this.message = '', this.advances = const []});
+  AdvanceHistoryResponse(
+      {this.success = false, this.message = '', this.advances = const []});
 
   AdvanceHistoryResponse.fromJson(Map<String, dynamic> json) {
     message = json['message'];
@@ -27,7 +28,8 @@ class AdvanceDetailResponse {
   late String message;
   AdvanceHistory? advance;
 
-  AdvanceDetailResponse({this.success = false, this.message = '', this.advance});
+  AdvanceDetailResponse(
+      {this.success = false, this.message = '', this.advance});
 
   AdvanceDetailResponse.fromJson(Map<String, dynamic> json) {
     message = json['message'];
@@ -37,7 +39,6 @@ class AdvanceDetailResponse {
       advance = (AdvanceHistory.fromJson(json['data']));
     }
   }
-
 }
 
 class AdvanceHistory {
@@ -52,19 +53,19 @@ class AdvanceHistory {
 
   AdvanceHistory(
       {this.id = '',
-        this.tripTypeDetails,
-        this.tripPurpose = '',
-        this.visitBranchDetail,
-        this.status = ClaimStatus.none,
-        this.date = '',
-        this.totalAmount = 0
-      });
+      this.tripTypeDetails,
+      this.tripPurpose = '',
+      this.visitBranchDetail,
+      this.status = ClaimStatus.none,
+      this.date = '',
+      this.totalAmount = 0});
 
   AdvanceHistory.fromJson(Map<String, dynamic> json) {
     id = json['id'] ?? '';
     status = json['status'].toString().toClaimStatus;
     remarks = json['remarks'] ?? '';
-    date = AppFormatter.formatDDMMYYYY(DateTime.parse(json['request_date'] ?? ''));
+    date =
+        AppFormatter.formatDDMMYYYY(DateTime.parse(json['request_date'] ?? ''));
     totalAmount = double.tryParse(json['amount'].toString()) ?? 0;
     tripTypeDetails = json['triptype_details'] != null
         ? new TripType.fromJson(json['triptype_details'])
@@ -75,4 +76,3 @@ class AdvanceHistory {
         : null;
   }
 }
-

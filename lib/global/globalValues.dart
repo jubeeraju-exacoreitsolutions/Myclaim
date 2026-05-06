@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:travel_claim/configs/app_config.dart';
 
-
 class Global {
   static final Global _instance = Global._internal();
   // passes the instantiation to the _instance object
@@ -10,19 +9,18 @@ class Global {
   //initialize variables in here
   Global._internal() {
     _wstrToken = '';
-    _wstrempId='';
-    _wstrempName='';
-    _wstrempLocation='';
+    _wstrempId = '';
+    _wstrempName = '';
+    _wstrempLocation = '';
     // _wstrBranchList=[];
-    _wstrCylinderPara=[];
-
+    _wstrCylinderPara = [];
   }
-  var _wstrToken  = '';
-  var _wstrempName ='';
-  var _wstrempId ='';
-  var _wstrempLocation ='';
+  var _wstrToken = '';
+  var _wstrempName = '';
+  var _wstrempId = '';
+  var _wstrempLocation = '';
   // var _wstrBranchList=[];
-  var _wstrCylinderPara=[];
+  var _wstrCylinderPara = [];
 
   // get wstrBranchName => _wstrBranchName;
   // set wstrBranchName(value) {
@@ -33,6 +31,7 @@ class Global {
   set wstrToken(value) {
     _wstrToken = value;
   }
+
   get wstrempLocation => _wstrempLocation;
   set wstrempLocation(value) {
     _wstrempLocation = value;
@@ -42,6 +41,7 @@ class Global {
   set wstrEmpId(value) {
     _wstrempId = value;
   }
+
   get wstrEmpName => _wstrempName;
   set wstrEmpName(value) {
     _wstrempName = value;
@@ -52,42 +52,40 @@ class Global {
   //   _wstrBranchList = value;
   // }
 
-  bool fnValCheck(value){
-    if(value == null){
+  bool fnValCheck(value) {
+    if (value == null) {
       return false;
-    }else{
-      if(value.length > 0){
+    } else {
+      if (value.length > 0) {
         return true;
-      }else{
+      } else {
         return false;
       }
     }
   }
 
-  mfnJson(arr){
+  mfnJson(arr) {
     var tempArray;
-    try{
-      if(fnValCheck(arr)){
+    try {
+      if (fnValCheck(arr)) {
         String tempString = jsonEncode(arr);
-        tempArray  =  jsonDecode(tempString);
+        tempArray = jsonDecode(tempString);
       }
-    }catch(e){
+    } catch (e) {
       tempArray = [];
     }
     return tempArray;
   }
-  mfnDbltoInt(dbl){
 
+  mfnDbltoInt(dbl) {
     var lstrInt = 0;
     try {
-      lstrInt =  double.parse((dbl??'0.0').toString()).toInt();
-    }
-    catch(e){
-      lstrInt= 0;
+      lstrInt = double.parse((dbl ?? '0.0').toString()).toInt();
+    } catch (e) {
+      lstrInt = 0;
     }
     return lstrInt;
   }
-
 }
 
 validCheck(String s) {
@@ -99,7 +97,8 @@ validCheck(String s) {
   }
   return s;
 }
- stringToBoolean(String booleanString) {
+
+stringToBoolean(String booleanString) {
   switch (booleanString.toLowerCase()) {
     case 'true':
     case 'yes':
@@ -113,6 +112,7 @@ validCheck(String s) {
       throw FormatException("Invalid boolean string: $booleanString");
   }
 }
+
 String getFullImageUrl(String imagePath) {
   debugPrint("Image path : $imagePath");
   // If it's already a full URL, return as is
@@ -122,11 +122,12 @@ String getFullImageUrl(String imagePath) {
   // Otherwise, append your base URL
   return "${AppConfig.imageLiveBaseUrl}$imagePath";
 }
+
 List<String> normalizeFiles(List<String>? files) {
   if (files == null) return [];
   return files.map((file) {
-      if (file.contains('/uploads/')) {
-    final filePath = file.split('/uploads/').last;
+    if (file.contains('/uploads/')) {
+      final filePath = file.split('/uploads/').last;
       return 'uploads/$filePath';
     }
     return file;

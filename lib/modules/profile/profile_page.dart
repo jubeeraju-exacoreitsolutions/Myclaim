@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
-import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/views/style/colors.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
