@@ -3,21 +3,21 @@ class AppConfig {
 
   // --------------------------Your local url-----------------------------------------
 
-  // static const String baseUrl = 'https://43.205.38.30';                      //test url
-  // static const String imageBaseUrl = 'https://43.205.38.30/storage/app/';
-  // static const String imageLiveBaseUrl = 'https://43.205.38.30/storage/';
+  static const String baseUrl = 'http://65.0.187.111';                      //test url
+  static const String imageBaseUrl = 'http://65.0.187.111/storage/app/';
+  static const String imageLiveBaseUrl = 'http://65.0.187.111/storage/';
 
   //-----------------------First live url-----------------------------------------
-  //static const String baseUrl = 'https://claims.mygoal.biz'; //live url
-  //static const String imageBaseUrl = 'https://claims.mygoal.biz/storage/app/';
-  //static const String imageLiveBaseUrl = 'https://claims.mygoal.biz/storage/';
+  // static const String baseUrl = 'https://claims.mygoal.biz'; //live url
+  // static const String imageBaseUrl = 'https://claims.mygoal.biz/storage/app/';
+  // static const String imageLiveBaseUrl = 'https://claims.mygoal.biz/storage/';
 
   // ------------------------Second live url-----------------------------------------
-  static const String baseUrl = 'https://claimstest.mygoal.biz';
-  static const String imageBaseUrl =
-      'https://claimstest.mygoal.biz/storage/app/';
-  static const String imageLiveBaseUrl =
-      'https://claimstest.mygoal.biz/storage/';
+  // static const String baseUrl = 'https://claimstest.mygoal.biz';
+  // static const String imageBaseUrl =
+  //     'https://claimstest.mygoal.biz/storage/app/';
+  // static const String imageLiveBaseUrl =
+  //     'https://claimstest.mygoal.biz/storage/';
 
   static const Map<String, String> headers = {
     'Content-Type': 'application/json',
