@@ -58,7 +58,7 @@ class UpdateController extends GetxController {
                 child: Custombutton(
                   onTap: () async {
                     final url = Uri.parse(
-                        "https://play.google.com/store/apps/details?id=com.travel_claim");
+                        "https://play.google.com/store/apps/details?id=com.myg.travel_claim");
 
                     if (await canLaunchUrl(url)) {
                       await launchUrl(url,
