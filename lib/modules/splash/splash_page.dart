@@ -1,16 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:travel_claim/modules/splash/controllers/splash_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/modules/splash/controllers/splash_controller.dart';
 
 class SplashPage extends StatelessWidget {
   SplashPage({Key? key}) : super(key: key);
-
   static const routeName = '/';
-
   final SplashController splashController = Get.find();
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -21,7 +21,7 @@ class UpdateController extends GetxController {
 
   // 🔥 Simulated API (replace with real API)
   Future<String> _getLatestVersion() async {
-    return "1.1.14"; // 👉 from backend
+    return "1.0.3"; // 
   }
 
   // ✅ Version compare
