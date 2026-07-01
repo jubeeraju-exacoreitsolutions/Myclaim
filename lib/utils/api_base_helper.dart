@@ -48,7 +48,6 @@ Future<Uint8List> fetchImage(String url) async {
 
 class ApiBaseHelper {
   final String _baseUrl = AppConfig.baseUrl;
-
   final Map<String, String> _headers = AppConfig.headers;
   final Map<String, String> _headersMultipart = AppConfig.headersMultipart;
   late dynamic http;
@@ -59,7 +58,7 @@ class ApiBaseHelper {
           CsmApiInterceptor(),
         ],
         retryPolicy: ExpiredTokenRetryPolicy(),
-        requestTimeout: const Duration(seconds: 10));
+        requestTimeout: const Duration(seconds: 45));
   }
 
   Future<InterceptedClient> createIoClient() async {
@@ -68,6 +67,7 @@ class ApiBaseHelper {
 
     // Create the HttpClient with badCertificateCallback
     final httpClient = HttpClient(context: context)
+      ..connectionTimeout = const Duration(seconds: 45)
       ..badCertificateCallback =
           (X509Certificate cert, String host, int port) => true;
 
@@ -95,7 +95,10 @@ class ApiBaseHelper {
       final client = await createIoClient();
 
       // Perform the GET request using the IOClient
-      final response = await client.get(uri, headers: headers);
+      // final response = await client.get(uri, headers: headers);
+      final response = await client
+          .get(uri, headers: headers)
+          .timeout(const Duration(seconds: 45));
 
       // final response = await http.get(uri, headers: headers); //original
 

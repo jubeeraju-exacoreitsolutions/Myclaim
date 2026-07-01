@@ -125,7 +125,7 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-          // Permission.advanceApprovals,
+          //Permission.advanceApprovals,
           Permission.specialApprovals,
         ];
       case 0:

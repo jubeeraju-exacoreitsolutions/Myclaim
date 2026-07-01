@@ -85,7 +85,7 @@ class ProfileController extends GetxController {
         "fcm_token": await FirebaseMessaging.instance.getToken(),
         "type": Platform.isAndroid ? "android" : "ios"
       };
-      debugPrint('fcm');
+      debugPrint('fcm token: ${body['fcm_token']}');
       // debugPrint(body as String?);
       final response = await _userProfileRepository.saveFcmToken(body: body);
     } catch (_) {}

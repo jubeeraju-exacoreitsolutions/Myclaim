@@ -6,50 +6,65 @@ import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/views/components/customButton.dart';
 
 class UpdateController extends GetxController {
+  RxBool isDialogShowing = false.obs;
+  @override
+  void onInit() {
+    super.onInit();
+    checkVersion();
+  }
+
   Future<void> checkVersion() async {
     final info = await PackageInfo.fromPlatform();
-
     String currentVersion = info.version;
-
-    // ❗ You MUST get this from API (no automatic way)
-    String latestVersion = await _getLatestVersion();
+    String latestVersion = "1.0.4";
 
     if (_isUpdateAvailable(currentVersion, latestVersion)) {
-      _showUpdateDialog(latestVersion);
+      if (!isDialogShowing.value) {
+        isDialogShowing.value = true;
+        await _showUpdateDialog(latestVersion);
+        isDialogShowing.value = false;
+      }
     }
   }
 
-  // 🔥 Simulated API (replace with real API)
-  Future<String> _getLatestVersion() async {
-    return "1.0.3"; // 
-  }
-
-  // ✅ Version compare
+  /// ✅ Version comparison
   bool _isUpdateAvailable(String current, String latest) {
-    List<int> c = current.split('.').map(int.parse).toList();
-    List<int> l = latest.split('.').map(int.parse).toList();
+    final currentParts = current.split('.').map(int.parse).toList();
+    final latestParts = latest.split('.').map(int.parse).toList();
 
-    for (int i = 0; i < l.length; i++) {
-      if (l[i] > c[i]) return true;
-      if (l[i] < c[i]) return false;
+    int maxLength = currentParts.length > latestParts.length
+        ? currentParts.length
+        : latestParts.length;
+
+    for (int i = 0; i < maxLength; i++) {
+      int currentPart = i < currentParts.length ? currentParts[i] : 0;
+      int latestPart = i < latestParts.length ? latestParts[i] : 0;
+      if (latestPart > currentPart) return true;
+      if (latestPart < currentPart) return false;
     }
+
     return false;
   }
 
-  Future<bool> _showUpdateDialog(String latestVersion) async {
-    bool? result = await Get.dialog<bool>(
+  /// 🔔 Update Dialog
+  Future<void> _showUpdateDialog(String latestVersion) async {
+    await Get.dialog(
       AlertDialog(
         title: Text("Update Available - v$latestVersion"),
-        content: const Text("A new version is available. Please update."),
+        content: const Text(
+          "A new version is available. Please update the app to continue.",
+        ),
         actions: [
           Row(
             children: [
               Expanded(
                 child: Custombutton(
-                  onTap: () => Get.back(result: true),
+                  onTap: () {
+                    Get.back();
+                  },
                   buttonName: "Later",
                   buttonColor: Colors.white,
-                  buttonBorderColor: Colors.grey.shade400,
+                  buttonBorderColor: Colors.grey,
                   buttonTextColor: primaryColor,
                 ),
               ),
@@ -57,29 +72,28 @@ class UpdateController extends GetxController {
               Expanded(
                 child: Custombutton(
                   onTap: () async {
-                    final url = Uri.parse(
-                        "https://play.google.com/store/apps/details?id=com.myg.travel_claim");
-
-                    if (await canLaunchUrl(url)) {
-                      await launchUrl(url,
-                          mode: LaunchMode.externalApplication);
+                    const url =
+                        "https://play.google.com/store/apps/details?id=com.myg.travel_claim";
+                    final uri = Uri.parse(url);
+                    if (await canLaunchUrl(uri)) {
+                      await launchUrl(
+                        uri,
+                        mode: LaunchMode.externalApplication,
+                      );
                     } else {
-                      Get.snackbar('Error', 'Could not launch update URL');
+                      Get.snackbar("Error", "Could not open Play Store");
                     }
                   },
                   buttonName: "Update",
                   buttonColor: primaryColor,
                   buttonTextColor: Colors.white,
                 ),
-              )
+              ),
             ],
           ),
         ],
       ),
-      barrierDismissible: false,
     );
-
-    return result ?? false;
   }
 }
 
@@ -103,33 +117,6 @@ class UpdateController extends GetxController {
 //       _showUpdateDialog(status);
 //     }
 //   }
-
-//   // void _showUpdateDialog(VersionStatus? status) {
-//   //   Get.defaultDialog(
-//   //     title: "Update Available - v${status?.storeVersion}",
-//   //     content: Column(
-//   //       crossAxisAlignment: CrossAxisAlignment.start,
-//   //       children: [
-//   //         Text("What's New:"),
-//   //         SizedBox(height: 8),
-//   //         Text(status?.releaseNotes ?? 'No release notes available.'),
-//   //       ],
-//   //     ),
-//   //     barrierDismissible: false,
-//   //     textConfirm: "Update",
-//   //     confirmTextColor: Get.theme.colorScheme.onPrimary,
-//   //     onConfirm: () async{
-//   //         final url = status?.appStoreLink;
-//   //       if (await canLaunchUrl(Uri.parse(url??""))) {
-//   //         await launchUrl(Uri.parse(url??""), mode: LaunchMode.externalApplication);
-//   //       } else {
-//   //         Get.snackbar('Error', 'Could not launch update URL');
-//   //       }
-//   //     },
-//   //     textCancel: "Later",
-//   //   );
-//   // }
-
 //   Future<bool> _showUpdateDialog(VersionStatus? status) async {
 //     bool? result = await Get.dialog<bool>(
 //       AlertDialog(
@@ -178,7 +165,31 @@ class UpdateController extends GetxController {
 //       ),
 //       barrierDismissible: false,
 //     );
-
 //     return result ?? false;
 //   }
 // }
+//   // void _showUpdateDialog(VersionStatus? status) {
+//   //   Get.defaultDialog(
+//   //     title: "Update Available - v${status?.storeVersion}",
+//   //     content: Column(
+//   //       crossAxisAlignment: CrossAxisAlignment.start,
+//   //       children: [
+//   //         Text("What's New:"),
+//   //         SizedBox(height: 8),
+//   //         Text(status?.releaseNotes ?? 'No release notes available.'),
+//   //       ],
+//   //     ),
+//   //     barrierDismissible: false,
+//   //     textConfirm: "Update",
+//   //     confirmTextColor: Get.theme.colorScheme.onPrimary,
+//   //     onConfirm: () async{
+//   //         final url = status?.appStoreLink;
+//   //       if (await canLaunchUrl(Uri.parse(url??""))) {
+//   //         await launchUrl(Uri.parse(url??""), mode: LaunchMode.externalApplication);
+//   //       } else {
+//   //         Get.snackbar('Error', 'Could not launch update URL');
+//   //       }
+//   //     },
+//   //     textCancel: "Later",
+//   //   );
+//   // }
