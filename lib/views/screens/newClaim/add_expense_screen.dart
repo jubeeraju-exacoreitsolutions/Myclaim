@@ -342,7 +342,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                             physics: const NeverScrollableScrollPhysics(),
                             itemBuilder: (context, index) {
                               dprint(
-                                  "SELECETD CATEGORYLIST >>>>>> ::: ${addexpensecontroller.selectedCtegory}");
+                                  "SELECETD CATEGORYLIST  ::: ${addexpensecontroller.selectedCtegory}");
                               var name = addexpensecontroller.selectedCtegory
                                           .value[index]["CategoryName"] ==
                                       "Air"
@@ -367,7 +367,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                                   .selectedCtegory.value[index]["EndMeter"];
                               var ImageUrl = addexpensecontroller
                                   .selectedCtegory.value[index]["ImageUrl"];
-
                               return Obx(() => Column(
                                     children: [
                                       Bounce(
@@ -404,7 +403,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                                               .value[index]["Expand"]
                                           ? Column(
                                               children: [
-                                                //
                                                 // for(int i = 0 ; i < addexpensecontroller.selectedCtegory[index]["addmore"] ; i++)
                                                 insideScreen(name),
 
@@ -468,7 +466,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 //     Expanded(
                 //         child: Custombutton(
                 //             onTap: () {
-                //               dprint("save draftsssssss");
+                //               dprint("save draft");
                 //             },
                 //             buttonName: "Save draft",
                 //             buttonColor: Colors.white,
@@ -478,7 +476,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 //     Expanded(
                 //         child: Custombutton(
                 //             onTap: () {
-                //               dprint("contineueeee");
+                //               dprint("continue");
                 //               Get.to(() => const Claimconfirmation());
                 //             },
                 //             buttonName: "Continue",
@@ -518,7 +516,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 Expanded(
                     child: Custombutton(
                         onTap: () {
-                          dprint("contineueeee");
+                          dprint("continue");
                           Get.to(() => const Claimconfirmation());
                         },
                         buttonName: "Continue",

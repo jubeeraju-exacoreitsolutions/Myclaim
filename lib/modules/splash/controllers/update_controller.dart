@@ -16,7 +16,7 @@ class UpdateController extends GetxController {
   Future<void> checkVersion() async {
     final info = await PackageInfo.fromPlatform();
     String currentVersion = info.version;
-    String latestVersion = "1.0.4";
+    String latestVersion = "1.0.8";
 
     if (_isUpdateAvailable(currentVersion, latestVersion)) {
       if (!isDialogShowing.value) {

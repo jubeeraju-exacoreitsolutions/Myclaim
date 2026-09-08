@@ -57,7 +57,6 @@ class AdvanceRequestListPage extends StatelessWidget {
                       color: primaryColor,
                     ));
                   }
-
                   if (_controller.items.isEmpty) {
                     return Center(child: ts("No requests", Colors.black54));
                   }

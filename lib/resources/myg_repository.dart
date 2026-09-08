@@ -184,7 +184,7 @@ class MygRepository {
     final response = await _api.post(ApiConstants.viewClaim,
         headers: {},
         body: {"trip_claim_id": id},
-        timeout: const Duration(seconds: 50));
+        timeout: const Duration(seconds: 60));
     return ClaimDetailResponse.fromJson(response);
   }
 
@@ -192,7 +192,7 @@ class MygRepository {
     final response = await _api.post(ApiConstants.draftViewCiam,
         headers: {},
         body: {"trip_claim_id": id},
-        timeout: const Duration(seconds: 50));
+        timeout: const Duration(seconds: 60));
     return ClaimDetailResponse.fromJson(response);
   }
 
@@ -217,7 +217,9 @@ class MygRepository {
   Future<ClaimDetailResponse> getClaimDetailForSpecialApproval(
       String id) async {
     final response = await _api.post(ApiConstants.viewClaimSpecialApprover,
-        headers: {}, body: {"trip_claim_id": id});
+        headers: {},
+        body: {"trip_claim_id": id},
+        timeout: const Duration(seconds: 60));
     return ClaimDetailResponse.fromJson(response);
   }
 

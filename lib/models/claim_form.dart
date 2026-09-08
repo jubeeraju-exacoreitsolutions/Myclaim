@@ -15,7 +15,6 @@ class ClaimForm {
   DateTime? createdAt;
   String? purpose;
   List<Category>? categories;
-
   ClaimForm({
     this.id = 0,
     this.storageId = '',
@@ -151,7 +150,6 @@ class ClaimFormData {
     categorId = json['category_id'];
     fromLat = json['lat']?.toString();
     fromLong = json['lon']?.toString();
-
     classId = json['class_id'];
     policyId = json['policy_id'];
     fromDate =
@@ -192,7 +190,6 @@ class ClaimFormData {
   ClaimFormData.fromApiJson(Map<String, dynamic> json) {
     debugPrint(
         "Latitude : ${json['lat']?.toString()}, Longitude : ${json['lon']?.toString()}");
-
     id = json['trip_claim_details_id'];
     categorId = json['category_id'];
     fromLat = json['lat']?.toString();

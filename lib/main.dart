@@ -76,7 +76,7 @@ class MyApp extends StatelessWidget {
                     'Uploading file...',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: textColor, fontSize: 16),
-                  )
+                  ),
                 ],
               ),
             ),

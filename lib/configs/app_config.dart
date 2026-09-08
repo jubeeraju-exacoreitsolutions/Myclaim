@@ -5,6 +5,13 @@ class AppConfig {
   // static const String imageBaseUrl = 'http://65.0.187.111/storage/app/';
   // static const String imageLiveBaseUrl = 'http://65.0.187.111/storage/';
 
+
+  //-----------------------demo url-----------------------------------------/
+  // static const String baseUrl = 'https://claimdemo.mygoal.biz'; //
+  // static const String imageBaseUrl = 'https://claimdemo.mygoal.biz/storage/app/';
+  // static const String imageLiveBaseUrl = 'https://claimdemo.mygoal.biz/storage/';
+  
+
   //-----------------------live url-----------------------------------------
   static const String baseUrl = 'https://claims.mygoal.biz'; //
   static const String imageBaseUrl = 'https://claims.mygoal.biz/storage/app/';

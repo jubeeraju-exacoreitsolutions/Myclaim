@@ -13,7 +13,6 @@ import 'package:travel_claim/views/screens/newClaim/newclaim_controller/claimcon
 
 class Claimconfirmation extends StatefulWidget {
   const Claimconfirmation({super.key});
-
   @override
   State<Claimconfirmation> createState() => _ClaimconfirmationState();
 }

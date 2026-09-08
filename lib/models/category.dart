@@ -196,9 +196,7 @@ class CategoryClass {
   late String name;
   late String status;
   Policy? policy;
-
   CategoryClass({this.id = 0, this.name = '', this.status = '', this.policy});
-
   CategoryClass.fromJson(Map<String, dynamic> json) {
     id = json['subcategory_id'] ?? json['sub_category_id'] ?? 0;
     name = json['subcategory_name'] ?? json['sub_category_name'] ?? '';
