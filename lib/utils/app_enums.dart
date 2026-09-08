@@ -83,6 +83,30 @@ enum Permission {
 extension PermissionCheck on int {
   List<Permission> get permissions {
     switch (this) {
+       case 8:
+        return [
+          Permission.newClaim,
+          Permission.requestAdvance,
+          Permission.drafts,
+          Permission.history,
+          Permission.claimApprovals,
+        ];
+      case 7:
+        return [
+          Permission.newClaim,
+          Permission.requestAdvance,
+          Permission.drafts,
+          Permission.history,
+          Permission.claimApprovals,
+        ];
+      case 6:
+        return [
+          Permission.newClaim,
+          Permission.requestAdvance,
+          Permission.drafts,
+          Permission.history,
+          Permission.claimApprovals,
+        ];
       case 5:
         return [
           Permission.newClaim,
@@ -98,7 +122,6 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-          //next update
         ];
       case 3:
         return [
@@ -107,7 +130,6 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-          // Permission.advanceApprovals,
         ];
       case 2:
         return [
@@ -116,7 +138,6 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-          // Permission.advanceApprovals,
         ];
       case 1:
         return [
@@ -125,7 +146,6 @@ extension PermissionCheck on int {
           Permission.drafts,
           Permission.history,
           Permission.claimApprovals,
-          //Permission.advanceApprovals,
           Permission.specialApprovals,
         ];
       case 0:
@@ -133,7 +153,6 @@ extension PermissionCheck on int {
           Permission.claimApprovals,
           Permission.advanceApprovals,
           Permission.specialApprovals,
-          // Permission.cmdApprovals,
         ];
       default:
         return [];

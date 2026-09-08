@@ -67,7 +67,6 @@ class _SpecialapprovelScreenState extends State<SpecialapprovelScreen> {
                           gapHC(5),
                           tssb('Special approval for Lodging', Colors.black,
                               FontWeight.w500)
-
                           //    tcustom("\u{20B9}15,23.00", primaryColor, 18.0, FontWeight.w500),
                         ],
                       ),

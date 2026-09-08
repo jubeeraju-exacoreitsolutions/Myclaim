@@ -7,7 +7,6 @@ class AdvanceDetailController extends GetxController
     with GetSingleTickerProviderStateMixin {
   var isBusy = false.obs;
   var isUpdateBusy = false.obs;
-
   var advance = Rxn<AdvanceHistory>();
   // final _repository = MygRepository();
   TextEditingController textEditingControllerConfirmRemarks =

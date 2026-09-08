@@ -511,7 +511,22 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                                                     .reSubmittedCategories[
                                                         index]
                                                     .items![formIndex]
-                                                    .fromDate!)),
+                                                    .documentDate!)),
+
+                                      //previous
+//  if (!(_controller
+//                                               .reSubmittedCategories[index]
+//                                               .hasToDate ??
+//                                           false))
+//                                         headTitle(
+//                                             "Document date",
+//                                             AppFormatter.formatDDMMMYYYY(
+//                                                 _controller
+//                                                     .reSubmittedCategories[
+//                                                         index]
+//                                                     .items![formIndex]
+//                                                     .fromDate!)),
+
                                       if (!(_controller
                                               .reSubmittedCategories[index]
                                               .hasToDate ??

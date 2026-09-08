@@ -163,7 +163,6 @@ class _ReqadvanceScreenState extends State<ReqadvanceScreen> {
                             // Down Arrow Icon
                             icon: const Icon(Icons.arrow_forward_ios_rounded,
                                 size: 13),
-
                             // Array list of items
                             items: requestAdvancecontroller.branchList
                                 .map((String items) {
@@ -330,7 +329,6 @@ class _ReqadvanceScreenState extends State<ReqadvanceScreen> {
                               Container(
                                 height: 26,
                                 width: 90,
-
                                 // padding: EdgeInsets.symmetric(vertical: 2,horizontal: 30),
                                 decoration: boxDecoration(
                                     index == 1 ? primaryColor : Colors.green,

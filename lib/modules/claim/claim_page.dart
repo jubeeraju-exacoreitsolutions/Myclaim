@@ -601,6 +601,9 @@ class ClaimPage extends StatelessWidget {
                                           physics:
                                               const NeverScrollableScrollPhysics(),
                                           itemBuilder: (context, formIndex) {
+                                            final item = claimController
+                                                .selectedCategories[index]
+                                                .items![formIndex];
                                             return FormItem(
                                               category: claimController
                                                   .selectedCategories[index],
@@ -649,7 +652,6 @@ class ClaimPage extends StatelessWidget {
                                       final isLimitReached =
                                           claimController.totalItems.value >=
                                               claimController.maxTotalItems;
-
                                       return Bounce(
                                         onTap: isLimitReached
                                             ? () {

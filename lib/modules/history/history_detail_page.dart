@@ -631,7 +631,7 @@ class HistoryDetailPage extends StatelessWidget {
                                                           .value!
                                                           .categories![index]
                                                           .items?[formIndex]
-                                                          .fromDate !=
+                                                          .documentDate !=
                                                       null
                                                   ? AppFormatter
                                                       .formatDDMMMYYYY(
@@ -641,8 +641,32 @@ class HistoryDetailPage extends StatelessWidget {
                                                               .categories![
                                                                   index]
                                                               .items![formIndex]
-                                                              .fromDate!)
+                                                              .documentDate!)
                                                   : ""),
+
+                                        // previous
+                                        //         if (!(_controller.claim.value!
+                                        //       .categories![index].hasToDate ??
+                                        //   false))
+                                        // headTitle(
+                                        //     "Document date",
+                                        //     _controller
+                                        //                 .claim
+                                        //                 .value!
+                                        //                 .categories![index]
+                                        //                 .items?[formIndex]
+                                        //                 .fromDate !=
+                                        //             null
+                                        //         ? AppFormatter
+                                        //             .formatDDMMMYYYY(
+                                        //                 _controller
+                                        //                     .claim
+                                        //                     .value!
+                                        //                     .categories![
+                                        //                         index]
+                                        //                     .items![formIndex]
+                                        //                     .fromDate!)
+                                        //         : ""),
                                         if (!(_controller.claim.value!
                                                 .categories![index].hasToDate ??
                                             false))

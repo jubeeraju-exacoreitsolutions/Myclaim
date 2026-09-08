@@ -13,7 +13,7 @@ extension CustomExtension on String {
       for (var i = 0; i < letterLimit; i++) {
         // combine the first letters of each word
         initial += parts[i][0];
-      }
+      } 
     } else {
       // this default, if word <=1
       initial = parts[0][0];

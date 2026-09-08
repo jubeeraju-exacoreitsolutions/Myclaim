@@ -1,19 +1,16 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:travel_claim/modules/advance_requests/controllers/advance_detail_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/views/widgets.dart';
 import 'package:travel_claim/utils/app_enums.dart';
 import 'package:travel_claim/views/components/bg.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/modules/advance_requests/controllers/advance_detail_controller.dart';
 
 class AdvanceDetailPage extends StatelessWidget {
   AdvanceDetailPage({Key? key}) : super(key: key);
-
   static const routeName = '/advance_detail';
-
   final _controller = Get.find<AdvanceDetailController>();
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(

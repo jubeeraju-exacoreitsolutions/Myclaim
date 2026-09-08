@@ -85,6 +85,7 @@ class ClaimFormData {
   int? policyId;
   DateTime? fromDate;
   DateTime? toDate;
+  DateTime? documentDate;
   String? tripFrom;
   String? tripTo;
   String? fromLat;
@@ -117,6 +118,7 @@ class ClaimFormData {
     this.policyId,
     this.fromDate,
     this.toDate,
+    this.documentDate,
     this.tripFrom,
     this.tripTo,
     this.odoMeterStart,
@@ -156,6 +158,10 @@ class ClaimFormData {
         json['from_date'] != null ? DateTime.tryParse(json['from_date']) : null;
     toDate =
         json['to_date'] != null ? DateTime.tryParse(json['to_date']) : null;
+    documentDate = json['document_date'] != null &&
+            json['document_date'].toString().isNotEmpty
+        ? DateTime.tryParse(json['document_date'].toString())
+        : null;
     tripFrom = json['trip_from']?.toString() ?? '';
     tripTo = json['trip_to'];
     odoMeterStart = json['odo_meter_start'];
@@ -203,8 +209,9 @@ class ClaimFormData {
         json['from_date'] != null ? DateTime.tryParse(json['from_date']) : null;
     toDate =
         json['to_date'] != null ? DateTime.tryParse(json['to_date']) : null;
-    fromDate = json['document_date'] != null
-        ? DateTime.tryParse(json['document_date'])
+    documentDate = json['document_date'] != null &&
+            json['document_date'].toString().trim().isNotEmpty
+        ? DateTime.tryParse(json['document_date'].toString())
         : null;
     tripFrom = json['trip_from']?.toString() ?? '';
     tripTo = json['trip_to'];
@@ -256,6 +263,7 @@ class ClaimFormData {
     data['policy_id'] = policyId;
     data['from_date'] = fromDate.toString();
     data['to_date'] = toDate.toString();
+    data['document_date'] = documentDate.toString();
     data['trip_from'] = tripFrom;
     data['trip_to'] = tripTo;
     data['lat'] = fromLat;
@@ -277,7 +285,6 @@ class ClaimFormData {
     data['id'] = id;
     data['trip_claim_details_id'] = id;
     data["category_id"] = categorId;
-
     data['class_id'] = classId;
     data['policy_id'] = policyId;
     data['lat'] = fromLat;
@@ -288,8 +295,9 @@ class ClaimFormData {
         toDate != null ? AppFormatter.formatYYYYMMDD(toDate!) : null;
     data['trip_from'] = tripFrom;
     data['trip_to'] = tripTo;
-    data['document_date'] =
-        fromDate != null ? AppFormatter.formatYYYYMMDD(fromDate!) : null;
+    data['document_date'] = documentDate != null
+        ? AppFormatter.formatYYYYMMDD(documentDate!)
+        : null;
     data['start_meter'] = odoMeterStart;
     data['end_meter'] = odoMeterEnd;
     data['qty'] = 1;
@@ -308,6 +316,7 @@ class ClaimFormData {
     int? policyId,
     DateTime? fromDate,
     DateTime? toDate,
+    DateTime? documentDate,
     String? tripFrom,
     String? tripTo,
     String? odoMeterStart,
@@ -337,6 +346,7 @@ class ClaimFormData {
         policyId: policyId ?? this.policyId,
         fromDate: fromDate ?? this.fromDate,
         toDate: toDate ?? this.toDate,
+        documentDate: documentDate ?? this.documentDate,
         tripFrom: tripFrom ?? this.tripFrom,
         tripTo: tripTo ?? this.tripTo,
         odoMeterStart: odoMeterStart ?? this.odoMeterStart,

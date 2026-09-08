@@ -644,7 +644,7 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                                             .value!
                                                             .categories![index]
                                                             .items?[formIndex]
-                                                            .fromDate !=
+                                                            .documentDate !=
                                                         null
                                                     ? AppFormatter
                                                         .formatDDMMMYYYY(
@@ -655,8 +655,35 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                                                     index]
                                                                 .items![
                                                                     formIndex]
-                                                                .fromDate!)
+                                                                .documentDate!)
                                                     : "Nill"),
+                                                    //previouscode
+                                            //           if (!(_controller
+                                            //       .claim
+                                            //       .value!
+                                            //       .categories![index]
+                                            //       .hasToDate ??
+                                            //   false))
+                                            // headTitle(
+                                            //     "Document date",
+                                            //     _controller
+                                            //                 .claim
+                                            //                 .value!
+                                            //                 .categories![index]
+                                            //                 .items?[formIndex]
+                                            //                 .fromDate !=
+                                            //             null
+                                            //         ? AppFormatter
+                                            //             .formatDDMMMYYYY(
+                                            //                 _controller
+                                            //                     .claim
+                                            //                     .value!
+                                            //                     .categories![
+                                            //                         index]
+                                            //                     .items![
+                                            //                         formIndex]
+                                            //                     .fromDate!)
+                                            //         : "Nill"),
                                           if (!(_controller
                                                   .claim
                                                   .value!
@@ -1364,7 +1391,7 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                       if (category.hasStartMeter == true) gapHC(10),
                       if (!(category.hasToDate ?? false))
                         headTitle("Document date",
-                            AppFormatter.formatDDMMMYYYY(form.fromDate!)),
+                            AppFormatter.formatDDMMMYYYY(form.documentDate!)),
                       if (!(category.hasToDate ?? false)) gapHC(10),
                       headTitle(
                           "Number of employees", form.noOfEmployees.toString()),

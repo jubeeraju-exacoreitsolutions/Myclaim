@@ -435,6 +435,8 @@ class _FormItemState extends State<FormItem> {
     );
   }
 
+  //previous edited
+
   Widget buildDates(context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -470,6 +472,10 @@ class _FormItemState extends State<FormItem> {
                   );
                 } else {
                   widget.formData.fromDate = date;
+                  widget.formData.documentDate = date;
+
+                  debugPrint("From Date: ${widget.formData.fromDate}");
+                  debugPrint("Document Date: ${widget.formData.documentDate}");
                   checkDuplicateCaim();
                   isUpdated.toggle();
                 }
@@ -520,6 +526,7 @@ class _FormItemState extends State<FormItem> {
                     );
                   } else {
                     widget.formData.toDate = date;
+                    widget.formData.documentDate = date;
                     isUpdated.toggle();
                   }
                 },

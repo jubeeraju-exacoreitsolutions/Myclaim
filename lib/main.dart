@@ -104,9 +104,7 @@ class MyApp extends StatelessWidget {
 //     ..iosApiKey = "Your iOS API_KEY"
 //     ..androidApiKey =
 //         "android_Y2M2YzVjMmUtYjUxOC00MzA4LWE5ZDEtNDk4MjZiYTcwMWQ2";
-
 //   // If you don't want to start all monitors you can specify a list of necessary ones
 //   config.monitors = [Monitors.http, Monitors.logs, Monitors.screenshot];
-
 //   AppSpectorPlugin.run(config);
 // }

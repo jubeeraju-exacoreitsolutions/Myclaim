@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:travel_claim/models/category.dart';
 import 'package:travel_claim/models/user.dart';
+import 'package:travel_claim/resources/myg_repository.dart';
 import 'package:travel_claim/views/components/app_dialog.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -17,8 +19,10 @@ class ProfileController extends GetxController {
   var isUpdateBusy = false.obs;
 
   var canEdit = false.obs;
+  var isFormUpdateBusy = false.obs;
+  var isCategoryBusy = false.obs;
   var hasNewNotification = false.obs;
-
+  var categories = <Category>[].obs;
   late final textControllerFirstName = TextEditingController();
   late final textControllerLastName = TextEditingController();
   late final textControllerEmail = TextEditingController();
@@ -29,7 +33,7 @@ class ProfileController extends GetxController {
   var selectedGender = Rxn<String>();
 
   var profilePic = Rxn<String>();
-
+  final _repository = MygRepository();
   final _userProfileRepository = UserProfileRepository();
   var user = User().obs;
   var error = "".obs;
@@ -39,6 +43,7 @@ class ProfileController extends GetxController {
     getUser();
     saveFcm();
     getPackageInfo();
+    getCategories();
     super.onInit();
   }
 
@@ -53,6 +58,18 @@ class ProfileController extends GetxController {
     } catch (_) {
     } finally {
       isBusy(false);
+    }
+  }
+
+  getCategories() async {
+    try {
+      isCategoryBusy(true);
+      var response = await _repository.getCategories();
+      if (response.success) {
+        categories.assignAll(response.categories);
+      }
+    } finally {
+      isCategoryBusy(false);
     }
   }
 

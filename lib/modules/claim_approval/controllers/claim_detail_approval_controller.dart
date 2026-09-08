@@ -11,45 +11,64 @@ import 'package:travel_claim/utils/local_storage_data_provider.dart';
 import 'package:travel_claim/views/components/app_dialog.dart';
 import 'package:travel_claim/modules/claim_approval/controllers/claim_approval_list_controller.dart';
 
-
 class ClaimDetailApprovalController extends GetxController
     with GetSingleTickerProviderStateMixin {
-  var isBusy = false.obs;
-  var isUpdateBusy = false.obs;
+  /// LOADING
+  final isBusy = false.obs;
+  final isUpdateBusy = false.obs;
 
-  var claim = Rxn<ClaimHistory>();
+  /// CLAIM DATA
+  final claim = Rxn<ClaimHistory>();
 
-  final _repository = MygRepository();
+  /// REPOSITORY
+  final MygRepository _repository = MygRepository();
 
-  TextEditingController textEditingControllerConfirmRemarks =
+  /// REMARKS
+  final TextEditingController textEditingControllerConfirmRemarks =
       TextEditingController();
 
-  var selectedApprover = Rxn<Employee>();
-  var approverList = <Employee>[].obs;
+  /// APPROVER
+  final selectedApprover = Rxn<Employee>();
+  final approverList = <Employee>[].obs;
 
-  onSelectApprover(val) {
-    selectedApprover.value = val;
+  void onSelectApprover(Employee? value) {
+    selectedApprover.value = value;
   }
 
   @override
-  void onInit() {
+  void onInit() async {
+    isBusy(true);
     claim(Get.arguments);
     if (claim.value!.categories == null || claim.value!.categories!.isEmpty) {
+      await Future.delayed(const Duration(seconds: 2));
       getDetails();
     } else {
+      await Future.delayed(const Duration(seconds: 2));
       getDetails(isSilent: true);
     }
     getApprovers();
     super.onInit();
   }
 
-  getDetails({bool isSilent = false}) async {
+  Future<void> getDetails({bool isSilent = false}) async {
     try {
       if (!isSilent) {
         isBusy(true);
       }
-      var response = await _repository.getClaimDetail(claim.value!.tripClaimId);
-      claim(response.claim);
+      final tripClaimId = claim.value!.tripClaimId;
+
+      if (tripClaimId == null) {
+        debugPrint("tripClaimId is null");
+        return;
+      }
+
+      final response = await _repository.getClaimDetail(tripClaimId);
+
+      debugPrint("RESPONSE => ${response.claim}");
+      if (response.claim != null) {
+        claim.value = response.claim;
+        claim.refresh();
+      }
     } catch (_) {
       debugPrint('detail claims get error: ${_.toString()}');
     } finally {
@@ -59,7 +78,7 @@ class ClaimDetailApprovalController extends GetxController
     }
   }
 
-  getApprovers({bool isSilent = false}) async {
+  Future<void> getApprovers({bool isSilent = false}) async {
     try {
       var response = await _repository.getApprovers();
       approverList(response.employee);
@@ -77,6 +96,7 @@ class ClaimDetailApprovalController extends GetxController
 
   void onChangeCheckBox(int catIndex, int itemIndex, bool val) {
     final currentClaim = claim.value;
+    final categories = currentClaim?.categories ?? [];
 
     if (currentClaim != null) {
       // 1. Copy the target item with updated value
@@ -182,19 +202,20 @@ class ClaimDetailApprovalController extends GetxController
     }
   }
 
-  _clearForm() {
-    selectedApprover.value = null;
-    textEditingControllerConfirmRemarks.clear();
-  }
-
   approveOrRejectAll({bool isSilent = false, bool isReject = false}) async {
     try {
       if (!isSilent) {
         isUpdateBusy(true);
       }
 
-      var body = {
-        "trip_claim_id": claim.value!.tripClaimId,
+      final tripClaimId = claim.value!.tripClaimId;
+
+      if (tripClaimId == null) {
+        return;
+      }
+
+      final body = {
+        "trip_claim_id": tripClaimId,
         "status": isReject ? "Rejected" : "Approved",
         "remarks": textEditingControllerConfirmRemarks.text,
       };
@@ -221,5 +242,17 @@ class ClaimDetailApprovalController extends GetxController
         isUpdateBusy(false);
       }
     }
+  }
+
+  /// CLEAR FORM
+  void _clearForm() {
+    selectedApprover.value = null;
+    textEditingControllerConfirmRemarks.clear();
+  }
+
+  @override
+  void onClose() {
+    textEditingControllerConfirmRemarks.dispose();
+    super.onClose();
   }
 }

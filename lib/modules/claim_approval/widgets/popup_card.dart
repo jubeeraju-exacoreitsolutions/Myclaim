@@ -6,7 +6,7 @@ import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/style/colors.dart';
 
 expense_popup(Map<String, dynamic> data) {
-  //ate final _controller = Get.put(LoginController());
+  //late final _controller = Get.put(LoginController());
   return showDialog(
     barrierDismissible: false,
     context: Get.context!,

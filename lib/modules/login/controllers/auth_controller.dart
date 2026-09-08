@@ -10,12 +10,10 @@ import 'package:travel_claim/resources/auth_repository.dart';
 import 'package:travel_claim/resources/user_profile_repository.dart';
 import 'package:travel_claim/utils/shared_preferences_data_provider.dart';
 
-
 class AuthController extends GetxController {
   late final busy = false.obs;
   late final _authRepository = AuthRepository();
   late final _userProfileRepository = UserProfileRepository();
-
 
   void gotoLandingPage() async {
     busy(true);
@@ -25,8 +23,8 @@ class AuthController extends GetxController {
       if (token.isNotEmpty) {
         // if (user.name.isNotEmpty) {
         final user = await _userProfileRepository.getUserOffline();
-        if (user.id!=0) {
-            _gotoLandingPage();
+        if (user.id != 0) {
+          _gotoLandingPage();
         } else {
           gotoLoginPage();
         }
@@ -39,15 +37,14 @@ class AuthController extends GetxController {
       busy(false);
 
       if (Platform.isAndroid) {
-        SystemChrome.setEnabledSystemUIMode(
-            SystemUiMode.manual,
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual,
             overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom]);
       }
-    }catch(_){
+    } catch (_) {
       debugPrint('landing:${_.toString()}');
-      if(_ is UnauthorisedException){
+      if (_ is UnauthorisedException) {
         logout();
-      }else{
+      } else {
         AppDialog.showToast(_.toString());
       }
     }
@@ -58,27 +55,25 @@ class AuthController extends GetxController {
   }
 
   void gotoLoginPage() async {
-      Get.offAllNamed(LoginPage.routeName);
+    Get.offAllNamed(LoginPage.routeName);
   }
 
-
-  void logout() async{
+  void logout() async {
     try {
       await _authRepository.logoutUser();
-    }catch(_){}
-    finally {
+    } catch (_) {
+    } finally {
       SharedPreferencesDataProvider().clear();
       Get.offAllNamed(LoginPage.routeName);
     }
   }
 
-  Future<bool> isLoggedIn()async{
+  Future<bool> isLoggedIn() async {
     String token = await _authRepository.getAccessToken();
     if (token.isNotEmpty) {
       return true;
-    }else{
+    } else {
       return false;
     }
   }
-
 }

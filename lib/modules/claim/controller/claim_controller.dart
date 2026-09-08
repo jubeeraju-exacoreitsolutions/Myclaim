@@ -49,12 +49,23 @@ class ClaimController extends GetxController
     super.onInit();
   }
 
-  void initializeForEdit() async {
+  Future<void> initializeForEdit() async {
     await getDetails();
+
+    if (claim.value == null) {
+      Get.snackbar(
+        "Error",
+        "Unable to load draft details.",
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+
     selectedTripType(claim.value!.tripTypeDetails);
     selectedBranch(claim.value!.visitBranchDetail);
     textEditingControllerPurpose.text = claim.value!.tripPurpose;
-    if (claim.value?.categories != null) {
+
+    if (claim.value!.categories != null) {
       for (var category in claim.value!.categories!) {
         if (category.items != null) {
           category.items = category.items!.map((item) {
@@ -68,7 +79,8 @@ class ClaimController extends GetxController
 
     selectedCategories(claim.value!.categories);
     getTotalFormItems();
-    if (claim.value?.tripClaimId.isNotEmpty == true) {
+
+    if (claim.value!.tripClaimId.isNotEmpty) {
       openedSections([]);
     }
   }
@@ -81,22 +93,43 @@ class ClaimController extends GetxController
     totalItems.value = total;
   }
 
-  getDetails({bool isSilent = false}) async {
+  Future<bool> getDetails({bool isSilent = false}) async {
     try {
       if (!isSilent) {
         isBusy(true);
       }
-      var response = await _repository
-          .getDraftDetail(claimFromDraft.value?.tripClaimId ?? "");
+
+      final response = await _repository.getDraftDetail(
+        claimFromDraft.value?.tripClaimId ?? "",
+      );
       claim(response.claim);
-    } catch (_) {
-      debugPrint('detail claims get error: ${_.toString()}');
+      return true;
+    } catch (e) {
+      debugPrint('detail claims get error: ${e.toString()}');
+      return false;
     } finally {
       if (!isSilent) {
         isBusy(false);
       }
     }
   }
+
+  // getDetails({bool isSilent = false}) async {
+  //   try {
+  //     if (!isSilent) {
+  //       isBusy(true);
+  //     }
+  //     var response = await _repository
+  //         .getDraftDetail(claimFromDraft.value?.tripClaimId ?? "");
+  //     claim(response.claim);
+  //   } catch (_) {
+  //     debugPrint('detail claims get error: ${_.toString()}');
+  //   } finally {
+  //     if (!isSilent) {
+  //       isBusy(false);
+  //     }
+  //   }
+  // }
 
   Future<bool> showGetXBackConfirmation() async {
     bool? result = await Get.dialog<bool>(
@@ -127,7 +160,6 @@ class ClaimController extends GetxController
                 child: Custombutton(
                     onTap: () {
                       if (isDraftBusy.value) return;
-
                       Get.back(); // close dialog first
                       saveToDrafts();
                     },
@@ -238,6 +270,7 @@ class ClaimController extends GetxController
       claim.classId = validClass.id;
       claim.policyId = validClass.policy?.id;
       claim.eligibleAmount = validClass.policy?.gradeAmount ?? 0;
+      //claim.documentDate = validClass.documentDate;
     } else {}
 
     category.items?.add(claim);
@@ -493,19 +526,80 @@ class ClaimController extends GetxController
     }
   }
 
+  // void continueToPreview() async {
+  //   try {
+  //     isBusy(true);
+  //     if (_validateForm()) {
+  //       Get.toNamed(ClaimConfirmationPage.routeName);
+  //       debugPrint('saving nave:');
+  //     }
+  //   } catch (_) {
+  //     debugPrint('saving error: ${_.toString()}');
+  //   } finally {
+  //     isBusy(false);
+  //   }
+  // }
   void continueToPreview() async {
-    try {
-      isBusy(true);
-      if (_validateForm()) {
-        Get.toNamed(ClaimConfirmationPage.routeName);
-        debugPrint('saving nave:');
+  try {
+    isBusy(true);
+
+    if (_validateForm()) {
+      debugPrint("========== BEFORE PREVIEW ==========");
+
+      debugPrint("Trip Type: ${selectedTripType.value?.name}");
+      debugPrint(
+          "Branches: ${selectedBranch.map((e) => e.name).join(', ')}");
+      debugPrint(
+          "Purpose: ${textEditingControllerPurpose.text}");
+
+      for (int categoryIndex = 0;
+          categoryIndex < selectedCategories.length;
+          categoryIndex++) {
+        final category = selectedCategories[categoryIndex];
+
+        debugPrint("----------------------------------");
+        debugPrint(
+            "CATEGORY [$categoryIndex]: ${category.name}");
+        debugPrint(
+            "Category ID: ${category.id}");
+        debugPrint(
+            "hasToDate: ${category.hasToDate}");
+        debugPrint(
+            "hasFromDate: ${category.hasFromDate}");
+
+        final items = category.items ?? [];
+
+        debugPrint("ITEM COUNT: ${items.length}");
+
+        for (int itemIndex = 0;
+            itemIndex < items.length;
+            itemIndex++) {
+          final item = items[itemIndex];
+
+          debugPrint("  ITEM [$itemIndex]");
+          debugPrint("  id: ${item.id}");
+          debugPrint("  categoryId: ${item.categorId}");
+          debugPrint("  fromDate: ${item.fromDate}");
+          debugPrint("  toDate: ${item.toDate}");
+          debugPrint("  documentDate: ${item.documentDate}");
+          debugPrint("  tripFrom: ${item.tripFrom}");
+          debugPrint("  tripTo: ${item.tripTo}");
+          debugPrint("  amount: ${item.amount}");
+          debugPrint("  files: ${item.files}");
+        }
       }
-    } catch (_) {
-      debugPrint('saving error: ${_.toString()}');
-    } finally {
-      isBusy(false);
+
+      debugPrint("========== END BEFORE PREVIEW ==========");
+
+      Get.toNamed(ClaimConfirmationPage.routeName);
     }
+  } catch (e, stackTrace) {
+    debugPrint('saving error: $e');
+    debugPrint('$stackTrace');
+  } finally {
+    isBusy(false);
   }
+}
 
   void scrollToWidget(ClaimFormData claim) {
     final context = claim.formKey

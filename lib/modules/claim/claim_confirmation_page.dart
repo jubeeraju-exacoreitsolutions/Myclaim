@@ -211,7 +211,8 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                             children: [
                                                               ts(
                                                                   "Checked In",
-                                                                  const Color(0xff333333)
+                                                                  const Color(
+                                                                          0xff333333)
                                                                       .withOpacity(
                                                                           0.8)),
                                                               Text(
@@ -245,7 +246,8 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                           children: [
                                                             ts(
                                                                 "Checked Out",
-                                                                const Color(0xff333333)
+                                                                const Color(
+                                                                        0xff333333)
                                                                     .withOpacity(
                                                                         0.8)),
                                                             Text(
@@ -394,7 +396,7 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                 if (!(claimController
                                                         .selectedCategories[
                                                             index]
-                                                        .hasToDate ??
+                                                        .hasFromDate ??
                                                     false))
                                                   headTitle(
                                                     "Document date",
@@ -414,18 +416,54 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                                         index]
                                                                     .items![
                                                                         formIndex]
-                                                                    .fromDate !=
+                                                                    .documentDate !=
                                                                 null
-                                                        ? AppFormatter
-                                                            .formatDDMMMYYYY(
-                                                                claimController
-                                                                    .selectedCategories[
-                                                                        index]
-                                                                    .items![
-                                                                        formIndex]
-                                                                    .fromDate!)
+                                                        ? AppFormatter.formatDDMMMYYYY(
+                                                            claimController
+                                                                .selectedCategories[
+                                                                    index]
+                                                                .items![
+                                                                    formIndex]
+                                                                .documentDate!)
                                                         : '',
                                                   ),
+
+                                                //previous
+                                                // if (!(claimController
+                                                //         .selectedCategories[
+                                                //             index]
+                                                //         .hasToDate ??
+                                                //     false))
+                                                //   headTitle(
+                                                //     "Document date",
+                                                //     claimController
+                                                //                     .selectedCategories[
+                                                //                         index]
+                                                //                     .items !=
+                                                //                 null &&
+                                                //             formIndex <
+                                                //                 claimController
+                                                //                     .selectedCategories[
+                                                //                         index]
+                                                //                     .items!
+                                                //                     .length &&
+                                                //             claimController
+                                                //                     .selectedCategories[
+                                                //                         index]
+                                                //                     .items![
+                                                //                         formIndex]
+                                                //                     .fromDate !=
+                                                //                 null
+                                                //         ? AppFormatter
+                                                //             .formatDDMMMYYYY(
+                                                //                 claimController
+                                                //                     .selectedCategories[
+                                                //                         index]
+                                                //                     .items![
+                                                //                         formIndex]
+                                                //                     .fromDate!)
+                                                //         : '',
+                                                //   ),
                                                 if (!(claimController
                                                         .selectedCategories[
                                                             index]
@@ -473,12 +511,14 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                                   .map(
                                                                 (e) {
                                                                   return Container(
-                                                                    padding: const EdgeInsets.symmetric(
+                                                                    padding: const EdgeInsets
+                                                                        .symmetric(
                                                                         vertical:
                                                                             5,
                                                                         horizontal:
                                                                             6),
-                                                                    margin: const EdgeInsets.only(
+                                                                    margin: const EdgeInsets
+                                                                        .only(
                                                                         bottom:
                                                                             2),
                                                                     decoration: BoxDecoration(
@@ -563,7 +603,8 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                         flex: 5,
                                                         child: ts(
                                                             "Attached files",
-                                                            const Color(0xff333333)
+                                                            const Color(
+                                                                    0xff333333)
                                                                 .withOpacity(
                                                                     0.8))),
                                                     Expanded(
