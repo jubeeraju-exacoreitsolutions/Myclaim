@@ -4,7 +4,6 @@ import 'package:travel_claim/models/branch.dart';
 import 'package:travel_claim/models/category.dart';
 import 'package:travel_claim/models/claim_form.dart';
 import 'package:travel_claim/models/trip_type.dart';
-import 'package:travel_claim/modules/advance_requests/controllers/advance_request_list_controller.dart';
 import 'package:travel_claim/modules/claim/claim_confirmation_page.dart';
 import 'package:travel_claim/modules/landing/landing_page.dart';
 import 'package:travel_claim/resources/myg_repository.dart';
@@ -14,6 +13,7 @@ import 'package:travel_claim/views/components/app_dialog.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/widgets.dart';
+import 'package:travel_claim/modules/advance_requests/controllers/advance_request_list_controller.dart';
 
 class AdvanceRequestController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -34,6 +34,7 @@ class AdvanceRequestController extends GetxController
   var openedSections = [0].obs;
 
   @override
+  // ignore: unnecessary_overrides
   void onInit() {
     super.onInit();
   }

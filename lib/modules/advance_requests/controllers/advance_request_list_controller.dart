@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:travel_claim/models/advance.dart';
-import 'package:travel_claim/models/claim_history.dart';
 import 'package:travel_claim/resources/myg_repository.dart';
 
 class AdvanceRequestListController extends GetxController

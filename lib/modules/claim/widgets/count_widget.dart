@@ -16,9 +16,11 @@ class _CountWidgetState extends State<CountWidget> {
   @override
   void initState() {
     txtNoOfEmployee = TextEditingController(text: widget.count ?? "1");
-    txtNoOfEmployee.addListener(() {
-      widget.onChanged.call(txtNoOfEmployee.text);
-    },);
+    txtNoOfEmployee.addListener(
+      () {
+        widget.onChanged.call(txtNoOfEmployee.text);
+      },
+    );
     super.initState();
   }
 
@@ -39,9 +41,9 @@ class _CountWidgetState extends State<CountWidget> {
             decoration: boxBaseDecorationC(primaryColor, 10, 0.0, 10, 0.0),
             child: const Center(
                 child: Icon(
-                  Icons.remove,
-                  color: Colors.white,
-                )),
+              Icons.remove,
+              color: Colors.white,
+            )),
           ),
         ),
         gapWC(8),
@@ -58,12 +60,11 @@ class _CountWidgetState extends State<CountWidget> {
                   signed: true, decimal: true),
               decoration: InputDecoration(
                 contentPadding:
-                const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
                 //focusColor:Colors.grey.shade100 ,
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(1.0),
-                  borderSide: BorderSide(
-                      width: 1, color: Colors.grey.shade300), 
+                  borderSide: BorderSide(width: 1, color: Colors.grey.shade300),
                 ),
 
                 border: OutlineInputBorder(
@@ -80,8 +81,7 @@ class _CountWidgetState extends State<CountWidget> {
           onTap: () {
             FocusScope.of(context).requestFocus(new FocusNode());
             txtNoOfEmployee.text =
-                (mfnInt(txtNoOfEmployee.text) + 1)
-                    .toString();
+                (mfnInt(txtNoOfEmployee.text) + 1).toString();
           },
           child: Container(
             height: 45,
@@ -89,9 +89,9 @@ class _CountWidgetState extends State<CountWidget> {
             decoration: boxBaseDecorationC(primaryColor, 0, 10.0, 0, 10.0),
             child: const Center(
                 child: Icon(
-                  Icons.add,
-                  color: Colors.white,
-                )),
+              Icons.add,
+              color: Colors.white,
+            )),
           ),
         ),
       ],

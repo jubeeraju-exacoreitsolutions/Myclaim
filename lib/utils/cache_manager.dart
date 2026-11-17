@@ -1,5 +1,6 @@
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:http/http.dart' as http;
+
 class CsmCacheManager extends CacheManager with ImageCacheManager {
   static const key = 'libCachedImageData';
 
@@ -9,13 +10,13 @@ class CsmCacheManager extends CacheManager with ImageCacheManager {
     return _instance;
   }
 
-  CsmCacheManager._() : super(Config(key,maxNrOfCacheObjects: 300,fileService: CaFileService(maxAttempts: 3)));
+  CsmCacheManager._()
+      : super(Config(key,
+            maxNrOfCacheObjects: 300,
+            fileService: CaFileService(maxAttempts: 3)));
 }
 
-
-
 // file service
-
 
 /// A FileService for Flutter Cache Manager that implements
 /// simple retry logic in the event that fetching fails due
@@ -41,12 +42,12 @@ class CaFileService extends FileService {
 
   @override
   Future<FileServiceResponse> get(
-      String url, {
-        Map<String, String>? headers,
+    String url, {
+    Map<String, String>? headers,
 
-        /// The current attempt
-        int attemptNumber = 1,
-      }) async {
+    /// The current attempt
+    int attemptNumber = 1,
+  }) async {
     final req = http.Request('GET', Uri.parse(url));
     if (headers != null) {
       req.headers.addAll(headers);

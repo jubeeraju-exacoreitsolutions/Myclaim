@@ -15,7 +15,6 @@ import 'package:travel_claim/modules/landing/controllers/landing_controller.dart
 import 'package:travel_claim/modules/landing/controllers/profile_controller.dart';
 import 'package:travel_claim/modules/advance/controller/advance_request_controller.dart';
 
-
 class AdvanceRequestPage extends StatelessWidget {
   AdvanceRequestPage({Key? key}) : super(key: key);
   static const routeName = '/advance_request';
@@ -143,7 +142,7 @@ class AdvanceRequestPage extends StatelessWidget {
                     ts("Branch name", Colors.black),
                     gapHC(2),
                     Obx(() {
-                      print(advanceController.isBusy.value.toString());
+                      //  print(advanceController.isBusy.value.toString());
                       Map<int, String> branchMap = {
                         for (var branch in landingController.branches)
                           branch.id: branch.name
