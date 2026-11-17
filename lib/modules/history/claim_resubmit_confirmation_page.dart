@@ -1,13 +1,13 @@
 import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:flutter/material.dart';
-import 'package:travel_claim/views/const/appassets.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:travel_claim/views/style/colors.dart';
 import 'package:travel_claim/views/widgets.dart';
 import 'package:travel_claim/utils/app_enums.dart';
 import 'package:travel_claim/utils/app_formatter.dart';
 import 'package:travel_claim/views/components/bg.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/customButton.dart';
 import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
@@ -32,7 +32,6 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
             color: primaryColor,
           ));
         }
-
         if (_controller.claim.value!.categories?.isEmpty == true) {
           return Center(child: ts("Claim details not found!", Colors.black54));
         }
@@ -708,7 +707,6 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                                                       ?.policy
                                                       ?.gradeAmount) ??
                                               0.0;
-
                                           // double max = _controller.reSubmittedCategories[index].items[formIndex].eligibleAmount ?? _controller.reSubmittedCategories[index].items?[formIndex].selectedClass!.policy!.gradeAmount!;
                                           double totalKms = 0;
                                           if (_controller
@@ -734,7 +732,6 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                                             if (start == 0 && end == 0) {
                                               return const SizedBox.shrink();
                                             }
-
                                             totalKms = end - start;
                                             final gradeAmount = _controller
                                                     .reSubmittedCategories?[
@@ -744,10 +741,8 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                                                     ?.policy
                                                     ?.gradeAmount ??
                                                 0;
-
                                             max = totalKms * gradeAmount;
                                           }
-
                                           if ((_controller
                                                       .reSubmittedCategories[
                                                           index]
@@ -790,7 +785,7 @@ class ClaimResubmitConfirmationPage extends StatelessWidget {
                       debugPrint("tapped!!");
                     },
                     onLongTap: () {
-                      debugPrint("looooooooooong tapped!!");
+                      debugPrint("long tapped!!");
                     },
                   );
                 },

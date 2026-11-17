@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/utils/app_enums.dart';
 import 'package:travel_claim/models/claim_form.dart';
 import 'package:travel_claim/models/claim_history.dart';
 import 'package:travel_claim/modules/claim/claim_page.dart';
 import 'package:travel_claim/resources/myg_repository.dart';
-import 'package:travel_claim/utils/app_enums.dart';
 
 class HistoryController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -14,6 +14,8 @@ class HistoryController extends GetxController
   var approvedItems = <ClaimHistory>[].obs;
   var paidItems = <ClaimHistory>[].obs;
   var rejectedItems = <ClaimHistory>[].obs;
+
+
   RxInt selectedPage = 0.obs;
   late PageController pageController;
   RxString lstrSelectedPage = "Al".obs;

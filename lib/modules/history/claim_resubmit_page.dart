@@ -1,20 +1,20 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
-import 'package:travel_claim/models/claim_form.dart';
-import 'package:travel_claim/modules/claim/widgets/form_item.dart';
-import 'package:travel_claim/modules/history/controllers/history_detail_controller.dart';
-import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
+import 'package:path/path.dart';
+import 'package:flutter/material.dart';
+import 'package:travel_claim/views/widgets.dart';
 import 'package:travel_claim/utils/app_enums.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:travel_claim/views/style/colors.dart';
+import 'package:travel_claim/models/claim_form.dart';
 import 'package:travel_claim/utils/app_formatter.dart';
 import 'package:travel_claim/views/components/bg.dart';
+import 'package:travel_claim/views/const/appassets.dart';
 import 'package:travel_claim/views/components/common.dart';
 import 'package:travel_claim/views/components/customButton.dart';
-import 'package:travel_claim/views/const/appassets.dart';
-import 'package:path/path.dart';
-import 'package:travel_claim/views/style/colors.dart';
-import 'package:travel_claim/views/widgets.dart';
+import 'package:flutter_expanded_tile/flutter_expanded_tile.dart';
+import 'package:travel_claim/modules/claim/widgets/form_item.dart';
+import 'package:travel_claim/modules/history/widgets/attached_file_widget.dart';
+import 'package:travel_claim/modules/history/controllers/history_detail_controller.dart';
 
 class ClaimResubmitPage extends StatelessWidget {
   ClaimResubmitPage({Key? key}) : super(key: key);
@@ -351,7 +351,7 @@ class ClaimResubmitPage extends StatelessWidget {
                         debugPrint("tapped!!");
                       },
                       onLongTap: () {
-                        debugPrint("looooooooooong tapped!!");
+                        debugPrint("long tapped!!");
                       },
                     );
                   },
@@ -386,7 +386,7 @@ class ClaimResubmitPage extends StatelessWidget {
                         gapWC(20),
                         Expanded(child: Obx(() {
                           if (_controller.isReSubmitBusy.isTrue) {
-                            return const SpinKitThreeBounce(
+                            return const SpinKitThreeBounce(  
                               color: primaryColor,
                               size: 20,
                             );

@@ -43,8 +43,7 @@ void main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
+  const MyApp({super.key}); 
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -99,6 +98,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+
 // void runAppSpector() {
 //   final config = Config()
 //     ..iosApiKey = "Your iOS API_KEY"
@@ -108,3 +108,5 @@ class MyApp extends StatelessWidget {
 //   config.monitors = [Monitors.http, Monitors.logs, Monitors.screenshot];
 //   AppSpectorPlugin.run(config);
 // }
+
+
