@@ -64,15 +64,27 @@ class ClaimForm {
     data['triptype_id'] = tripType?.id;
     data['visit_branch_id'] = branch?.map((e) => e.id).toList();
     data['trip_purpose'] = purpose;
-    data['claim_details'] = categories?.expand((category) {
-          final categoryId = category.id;
-          return category.items?.map((item) {
-                item.categorId = categoryId; // ✅ inject category_id
-                return item.toApiJson();
-              }) ??
-              [];
-        }).toList() ??
-        [];
+    data['claim_details'] =
+        categories?.expand<Map<String, dynamic>>((category) {
+              final int? categoryId = category.id;
+
+              return category.items?.map<Map<String, dynamic>>((item) {
+                    item.categorId = categoryId;
+                    return item.toApiJson();
+                  }) ??
+                  <Map<String, dynamic>>[];
+            }).toList() ??
+            <Map<String, dynamic>>[];
+
+    // data['claim_details'] = categories?.expand((category) {
+    //       final categoryId = category.id;
+    //       return category.items?.map((item) {
+    //             item.categorId = categoryId; // ✅ inject category_id
+    //             return item.toApiJson();
+    //           }) ??
+    //           [];
+    //     }).toList() ??
+    //     [];
 
     return data;
   }

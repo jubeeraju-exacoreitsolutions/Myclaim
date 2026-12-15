@@ -427,7 +427,6 @@ class ClaimConfirmationPage extends StatelessWidget {
                                                                 .documentDate!)
                                                         : '',
                                                   ),
-
                                                 //previous
                                                 // if (!(claimController
                                                 //         .selectedCategories[
@@ -804,7 +803,7 @@ class ClaimConfirmationPage extends StatelessWidget {
                                 debugPrint("tapped!!");
                               },
                               onLongTap: () {
-                                debugPrint("looooooooooong tapped!!");
+                                debugPrint("looong tapped!!");
                               },
                             );
                           },
@@ -854,7 +853,8 @@ class ClaimConfirmationPage extends StatelessWidget {
                   Expanded(
                       child: Custombutton(
                     onTap: () {
-                      Get.back();
+                      claimController.isConfirmationDialogOpen = false;
+                      Navigator.pop(context);
                     },
                     buttonName: "Cancel",
                     buttonColor: Colors.white,
@@ -865,6 +865,12 @@ class ClaimConfirmationPage extends StatelessWidget {
                   Expanded(
                       child: Custombutton(
                           onTap: () {
+                            if (claimController.isConfirmationDialogOpen ||
+                                claimController.isSubmittingClaim) {
+                              return;
+                            }
+
+                            claimController.isConfirmationDialogOpen = true;
                             show(
                                 context,
                                 autoDismiss: false,
@@ -932,7 +938,12 @@ class ClaimConfirmationPage extends StatelessWidget {
                                               );
                                             }
                                             return Custombutton(
-                                                onTap: claimController.save,
+                                                onTap: () async {
+                                                  if (claimController
+                                                      .isSubmittingClaim)
+                                                    return;
+                                                  await claimController.save();
+                                                },
                                                 buttonName: "Submit",
                                                 buttonColor: primaryColor,
                                                 buttonTextColor: Colors.white);
