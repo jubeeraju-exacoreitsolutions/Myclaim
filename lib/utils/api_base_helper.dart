@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
@@ -337,6 +338,12 @@ class CsmApiInterceptor implements customHttp.InterceptorContract {
     if (token.isNotEmpty) {
       request.headers["Authorization"] = "Bearer $token";
     }
+
+    final info = await PackageInfo.fromPlatform();
+
+    request.headers['X-App-Build'] = info.buildNumber;
+    request.headers['X-App-Version'] = info.version;
+
     request.headers['Content-Type'] = 'application/json';
     return request;
   }

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:bounce/bounce.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'controllers/login_controller.dart';
 import 'package:travel_claim/views/style/colors.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -133,6 +134,15 @@ class LoginPage extends StatelessWidget {
                           ),
                         ),
                       ),
+//createstate()
+//initstate()
+//didchangedependencies()
+//build()
+//setstate()
+//build()
+//didupdatewidget()
+//deactivated
+//dispose()
                       if (MediaQuery.of(context).viewInsets.bottom == 0)
                         gapHC(10),
                       if (MediaQuery.of(context).viewInsets.bottom == 0)
@@ -147,6 +157,15 @@ class LoginPage extends StatelessWidget {
       ),
     );
   }
+// CreateState()
+// initstate()
+// didchangedependencies()
+// build()
+// setstate()
+// build()
+// didupdatewidget()  
+// deactivate()
+// dispose()
 
   Widget loginTextfield(
       controller,
@@ -164,7 +183,6 @@ class LoginPage extends StatelessWidget {
       obscureText: isObscure,
       textInputAction: textInputAction,
       focusNode: focusNode,
-
       style: const TextStyle(color: Colors.black),
       maxLines: 1,
       decoration: InputDecoration(
@@ -199,3 +217,32 @@ class LoginPage extends StatelessWidget {
     );
   }
 }
+
+
+
+// For Android:
+// 1. Update version and build number.
+// 2. Configure release signing.
+// 3. Generate an Android App Bundle.
+// 4. Test the release build.
+// 5. Upload it to Google Play Console.
+// 6. Complete testing and release procedures.
+
+// For iOS:
+// 1. Configure the Apple Developer account.
+// 2. Configure certificates and provisioning profiles.
+// 3. Build the iOS application.
+// 4. Archive and upload through Xcode.
+// 5. Test through TestFlight.
+// 6. Submit for App Store review.
+
+// Good morning!
+// First of all, thank you for giving me this opportunity to introduce myself.
+// I am a Flutter Mobile Application Developer with experience in developing cross-platform mobile applications for Android and iOS.
+// I have hands-on experience with Flutter and Dart,
+// state management using GetX, REST API integration, Firebase services, local database management using Hive, and push notifications.
+// In my projects, I have worked on developing reusable widgets, creating responsive user interfaces, integrating backend APIs, implementing business logic, fixing bugs, and improving application performance.
+// I also have experience with Android application builds, version management, and publishing application updates through the Google Play Console.
+// I am familiar with Git for version control and enjoy learning new technologies and improving my development skills.
+// My goal is to develop high-quality, scalable, and user-friendly mobile applications.
+// Thank you.
