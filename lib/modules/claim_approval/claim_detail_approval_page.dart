@@ -657,33 +657,33 @@ class ClaimDetailApprovalPage extends StatelessWidget {
                                                                     formIndex]
                                                                 .documentDate!)
                                                     : "Nill"),
-                                                    //previouscode
-                                            //           if (!(_controller
-                                            //       .claim
-                                            //       .value!
-                                            //       .categories![index]
-                                            //       .hasToDate ??
-                                            //   false))
-                                            // headTitle(
-                                            //     "Document date",
-                                            //     _controller
-                                            //                 .claim
-                                            //                 .value!
-                                            //                 .categories![index]
-                                            //                 .items?[formIndex]
-                                            //                 .fromDate !=
-                                            //             null
-                                            //         ? AppFormatter
-                                            //             .formatDDMMMYYYY(
-                                            //                 _controller
-                                            //                     .claim
-                                            //                     .value!
-                                            //                     .categories![
-                                            //                         index]
-                                            //                     .items![
-                                            //                         formIndex]
-                                            //                     .fromDate!)
-                                            //         : "Nill"),
+                                          //previouscode
+                                          //           if (!(_controller
+                                          //       .claim
+                                          //       .value!
+                                          //       .categories![index]
+                                          //       .hasToDate ??
+                                          //   false))
+                                          // headTitle(
+                                          //     "Document date",
+                                          //     _controller
+                                          //                 .claim
+                                          //                 .value!
+                                          //                 .categories![index]
+                                          //                 .items?[formIndex]
+                                          //                 .fromDate !=
+                                          //             null
+                                          //         ? AppFormatter
+                                          //             .formatDDMMMYYYY(
+                                          //                 _controller
+                                          //                     .claim
+                                          //                     .value!
+                                          //                     .categories![
+                                          //                         index]
+                                          //                     .items![
+                                          //                         formIndex]
+                                          //                     .fromDate!)
+                                          //         : "Nill"),
                                           if (!(_controller
                                                   .claim
                                                   .value!

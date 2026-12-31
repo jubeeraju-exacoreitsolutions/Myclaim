@@ -455,7 +455,6 @@ class ClaimController extends GetxController
         AppDialog.showToast("Claim submitted successfully.");
         // Clear UUID after successful submission
         requestId = null;
-
         Get.until(
           (route) => Get.currentRoute == LandingPage.routeName,
         );
