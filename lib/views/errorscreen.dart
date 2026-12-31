@@ -24,7 +24,7 @@ class _ErrorScreenState extends State<ErrorScreen> {
               child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Row(),
+              const Row(),
               Image.asset(
                 "assets/gifs/nointernet.gif",
                 width: 200,

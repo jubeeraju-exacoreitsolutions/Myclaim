@@ -18,6 +18,7 @@ class Cmdapprovelinnner extends StatefulWidget {
 }
 
 class _CmdapprovelinnnerState extends State<Cmdapprovelinnner> {
+  // ignore: non_constant_identifier_names
   final FocusNode remark_focusNode = FocusNode();
   @override
   void dispose() {
@@ -33,6 +34,7 @@ class _CmdapprovelinnnerState extends State<Cmdapprovelinnner> {
     fToast = FToast();
     fToast.init(context);
   }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -50,8 +52,8 @@ class _CmdapprovelinnnerState extends State<Cmdapprovelinnner> {
                   children: [
                     Container(
                       decoration: boxDecoration(primaryColor, 10),
-                      padding:
-                          const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 15),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -78,8 +80,8 @@ class _CmdapprovelinnnerState extends State<Cmdapprovelinnner> {
                     Container(
                       // margin:  EdgeInsets.symmetric(horizontal: 15,vertical: 5),
                       decoration: boxBaseDecoration(greyLight, 10),
-                      padding:
-                          const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 15),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
